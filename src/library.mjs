@@ -2,7 +2,7 @@ import {archiveProof} from './archive-proof.mjs'
 // The second index keeps the four full case studies at the top of Work.
 // Only aggregate counts from the published verification report are used here.
 import sourceData from './library-sources.json' with {type:'json'}
-import {profile} from './profile.mjs'
+import {profile,lineView} from './profile.mjs'
 import {icon} from './icons.mjs'
 const {sources,folds}=sourceData
 export const groups=['All','Computer vision','ML systems','Applications']
@@ -171,7 +171,7 @@ export function article(p){
       <div class="sample-result" role="status" aria-atomic="true"><strong></strong><span></span></div>
     </div>
     <p class="record-note">${p.note}</p>
-    ${archiveProof(p.id,url+'/blob/'+ref+'/'+file)}
+    ${archiveProof(p.id,lineView(url+'/blob/'+ref+'/'+file))}
     <div class="record-links">
       <a class="quiet-link" href="${url}/blob/${ref}/${file}" target="_blank" rel="noopener">${p.id==='face'?'Benchmark data':p.id==='rag'?'Architecture':'Implementation'} ${icon('arrow',16)}</a>
       <a class="quiet-link" href="${url}" target="_blank" rel="noopener">Repository ${icon('arrow',16)}</a>

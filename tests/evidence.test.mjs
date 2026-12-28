@@ -58,6 +58,7 @@ test('Three eight-seat globe layouts cover 15 linked skills and symmetric relati
     const revision=refs[parts[4]]||archive.sources[parts[4]]?.ref
     assert.match(revision,refPattern)
     assert.ok(link.includes('/blob/'+revision+'/'),name)
+    if(link.includes('.md'))assert.ok(link.includes('.md?plain=1#L'),link)
     const match=/#L(\d+)-L(\d+)$/.exec(link)
     assert.ok(match&&+match[2]>=+match[1]&&+match[1]>0,name)
     assert.equal(relatedSkills(i,i),false)
@@ -82,7 +83,7 @@ test('Each archive entry exposes three source ranges, a working example and a re
     const ranges=new Set()
     for(const [title,start,end,text] of decisions[id]){
       assert.ok(start>=1&&end>=start&&Number.isInteger(start)&&Number.isInteger(end))
-      const link=base+'#L'+start+'-L'+end
+      const link=base+(file.endsWith('.md')?'?plain=1':'')+'#L'+start+'-L'+end
       assert.ok(html.includes(link)&&html.includes(text)&&html.includes(title))
       ranges.add(link)
     }

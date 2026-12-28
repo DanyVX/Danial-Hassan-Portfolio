@@ -48,6 +48,8 @@ At commit [`31347cc`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/3
 
 **Verify** the [four projects](src/projects.mjs), [archive](src/library.mjs), [calculation models](src/models.mjs) and [detail checks](tests/details.py).
 
+The [source index](docs/source-index.md) lists 60 distinct cited ranges in 25 files across 17 public repositories, plus the five dated changes. The pinned files and history dates were checked through GitHub. Markdown citations open in source view.
+
 ### 3 · Engineering Lab
 
 - [x] Break the four prints apart around the clean-merge warning, then let visitors investigate why separate edits can still fail together.

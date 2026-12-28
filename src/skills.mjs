@@ -1,5 +1,5 @@
 import refs from './revisions.json' with {type:'json'}
-import {profile} from './profile.mjs'
+import {profile,lineView} from './profile.mjs'
 import archive from './library-sources.json' with {type:'json'}
 
 export const skills=[
@@ -35,7 +35,7 @@ const sources=[
 ]
 export function evidence(i){
   const [slug,file]=sources[i]
-  return profile.github+'/'+slug+'/blob/'+(refs[slug]||archive.sources[slug].ref)+'/'+file
+  return lineView(profile.github+'/'+slug+'/blob/'+(refs[slug]||archive.sources[slug].ref)+'/'+file)
 }
 export const disciplines={
   all:[0,1,2,3,4,5,6,7],
