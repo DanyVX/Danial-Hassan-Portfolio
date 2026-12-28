@@ -20,7 +20,7 @@ The original archive, available project files and seven texts informed this chec
 
 ## 35 section checks
 
-V is verified behavior, layout or a content check. R is a reviewed visual or refinement judgment. **25 V and 10 R**. The earlier evidence register had 14 V, 11 partial and 10 review items. The styling judgments do not count as automated passes. Each destination has exactly seven rows. All filenames below are relative to `src/`. Test names refer to `tests/`. Numbered images refer to the screenshot archive.
+V is verified behavior, layout or a content check. R is a reviewed visual or refinement judgment. **25 V and 10 R**. The earlier evidence register had 14 V, 11 partial and 10 review items. The styling judgments do not count as automated passes. Each destination has exactly seven rows. All filenames below are relative to `src/`. Test names refer to `tests/`. Numbered images refer to the earlier visual review. See the [QA report](FINAL_QA.md) for the screenshots and walkthroughs captured for this release.
 
 | ID | Destination | Level | Result | What was checked | Source | Evidence |
 |---|---|---|---|---|---|---|

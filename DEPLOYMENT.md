@@ -1,5 +1,7 @@
 # Run and deploy
 
+The [GitHub release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0) provides the editable source, static deployment, evidence and SHA-256 checksums. Run `sha256sum -c SHA256SUMS.txt` from the download directory to verify all three ZIPs.
+
 ## Local project
 
 Extract the editable archive, enter its single project directory and use the Node.js LTS line. Minimum Node.js is 22.12. Tested with Node.js 24.22.3 and npm 11.19.1. The release includes a lockfile and a complete `dist/`.

@@ -74,6 +74,8 @@ Optional asset tools run from this directory. `python3 tools/cv.py` needs Report
 
 ## Release notes and evidence
 
+Download the editable source ZIP, static deployment ZIP, evidence ZIP and SHA-256 checksums from the [GitHub release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0).
+
 - [Implementation and five destinations](MASTER_BLUEPRINT.md) · [Stage and status register](PROJECT_STATUS.md) · [Changes](CHANGELOG.md)
 - [All 75 opportunities](FEATURE_REGISTER.md) · [35 additional storyboard concepts](STORYBOARD_VERIFICATION.md) · [Animation and controls](ANIMATION_SYSTEM.md)
 - [Seven briefs and 35 section checks](PROMPT_VERIFICATION.md) · [Reference comparison](COMPETITIVE_AUDIT.md) · [Results, reproduction and limits](FINAL_QA.md)
