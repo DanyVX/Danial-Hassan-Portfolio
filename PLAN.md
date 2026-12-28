@@ -2,7 +2,7 @@
 
 **Danial Hassan · Software & AI Engineer**
 
-[Source](src/) · [Run locally](README.md#open-the-included-build) · [Current build](dist/) · [Feature register](FEATURE_REGISTER.md) · [Change log](CHANGELOG.md)
+[Source](src/) · [Run locally](README.md#open-the-included-build) · [Current build](dist/) · [Screenshots](README.md#inside-the-portfolio) · [Feature register](FEATURE_REGISTER.md) · [Change log](CHANGELOG.md)
 
 The goal is to make my engineering decisions easy to inspect. A visitor can read the work in a minute, try a project without signing in or explore the motion and code in depth. The main route moves from an exploded DH switch into a map, through projects and a failure experiment, then back to the person behind them.
 

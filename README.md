@@ -44,6 +44,14 @@ A first install needs the npm registry or an existing package cache. The only bu
 - Hold **M** or use the eye control to inspect the page. Double-activate the header monogram at home. Try the loose key in the footer and the return control. The site starts silent. The motion switch respects reduced motion and lets you change it.
 - Tab and Shift+Tab move between controls. Use Enter or Space to activate buttons and Escape to close an open overlay. The text index remains available when scripting fails.
 
+## Inside the portfolio
+
+| [Project map](docs/views/map.jpg) | [Selected work](docs/views/work.jpg) |
+|---|---|
+| ![Four labels on a contour map](docs/views/map.jpg) | ![ListJet, Video Search, Transformer and PayBridge](docs/views/work.jpg) |
+| **[Failed integration check](docs/views/lab.jpg)** | **[Interactive desk](docs/views/desk.jpg)** |
+| ![Two worker paths and the failed contract](docs/views/lab.jpg) | ![Six selectable objects on the projected desk](docs/views/desk.jpg) |
+
 ## Edit the content
 
 | Change | Source |
