@@ -97,6 +97,13 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Capture desktop, phone and tablet screenshots plus two actual walkthroughs.
 - [x] Publish the [final QA report](FINAL_QA.md) and the source, deployment and evidence ZIPs on [GitHub Releases](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0). Download all four files linked from the release, including the checksum manifest, and verify the three ZIPs with SHA-256. The source matched all 202 files at `v1.2.0`, the deployment matched all 29 files in `dist/`, and the evidence matched the tagged QA report and four desktop screenshots. The evidence also includes three phone and tablet screenshots and two walkthroughs.
 
+## Patch verification
+
+- [x] Reproduce the WebKit failure on a rapid second tap in the 1.2.0 gallery. Keep cover rotation and replace its animated brightness filter with a separate shadow. Cover repeated selection and X-ray with [the regression test](tests/gallery.py).
+- [ ] Recover the case-specific motion from the interrupted workspace, keep the current gallery's activation on entry and check whether the two views can share lighter artwork.
+- [ ] Repeat constrained CPU measurements, reduce measured bottlenecks and document the remaining device limits.
+- [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
+
 ## Follow-up checks
 
 Cloud checks below used the production build from [`238571d`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/238571dbf76035bec9a1c01f8b16e5bca3fc6e0f).

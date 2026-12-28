@@ -107,8 +107,11 @@
   .work .section-bar .outline{font-size:0;gap:0;min-height:41px;width:41px;flex:none;padding:0}
   .work .index{display:flex;flex-direction:column;gap:0;align-items:stretch;margin-top:38px}
   .work .deck{order:0;display:block;width:min(76vw,50svh,400px);aspect-ratio:1;margin:0 auto}
-  .work .deck .cover{position:absolute;inset:0;transform:rotate(calc(var(--order) * (2.9deg + var(--fan) * 5.4deg + var(--spread,0) * 2deg))) translate(calc(var(--order) * (1.9% + var(--spread,0) * .86%)),calc(var(--order) * -1.42%)) scale(calc(1 - var(--order) * .036));transition:transform .61s var(--ease),filter .3s;translate:none;scale:1;rotate:0deg}
-  .work .deck .cover:not(.front){filter:brightness(.83);pointer-events:none}
+  .work .deck .cover{position:absolute;inset:0;transform:rotate(calc(var(--order) * (2.9deg + var(--fan) * 5.4deg + var(--spread,0) * 2deg))) translate(calc(var(--order) * (1.9% + var(--spread,0) * .86%)),calc(var(--order) * -1.42%)) scale(calc(1 - var(--order) * .036));transition:transform .61s var(--ease);translate:none;scale:1;rotate:0deg}
+  /* A brightness filter animated with the stack rotation can crash WebKit
+     during quick selection changes. Tint the underlying sheets separately. */
+  .work .deck .cover:not(.front){pointer-events:none}
+  .work .deck .cover:not(.front)::after{content:'';position:absolute;inset:0;background:#0003;pointer-events:none}
   .work .deck-notes{order:1;justify-content:space-between;margin-top:20px}
   .work .project-list{order:3;grid-template-columns:1fr;gap:0;margin-block:24px 0}
   .project-row{min-height:66px;gap:17px;justify-content:flex-start;border-top:1px solid var(--hair);padding-block:14px}
