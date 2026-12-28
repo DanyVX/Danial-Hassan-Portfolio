@@ -1,6 +1,12 @@
 # Danial Hassan · Software & AI Engineer
 
-An editable static portfolio. The supplied project is still the base. The main route follows a DH switch into four projects, a Concord experiment, a portrait and a contact page. A direct work link skips the scroll sequence.
+**[Portfolio plan and progress](PLAN.md)** · [Commit history](https://github.com/DanyVX/Danial-Hassan-Portfolio/commits/main/) · [Feature register](FEATURE_REGISTER.md) · [Deployment](DEPLOYMENT.md)
+
+An interactive portfolio built with native JavaScript, WebGL 2 and Canvas. An exploded DH switch unfolds into four project summits. Inspect a model, test a failing merge or go directly to the work.
+
+![Danial Hassan portfolio opening with the five-part DH switch](public/media/portfolio.jpg)
+
+The source is public. The live preview remains private and GitHub Pages is disabled.
 
 ## Open the included build
 

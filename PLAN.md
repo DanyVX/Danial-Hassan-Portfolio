@@ -1,0 +1,97 @@
+# Portfolio plan
+
+**Danial Hassan · Software & AI Engineer**
+
+[Source](src/) · [Run locally](README.md#open-the-included-build) · [Current build](dist/) · [Feature register](FEATURE_REGISTER.md) · [Change log](CHANGELOG.md)
+
+The goal is to make my engineering decisions easy to inspect. A visitor can read the work in a minute, try a project without signing in or explore the motion and code in depth. The main route moves from an exploded DH switch into a map, through projects and a failure experiment, then back to the person behind them.
+
+## Current delivery
+
+| Area | State |
+|---|---|
+| Portfolio | All five destinations implemented and browser-tested |
+| Content | 4 featured cases, 11 archive experiments, Concord, 15 linked skills and 5 dated changes |
+| Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
+| Build | Editable source and static output tracked together. Fresh GitHub clone rebuilt and 25 automated code checks passed. |
+| Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
+| Publication | Source public. Live preview access-controlled. GitHub Pages disabled. |
+
+## What to build and how to check it
+
+### 1 · Identity and the opening
+
+- [x] Keep Geist, Barlow Condensed and Plex. Lead with the name, role, plain-language work summary, CV, profile links and a direct route to Selected work.
+- [x] Type DANIAL, show the six bytes and form the letter shapes from points. Skip on input, repeat visits, deep links and reduced motion. Never hide the final name behind a stalled loader.
+- [x] Use five projected switch parts, pressure, a wire and code layer, a local lens, release shockwave and physical rebound. Retain touch and keyboard controls.
+- [x] Dissolve whole words into a contour surveyed from the actual map. Keep this reversible. The rejected blue concentric tunnel stays out.
+
+**Verify** by delaying the script, holding the switch, reversing the scroll and losing a WebGL context. See [world](src/world.js), [pressure](src/pressure.js), [ink transition](src/impression.js), [entry checks](tests/entry.py) and [recovery](tests/recovery.py).
+
+### 2 · Work and engineering evidence
+
+- [x] Connect four draggable terrain landmarks and an editorial index to the same case studies. Preserve direct URLs, Back, focus restoration, touch controls and reduced motion.
+- [x] Build an illustrated gallery with an X-ray view, component drawings, three inspectable stages per case and links to the relevant code.
+- [x] Give every case a local demonstration, changeable inputs, a comparison with the initial result and a clear statement of limits.
+- [x] Let visitors filter 11 smaller projects, try a scoped experiment for each and follow three source anchors per entry.
+
+| Project | Visitor action | Boundary |
+|---|---|---|
+| ListJet | Change supplier data, fees and margin. Follow the listing line and inspect its decision. | Nothing is posted to a marketplace. |
+| Video Search | Reweight visual and speech rankings, mute speech and inspect timestamps. | Three illustrated results. No video file or model download required. |
+| Transformer | Choose a token and remove the causal mask. | One illustrative head with fixed vectors. |
+| PayBridge | Test matching, duplicate claims, missing notifications and other edge cases. | Simulated records. Provider parsers remain unfinished in the underlying project. |
+
+**Verify** the [four projects](src/projects.mjs), [archive](src/library.mjs), [calculation models](src/models.mjs) and [detail checks](tests/details.py).
+
+### 3 · Engineering Lab
+
+- [x] Break the four prints apart around the clean-merge warning, then let visitors investigate why separate edits can still fail together.
+- [x] Replay two recorded Concord runs. Show the worker scopes, candidate, shared contract and separate approval step. Allow failure injection, repair, replay, rewind and reset.
+- [x] Align both traces on a shared scrubber with a movable divider. Show six inspectable nodes and the two source fixtures.
+- [x] Switch into retrieval or attention. Keep the corresponding project one action away.
+- [x] Carry the worker lines into the DH monogram, then reveal the portrait.
+
+**Verify** that the failure stays blocked, success needs approval and no branch, provider call or actual worker process is started by the site. See [fixture logic](src/fixture.mjs), [comparison](src/compare.mjs), [evidence](public/evidence/) and [journey tests](tests/journey.py).
+
+### 4 · About and capabilities
+
+- [x] Pair a first-person biography with a monochrome cap portrait, a dot print and an inspection treatment. The image is a generated interpretation of a reference.
+- [x] Provide an accessible résumé reader and a downloadable PDF.
+- [x] Build a rotating desk with magnification, arrow controls and six destinations. The laptop, notebook, CV, attention layers, receipt printer and robot each go somewhere useful.
+- [x] Show five expandable changes tied to real commit dates instead of speculating about personal milestones.
+- [x] Place 15 technologies across three eight-position groups. Rotate or stop the globe, select a technology, show relationships and link each decision to its case and source.
+
+**Verify** every desk exit and every skill. See [desk](src/desk.js), [skills](src/skills.mjs), [history](src/revisions.mjs), [globe](src/globe.js) and [desk tests](tests/desk.py).
+
+### 5 · Contact, return and discoveries
+
+- [x] Lift the preceding surface to expose a dark contact page. Keep the address, copy button, GitHub, LinkedIn, CV and return action visible without solving a puzzle.
+- [x] Give the closing letters springs, let the contour lines respond and add a small robot with expressions. Limit the loose Esc key to two evasive moves.
+- [x] Re-form DH from the closing letters on return. A second activation of the header mark reveals another short transformation.
+- [x] Provide hold-M inspection and an eye toggle, contextual cursor labels, magnetic feedback, opt-in sound and motion controls. Show real scene measurements.
+
+**Verify** copy success and fallback, keyboard dismissal, return and motion changes. See [contact](src/contact.js), [signature](src/signature.js), [inspection](src/diagnostics.js) and [position checks](tests/position.py).
+
+### 6 · Delivery and reliability
+
+- [x] Ship local fonts, media, artwork, mesh and shader files. Use WebGL 2 with Canvas and image fallbacks, a text index when scripting fails and a working 404 page.
+- [x] Support mobile portrait and landscape, keyboard use, reduced motion, browser history and short-window reflow. Check for overlaps, missing assets, runtime errors and leaked listeners.
+- [x] Run a clean install, development edit, production build, automated tests, browser checks and a fresh clone comparison.
+- [x] Capture desktop, phone and tablet screenshots plus two actual walkthroughs.
+- [ ] Finish publishing the final evidence documents and downloadable archives. Verify them against the repository after upload.
+
+## Follow-up checks
+
+These require a different test environment or an explicit publishing decision. They do not prevent local use.
+
+- [ ] Profile the hold, globe and full scroll on physical mid-range phones, including iOS Safari and Android Chrome.
+- [ ] Run a manual screen-reader pass and observe a first-time visitor without guidance.
+- [ ] Confirm external profile presentation from a signed-in account. The site already uses the supplied destinations.
+- [ ] Only if a public site is requested, choose a production origin, set canonical metadata and the intended indexing policy, then validate the host. Keep this separate from source publication.
+
+## Repository update practice
+
+The current development branch is [main](https://github.com/DanyVX/Danial-Hassan-Portfolio/commits/main/). Each verified change is committed and pushed as a coherent update. Runtime changes include a rebuilt `dist/` and their affected checks. Documentation-only changes leave build output intact. The commit history shows what actually reached GitHub. This plan records scope and decisions. It contains no preview session URLs, credentials or private conversation text.
+
+[Implementation guide](MASTER_BLUEPRINT.md) · [Motion system](ANIMATION_SYSTEM.md) · [Storyboard](STORYBOARD_VERIFICATION.md) · [Deployment](DEPLOYMENT.md)
