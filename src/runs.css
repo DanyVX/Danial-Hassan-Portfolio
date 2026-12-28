@@ -1,0 +1,43 @@
+/* One small set of run controls in the case, inline example and Lab. */
+.example .run-tools{border-top:1px solid #ffffff3b;margin-top:8px;padding-top:15px;letter-spacing:-.022em;color:#f8f9fa}
+.example-compare:not([hidden])+.run-tools{margin-top:20px}
+.run-actions,.saved-top,.saved-actions{display:flex;align-items:center;flex-wrap:wrap}
+.run-actions{gap:10px}
+.run-tools button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font:515 15px/1.15 Geist,sans-serif;letter-spacing:-.03em}
+.run-actions button{border:1px solid #ffffff65;border-radius:3px;flex:auto;padding:9px 12px}
+.run-actions button:hover,.run-actions button:focus-visible{color:#111316;background:var(--color);border-color:var(--color)}
+.run-actions .save-run{border-color:var(--color);color:var(--color)}
+.run-actions .save-run.editing .ic{display:none}
+.run-status:not(.sr){display:block;color:#d0d5df;font-size:14px;line-height:1.35}
+.run-status:not(.sr):not(:empty){margin-top:12px}
+.saved-run{margin-top:14px;scroll-margin-bottom:24px}
+.saved-top{justify-content:space-between;column-gap:10px;margin-bottom:7px}
+.saved-note{color:var(--color);font-weight:500;font-size:14px}
+.saved-actions{gap:16px}
+.saved-actions button{font-size:14px}
+.saved-actions button[aria-disabled=true]{color:#b7bfca;cursor:default}
+.saved-actions button:not([aria-disabled=true]):hover{color:var(--color);text-decoration:underline;text-underline-offset:4px}
+.saved-run table{border-collapse:collapse;width:100%;table-layout:fixed;line-height:1.3;text-align:left;font-variant-numeric:tabular-nums}
+.saved-run th,.saved-run td{padding:9px 6px 9px 0;border-top:1px solid #ffffff32;font-size:clamp(14px,3.85cqw,17px);overflow-wrap:anywhere}
+.saved-run th{color:#bec5cf;font-weight:450}
+.saved-run thead th{color:#f5f5f5;font-size:14px}
+.saved-run :is(td,th):last-child{padding-right:0}
+.saved-run th:first-child{width:29%}
+.saved-run tr.changed td:last-child{color:var(--color);font-weight:590;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.saved-run tbody tr:last-child *{font-weight:580;padding-top:14px;padding-bottom:1px}
+@container (max-width:340px){
+ .run-actions{gap:6px}
+ .run-actions button{font-size:14px;padding:7px 5px;gap:6px}
+ .run-tools .ic{width:15px}
+ .saved-run :is(td,th){font-size:13px;padding-right:5px}
+ .saved-run th:first-child{width:30%}
+ .saved-note{width:100%}
+ .saved-actions{justify-content:space-between;width:100%}
+}
+@container (max-width:255px){
+ .run-actions .ic{display:none}
+ .saved-run tbody tr,.saved-run thead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .saved-run tr th:first-child{grid-column:1/-1;width:100%;padding-bottom:3px}
+ .saved-run thead th:first-child{display:none}
+ .saved-run tr td,.saved-run tbody tr:last-child td{border-top:0;padding-top:3px}
+}

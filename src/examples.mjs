@@ -1,3 +1,4 @@
+import {icon} from './icons.mjs'
 import {bench} from './bench.mjs'
 import {sentence,claimCases,conditions,searches} from './models.mjs'
 
@@ -38,6 +39,27 @@ const examples=[
        ${buttonGroup(claimCases.map(c=>c.label),1,'Payment test case')}
      </div>`
 ]
+function runActions(i,prefix){
+  return `<div class="run-tools" data-run="${i}">
+    <div class="run-actions">
+      <button type="button" class="save-run" aria-controls="${prefix}saved-run">${icon('plus',17)}<span class="save-label">Save run</span></button>
+    </div>
+    <span class="run-status sr" role="status" aria-atomic="true"></span>
+    <div class="saved-run" id="${prefix}saved-run" hidden>
+      <div class="saved-top">
+        <span class="saved-note"></span>
+        <div class="saved-actions">
+          <button class="restore-run" type="button">${icon('reset',15)}Restore</button>
+          <button class="clear-run" type="button">Clear saved</button>
+        </div>
+      </div>
+      <table aria-label="Saved run compared with current settings">
+        <thead><tr><th scope="col">Setting</th><th scope="col">Saved</th><th scope="col">Current</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>`
+}
 export function exampleMarkup(i,prefix=''){
-  return examples[i](prefix)+bench(i)+`<div class="demo-output" aria-live="polite" aria-atomic="true"></div><div id="${prefix}logic-panel" class="demo-explain" hidden></div><button type="button" class="compare-example" aria-expanded="false" aria-controls="${prefix}compare-example">Compare with starting settings +</button><div id="${prefix}compare-example" class="example-compare" hidden aria-live="polite"></div>`
+  return examples[i](prefix)+bench(i)+`<div class="demo-output" aria-live="polite" aria-atomic="true"></div><div id="${prefix}logic-panel" class="demo-explain" hidden></div><button type="button" class="compare-example" aria-expanded="false" aria-controls="${prefix}compare-example">Compare with starting settings +</button><div id="${prefix}compare-example" class="example-compare" hidden aria-live="polite"></div>`+runActions(i,prefix)
 }

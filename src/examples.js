@@ -1,6 +1,8 @@
 import {$,$$} from './math.js'
 import {paintBench} from './bench.mjs'
-import {listing,usd,processListing,fusion,keys,queries,attention,sentence,claimCases,matchClaim} from './models.mjs'
+import {savedRun} from './run-store.js'
+import {describeRun,initialRuns} from './runs.mjs'
+import {usd,processListing,fusion,keys,queries,attention,sentence,claimCases,matchClaim} from './models.mjs'
 
 const demo = [
   ({cost,margin,ads,selection})=>{
@@ -58,7 +60,15 @@ export function example(root,index){
   const logic=$('.logic-toggle',panel),fields=$$('[data-field]',panel)
   const buttons=$$('[data-index]',panel)
   const compare=$('.compare-example',panel),comparison=$('.example-compare',panel)
-  let currentValues={}
+  const sync=savedRun(panel,index,values=>{
+    for(const [i,b] of buttons.entries())b.setAttribute('aria-pressed',String(i===values.selection))
+    for(const el of fields){
+      const value=values[el.dataset.field]
+      if(el.type==='checkbox')el.checked=value
+      else el.value=String(value)
+    }
+    read()
+  })
   const read=()=>{
     const values={selection:buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')}
     for(const el of fields){
@@ -71,7 +81,6 @@ export function example(root,index){
         el.style.setProperty('--fill',((el.value-el.min)/(el.max-el.min)*100)+'%')
       }
     }
-    currentValues=values
     paintBench(panel,index,values)
     const [result,details]=demo[index](values)
     const receipt=out.querySelector('.receipt')
@@ -81,15 +90,12 @@ export function example(root,index){
       receipt.replaceChildren(...template.content.firstChild.childNodes)
     }else out.innerHTML=result
     explain.innerHTML=details
-    updateComparison()
+    updateComparison(values)
+    sync(values)
   }
-  function updateComparison(){
-    let first,now
-    const v=currentValues
-    if(index===0){first=usd(listing(25,15,0).price);const r=processListing(v.cost,v.margin,v.ads,v.selection);now=r.accepted?usd(r.bill.price):'Skipped · '+r.label}
-    else if(index===1){const name=x=>x.length?'00:'+x[0].time+' · '+x[0].name:'No active channel';first=name(fusion(65));now=name(fusion(v.visual,v.silent,v.selection))}
-    else if(index===2){const name=(row,mask)=>{const w=attention(row,mask);return '“'+sentence[row]+'” → “'+sentence[w.indexOf(Math.max(...w))]+'”'};first=name(2,true);now=name(v.selection,v.mask)}
-    else{first=matchClaim(claimCases[1]).label;now=matchClaim(claimCases[v.selection]).label}
+  function updateComparison(values){
+    const first=describeRun(index,initialRuns[index]).summary
+    const now=describeRun(index,values).summary
     comparison.replaceChildren()
     for(const [title,value] of [['Starting settings',first],['Current settings',now]]){
       const row=document.createElement('div'),label=document.createElement('span'),result=document.createElement('strong')
