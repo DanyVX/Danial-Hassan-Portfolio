@@ -60,6 +60,9 @@
 </svg></a>
       <nav id="navigation" class="nav" aria-label="Main">
         <a href="#home" data-route="home" data-magnet aria-label="Home" aria-current="location"><span aria-hidden="true" data-scramble>Home</span></a><a href="#work" data-route="work" data-magnet aria-label="Work" ><span aria-hidden="true" data-scramble>Work</span></a><a href="#lab" data-route="lab" data-magnet aria-label="Lab" ><span aria-hidden="true" data-scramble>Lab</span></a><a href="#about" data-route="about" data-magnet aria-label="About" ><span aria-hidden="true" data-scramble>About</span></a><a href="#contact" data-route="contact" data-magnet aria-label="Contact" ><span aria-hidden="true" data-scramble>Contact</span></a>
+        <button class="open-find" type="button" title="Search portfolio (/)" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="/ Control+k Meta+k">
+    <svg class="ic ic-find" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m15.3 15.3 5.4 5.4"/></svg><span>Search</span>
+  </button>
       </nav>
       <div class="actions">
         <button type="button" class="motion-control" aria-label="Pause motion" title="Pause motion"><svg class="ic ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" stroke-width="3.2" /></svg><svg class="ic ic-play" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3.5v17L20 12Z" fill="currentColor" stroke="none"/></svg></button>
@@ -906,6 +909,27 @@
        <button class="desk-follow" type="button"><span></span> <svg class="ic ic-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
      </div>
     </div>
+  </dialog>
+<dialog id="finder" aria-labelledby="find-heading">
+   <div class="find-shell">
+    <div class="find-bar">
+      <h2 id="find-heading" class="sr">Search the portfolio</h2>
+      <svg class="ic ic-find" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m15.3 15.3 5.4 5.4"/></svg>
+      <input type="search" id="find-input" role="combobox" aria-label="Search the portfolio" aria-controls="find-options" aria-autocomplete="list" aria-expanded="true" placeholder="Find a project, tool or page" maxlength="90" spellcheck="false" autocomplete="off" enterkeyhint="go">
+      <button class="find-close" aria-label="Close search" type="button"><svg class="ic ic-close" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <div class="find-tabs" role="group" aria-label="Narrow search">
+      <button data-scope="All" type="button" aria-pressed="true">All</button><button data-scope="Work" type="button" aria-pressed="false">Work</button><button data-scope="Archive" type="button" aria-pressed="false">Archive</button><button data-scope="Tools" type="button" aria-pressed="false">Tools</button><button data-scope="Pages" type="button" aria-pressed="false">Pages</button>
+    </div>
+    <div class="find-panes">
+     <div class="find-stream">
+       <div id="find-options" role="listbox" aria-label="Search results"></div>
+       <div class="no-matches" hidden><strong>No matches.</strong><p>Try “video”, “Git” or “payments”.</p><button class="reset-find" type="button">Clear search</button></div>
+     </div>
+     <aside class="find-feature" aria-hidden="true"><div class="find-art"></div><strong></strong><p></p></aside>
+    </div>
+    <div class="find-foot"><span class="find-count" role="status"></span><span>↑ ↓ Choose &nbsp; ↵ Open &nbsp; Esc Close</span></div>
+   </div>
   </dialog>
 <div class="pointer" aria-hidden="true"><i></i><span></span><em></em></div>
 <div id="toast" role="status" aria-live="polite"></div>

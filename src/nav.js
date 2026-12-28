@@ -4,8 +4,9 @@ export function navigation(app){
   const root=document.documentElement, menu=$('.hamburger')
   const links=$$('a[data-route]')
   const stages=['home','map','work','lab','about','skills','contact']
-  const subroutes={archive:['#archive',0],history:['.revision-log',91],attention:['.lab-experiments',91]}
-  const known=id=>stages.includes(id)||Object.hasOwn(subroutes,id)
+  const subroutes={archive:['#archive',0],history:['.revision-log',91],attention:['.lab-experiments',91],retrieval:['.lab-experiments',91]}
+  const detail=id=>/^(archive|skill)\/[a-z0-9-]+$/.test(id)
+  const known=id=>stages.includes(id)||Object.hasOwn(subroutes,id)||detail(id)
   const mobile=matchMedia('(max-width:820px)')
   let req=0, focusFrame=0, page='', opened=false, bounds=[], end=0
   function measure(){
@@ -90,20 +91,27 @@ export function navigation(app){
   }
   function go(id,historyAction='push',instant=false,focus=true){
     if(!known(id))return
-    const sub=subroutes[id]
-    const to=sub?$(sub[0]):document.getElementById(id)
-    if(!to)return
     stop()
     if(opened)toggleMenu(false)
+    const sub=Object.hasOwn(subroutes,id)?subroutes[id]:null
+    const [family,key]=id.split('/')
+    const destination=detail(id)?(family==='skill'?app.skillRoute(key):app.archiveRoute(key)):null
+    if(detail(id)&&!destination){
+      go(family==='skill'?'skills':'archive',historyAction,instant,focus)
+      return
+    }
+    const to=destination?.anchor||(sub?$(sub[0]):document.getElementById(id))
+    if(!to)return
+    if(id==='retrieval'&&!$('[data-experiment="1"][aria-pressed="true"]'))$('[data-experiment="1"]').click()
     if(id==='attention'&&!$('[data-experiment="2"][aria-pressed="true"]'))$('[data-experiment="2"]').click()
     measure()
-    const offset=sub?to.getBoundingClientRect().top+scrollY-sub[1]:bounds[stages.indexOf(id)]
+    const offset=destination||sub?to.getBoundingClientRect().top+scrollY-(destination?.offset??sub[1]):bounds[stages.indexOf(id)]
     let target=clamp(offset,0,end)
     if(historyAction==='push'&&location.hash!=='#'+id){
       history.replaceState({...history.state,scroll:scrollY,reading:remember()},'',location.href)
       history.pushState({portfolio:true,scroll:target},'','#'+id)
     }
-    const dest=id==='map'?$('.map-view'):id==='about'?$('.bio'):to
+    const dest=destination?destination.focus:id==='map'?$('.map-view'):id==='about'?$('.bio'):to
     const y=scrollY,dist=target-y
     if(instant||app.pause||Math.abs(dist)<5){
       scrollTo(0,target)
@@ -132,7 +140,7 @@ export function navigation(app){
   for(const event of ['touchstart','wheel','pointerdown'])addEventListener(event,stop,{passive:true})
   addEventListener('keydown',e=>{
     if(opened&&e.key==='Tab'){
-      const order=[$('.identity'),...links,$('.motion-control'),$('.reality-control'),$('.top-cv'),menu].filter(el=>el.offsetWidth>0)
+      const order=[$('.identity'),...links,$('.open-find'),$('.motion-control'),$('.reality-control'),$('.top-cv'),menu].filter(el=>el.offsetWidth>0)
       const i=order.indexOf(document.activeElement)
       e.preventDefault()
       order[(i+(e.shiftKey?-1:1)+order.length)%order.length].focus({preventScroll:true})
@@ -170,6 +178,7 @@ export function navigation(app){
       }
     }else{
       if(app.modal){app.closeCase?.(false);return}
+      if(detail(id)){go(id,'none',true,!initial);return}
       if(!initial&&Number.isFinite(history.state?.scroll)){
         if(history.state.reading)restore(history.state.reading)
         else scrollTo(0,history.state.scroll)
@@ -181,5 +190,5 @@ export function navigation(app){
   addEventListener('popstate',()=>route(false))
   measure()
   requestAnimationFrame(()=>route(true))
-  return {go,measure,active,stop,remember,restore}
+  return {go,measure,active,stop,remember,restore,dismissMenu:()=>{if(opened)toggleMenu(false)}}
 }

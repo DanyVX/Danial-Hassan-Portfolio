@@ -13,7 +13,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 | Portfolio | All five destinations implemented and browser-tested |
 | Content | 4 featured cases, 11 archive experiments, Concord, 15 linked skills and 5 dated changes |
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
-| Build | Editable source and static output tracked together. Fresh GitHub clone rebuilt and 25 automated code checks passed. |
+| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 27 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
 | Publication | Source public. Live preview access-controlled. GitHub Pages disabled. |
 
@@ -77,7 +77,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 Make the extra project depth useful to a visitor who has only a minute. The additions share the current typography, project art and motion preferences.
 
-- [ ] Add a searchable index for projects, smaller experiments, technical skills, the desk, CV and key destinations. Support touch, arrow keys, Enter, Escape and a keyboard shortcut.
+- [x] Add a searchable index with 43 destinations across projects, smaller experiments, technical skills, the desk, CV and key destinations. Support touch, arrow keys, Enter, Escape, / and Ctrl or Cmd + K. Direct links can open individual experiments and skill evidence. See [routing tests](tests/finder.py).
 - [ ] Let visitors save a local run from each of the four project models, restore inputs and compare a saved result against current settings.
 - [ ] Render an illustrated, downloadable result card from the actual inputs and outputs. Explain the model limits on the exported card and keep user data local.
 - [ ] Verify the index, saved state, clearing, export, narrow layouts and keyboard paths. Rebuild the tracked site and refresh the screenshots.

@@ -1,3 +1,4 @@
+import {skillSlugs} from './find-data.mjs'
 import pointFile from './earth.mesh'
 import {$,$$, approach, clamp, fitCanvas} from './math.js'
 import {skills,disciplines,evidence,relatedSkills} from './skills.mjs'
@@ -140,6 +141,16 @@ export function globe(app){
     choose(group.includes(activeSkill)?activeSkill:group[0])
     app.refresh()
   })
+  app.skillRoute=slug=>{
+    const i=skillSlugs.indexOf(slug)
+    if(i<0)return
+    if(!disciplines[discipline].includes(i))discipline=Object.keys(disciplines).find(name=>disciplines[name].includes(i))
+    filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.discipline===discipline)))
+    choose(i)
+    // Suppress incidental hovers as the globe passes under the pointer.
+    suppressHoverUntil=performance.now()+1900
+    return {anchor:wrap,focus:buttons[i],offset:Math.min(105,innerHeight*.15)}
+  }
   for(const link of $$('.bio-skill'))link.addEventListener('click',()=>{
     const i=Number(link.dataset.bioSkill);discipline='all'
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.discipline==='all')))

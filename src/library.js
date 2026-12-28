@@ -63,6 +63,14 @@ export function archive(app){
     for(const [i,b] of records.entries())b.hidden=group!==0&&library[i].group!==group
     open(stacked.matches?-1:records.findIndex(b=>!b.hidden))
   }
+  // A search or a direct fragment may target a project that is filtered out.
+  app.archiveRoute=id=>{
+    const i=library.findIndex(item=>item.id===id)
+    if(i<0)return
+    if(records[i].hidden)filter(0)
+    if(active!==i)open(i)
+    return {anchor:stacked.matches?records[i]:grid,focus:records[i],offset:95}
+  }
   filters.forEach((b,i)=>b.addEventListener('click',()=>filter(i)))
   records.forEach((b,i)=>{
     b.addEventListener('click',()=>open(active===i&&stacked.matches?-1:i,true))

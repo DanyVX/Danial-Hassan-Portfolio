@@ -51,8 +51,10 @@ export function desk(app){
     if(sound)app.sfx('pin')
     update()
   }
-  function open(){
+  let previous=origin
+  function open(from=origin){
     if(app.modal||app.menu||!sheet.showModal)return
+    previous=from
     app.nav.stop()
     app.modal=true
     app.cursor.hide()
@@ -76,7 +78,7 @@ export function desk(app){
     root.classList.remove('desk-open')
     app.modal=false
     app.cursor.hide()
-    origin.focus({preventScroll:true})
+    previous.focus({preventScroll:true})
     app.refresh()
   }
   function navigate(){
@@ -89,7 +91,8 @@ export function desk(app){
     if(i===4&&app.showCase?.('listjet',true,origin))$('#case .try-link').click()
     if(i===5)app.nav.go('contact')
   }
-  origin.addEventListener('click',open)
+  app.openDesk=open
+  origin.addEventListener('click',()=>open())
   follow.addEventListener('click',navigate)
   closeButton.addEventListener('click',close)
   sheet.addEventListener('cancel',event=>{event.preventDefault();close()})

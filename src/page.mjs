@@ -1,3 +1,4 @@
+import {findButton,findMarkup} from './find.mjs'
 import {deskMarkup} from './desk.mjs'
 import {metadata,readingView} from './static.mjs'
 import {cvMarkup} from './cv.mjs'
@@ -50,6 +51,7 @@ function header(){
       <a data-magnet href="#home" class="identity" title="Home · Double-click to inspect the mark" aria-label="Danial Hassan, home">${mark}</a>
       <nav id="navigation" class="nav" aria-label="Main">
         ${routes.map(([key,title],i)=>`<a href="#${key}" data-route="${key}" data-magnet aria-label="${title}" ${i===0?'aria-current="location"':''}><span aria-hidden="true" data-scramble>${title}</span></a>`).join('')}
+        ${findButton()}
       </nav>
       <div class="actions">
         <button type="button" class="motion-control" aria-label="Pause motion" title="Pause motion">${icon('pause',16)}${icon('play',15)}</button>
@@ -159,6 +161,7 @@ ${header()}
 ${contactMarkup()}
 ${cvMarkup()}
 ${deskMarkup()}
+${findMarkup()}
 <div class="pointer" aria-hidden="true"><i></i><span></span><em></em></div>
 <div id="toast" role="status" aria-live="polite"></div>
 </body></html>`

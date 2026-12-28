@@ -1,3 +1,4 @@
+import {finder} from './find.js'
 import {desk} from './desk.js'
 import {reader} from './cv.js'
 import {diagnostics} from './diagnostics.js'
@@ -42,6 +43,7 @@ reader(app)
 desk(app)
 const visual=world(app)
 app.nav=navigation(app)
+finder(app)
 const narrative=storyBeats(app)
 const technical=diagnostics(app)
 

@@ -41,7 +41,7 @@ export function follower(app){
     }
   }
   function move(e){
-    if(e.pointerType!=='mouse'||app.pause||root.classList.contains('desk-open')||e.clientX>=root.clientWidth){hide();return}
+    if(e.pointerType!=='mouse'||app.pause||(root.classList.contains('desk-open')||root.classList.contains('finding'))||e.clientX>=root.clientWidth){hide();return}
     const {clientX:x,clientY:y}=e
     if(!show){
       for(const part of tail){part.x=x;part.y=y}
