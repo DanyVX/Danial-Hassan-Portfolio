@@ -56,7 +56,7 @@ export function aboutMarkup(){
         </button>
         <div class="orbital" role="group" aria-label="Select a skill to view a project">${skills.map(skill).join('')}</div>
       </div>
-      <div id="skill-info" class="skill-info" aria-live="polite">
+      <div id="skill-info" class="skill-info">
         <div class="skill-details">
           <span class="skill-name mono">${skills[0][1]}</span><p>${skills[0][3]}</p>
         </div>

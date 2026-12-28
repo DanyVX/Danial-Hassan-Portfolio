@@ -70,6 +70,7 @@ def visit(browser, w, h):
             assert pinned.match(path) and '#L' in path, path
             lines.add(path)
         assert len(lines) == 3, lines
+        expect(loc('#case .case-flow .change-note')).to_have_text(loc('#case .flow-description').text_content())
         if name == 'video':
             frames = loc('#case [data-time]')
             assert frames.count() == 3
@@ -77,6 +78,7 @@ def visit(browser, w, h):
                 frame.click()
                 expect(frame).to_have_attribute('aria-pressed', 'true')
                 assert loc('#case .film-detail').inner_text()
+            expect(loc('#case .example .change-note')).to_have_text(loc('#case .film-detail').text_content())
         loc('.case-close').click()
         q.wait_for_selector('#case',state='hidden')
     done('4 illustrations, 12 line links, three frames, reset controls')
@@ -110,6 +112,7 @@ def visit(browser, w, h):
                 panel.locator('#offer').fill(price)
                 outputs.add(panel.locator('.sample-result').inner_text())
         assert len(outputs)>1, (i,outputs)
+        expect(loc('#archive > .change-note')).to_contain_text(panel.locator('.sample-result strong').text_content())
         panel.locator('.archive-proof summary').click()
         snippets=set()
         for step in panel.locator('[data-phase-index]').all():

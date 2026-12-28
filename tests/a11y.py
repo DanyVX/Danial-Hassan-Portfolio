@@ -34,6 +34,16 @@ with sync_playwright() as pw:
             for v in data['items']:
                 findings.append([width,label,v])
                 print(v['id'],len(v['nodes']),json.dumps(v['nodes'][:4]),flush=True)
+        # Re-exposing a populated live region after a modal closes can make
+        # Orca speak an unrelated experiment. Keep static text out of those
+        # regions. Ordinary results remain available in document order.
+        prefilled=p.evaluate("""()=>[...document.querySelectorAll(
+            '[aria-live=polite],[role=status],output'
+        )].filter(el=>el.getAttribute('aria-live')!=='off' &&
+            el.getClientRects().length && el.innerText.trim()
+        ).map(el=>[el.className,el.innerText.slice(0,80)])""")
+        assert not prefilled,prefilled
+        print(width,'PASS no prefilled result announcements on entry',flush=True)
         scan('Main page')
         p.keyboard.press('/')
         p.wait_for_selector('#finder[open]')

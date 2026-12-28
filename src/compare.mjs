@@ -13,17 +13,17 @@ function summary(kind){
 }
 export function comparison(){
   return `<div class="parallel">
-    <div class="parallel-label"><h4>Follow both runs</h4><output for="both-stage"></output></div>
+    <div class="parallel-label"><h4>Follow both runs</h4><output for="both-stage" aria-live="off"></output></div>
     <div class="split">
       ${summary('compatible')}${summary('incompatible')}
       <div class="split-line" aria-hidden="true"><span>↔</span></div>
       <input class="split-control" type="range" min="31" max="69" value="50" aria-label="Resize the compatible and incompatible runs">
     </div>
     <label class="timeline">Both runs<input id="both-stage" type="range" min="0" max="5" value="5" aria-label="Move both runs through the same stages"></label>
-    <p class="parallel-note" aria-live="polite"></p>
+    <p class="parallel-note"></p>
   </div>`
 }
-export function bindComparison(root,app){
+export function bindComparison(root,app,announce){
   const divider=root.querySelector('.split-control'),both=root.querySelector('#both-stage'),split=root.querySelector('.split')
   function setSide(){
     const left=Number(divider.value)
@@ -54,6 +54,6 @@ export function bindComparison(root,app){
     ][stage]
   }
   divider.oninput=setSide
-  both.oninput=()=>{paint();app.sfx('step')}
+  both.oninput=()=>{paint();announce(root.querySelector('.parallel-note').textContent);app.sfx('step')}
   setSide();paint()
 }

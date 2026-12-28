@@ -4,6 +4,7 @@
 - **Motion** Frame timing adapts Canvas point density during the hold and the ink fold. The skill labels move without a layout pass on every frame. Character artwork is prepared the first time inspection opens.
 - **Back to top** The footer lettering forms the DH mark when the return control is visible, even after a change of motion settings leaves a small amount of scrolling left.
 - **Illustrated search** All 43 destinations have a distinct preview. The 15 skills are printed on individual keys. Open a desktop preview directly or scan the drawings beside the results on a phone. The sheet loads with Search.
+- **Screen readers** Named the pricing and visual weight sliders explicitly. Changes to examples, source stages, skills and Lab readings now have short announcements. Opening and closing another part of the site no longer repeats the initial results in Orca.
 - **Verification** Added tests for rapid selection, moving case artwork, adaptive detail and constrained CPU behavior. The optional [browser runner](tools/verify.py) covers desktop, touch, reduced motion, HTTP delivery and accessibility. See [the test report](FINAL_QA.md).
 
 # Changes in 1.2.0

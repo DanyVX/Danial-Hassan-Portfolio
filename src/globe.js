@@ -1,3 +1,4 @@
+import {feedback} from './feedback.js'
 import {skillSlugs} from './find-data.mjs'
 import pointFile from './earth.mesh'
 import {$,$$, approach, clamp, fitCanvas} from './math.js'
@@ -29,6 +30,7 @@ export function globe(app){
   let globe
   app.earthPoints=pointFile.byteLength/4
   let angle=-.39, pitch=.32, spin=-.096,active=false, pointId=-1,seen=false
+  const announce=feedback(wrap)
   let yawOff=0, tiltOff=0, d, c, activeSkill=0, pointer=0,oldY=0
   const lerp=buttons.map((_,i)=>({x:0,y:0,tx:0,ty:0,orbitX:0,orbitY:0,cx:skills[i][4],cy:skills[i][5],slot:i,width:83}))
   const observer=new IntersectionObserver(([item])=>{
@@ -119,6 +121,7 @@ export function globe(app){
     const p=projects[project]
     $('.skill-name').textContent=skill
     $('.skill-details p').textContent=desc
+    if(commit)announce(skill+'. '+desc)
     if(p){
       link.dataset.case=p.id
       link.href='#project/'+p.id

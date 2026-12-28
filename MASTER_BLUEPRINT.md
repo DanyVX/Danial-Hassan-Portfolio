@@ -30,6 +30,7 @@ High-commitment effects are optional. The gallery, keyboard links and reading in
 3. `world.js` chooses the GPU or software renderer. `pressure.js`, `mechanism.js`, `overlay.js`, `impression.js`, `terrain.js` and `markers.js` share projected geometry, movement and native hit targets. `src/site.css` defines stylesheet order.
 4. `work.js`, `library.js`, `examples.js` and `lab.js` run local examples. Project records, public commit IDs, line anchors and the two disposable Concord JSON fixtures are separately editable. No source checkout runs on the visitor's device.
 5. `darkroom.js`, `desk.js`, `globe.js`, `cv.js` and `contact.js` own independent interactions. `diagnostics.js` and `signature.js` provide inspection and the optional monogram discovery. `serve.mjs` delivers only the built files.
+6. `feedback.js` gives each active example a short status announcement. Persistent results stay in the reading order. This avoids replaying offscreen material when a native dialog restores the rest of the document.
 
 ## Search, experiment history and export
 

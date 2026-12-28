@@ -75,7 +75,7 @@ export function labMarkup(){
        </section>
        <div class="timeline"><label for="simulation-progress">Simulation stage</label><input id="simulation-progress" type="range" min="0" max="5" value="0" aria-valuetext="Stage 0 of 5"></div>
        <div class="lab-bottom">
-         <div class="annotation" role="status" aria-live="polite" aria-atomic="true">
+         <div class="annotation">
           <span class="lab-counter mono">00 / 05</span>
           <div><h4>${match.title}</h4><p>${match.text}</p></div>
          </div>

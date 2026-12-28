@@ -67,7 +67,7 @@ export function archiveProof(id,source){
    <div class="source-steps" role="group" aria-label="Engineering decisions">
     ${rows.map(([title],idx)=>`<button type="button" data-phase-index="${idx}" aria-pressed="${idx===0}"><small>0${idx+1}</small>${title}</button>`).join('')}
    </div>
-   <div aria-live="polite">${rows.map(([,from,to,decision],idx)=>`<div class="code-decision" ${idx?'hidden':''}>
+   <div>${rows.map(([,from,to,decision],idx)=>`<div class="code-decision" ${idx?'hidden':''}>
       <p>${decision}</p>
       <a href="${source}#L${from}-L${to}" target="_blank" rel="noopener">View lines ${from}–${to} ${icon('arrow',14)}</a></div>`).join('')}</div>
   </details>`

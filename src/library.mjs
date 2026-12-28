@@ -156,7 +156,7 @@ export function catalogue(){
 }
 function interactive(p){
   if(p.id==='face')return `<div class="folds" role="group" aria-label="Verification errors by fold">${folds.map((fold,i)=>`<button class="fold" type="button" data-pick="${i}" aria-label="Fold ${i+1}, ${fold.errors} errors" aria-pressed="false"><i style="--height:${Math.max(2,fold.errors*10)}%"></i><span>${i+1}</span></button>`).join('')}</div>`
-  if(p.id==='reprice')return `<div class="rule"><label for="offer">Competitor price</label><output for="offer">$24</output><input type="range" id="offer" min="8" max="42" value="24"></div>`
+  if(p.id==='reprice')return `<div class="rule"><label for="offer">Competitor price</label><output for="offer" aria-live="off">$24</output><input type="range" id="offer" min="8" max="42" value="24"></div>`
   return `<div class="options">${p.choices.map((choice,i)=>`<button type="button" data-pick="${i}">${choice}</button>`).join('')}</div>`
 }
 export function article(p){
@@ -168,7 +168,7 @@ export function article(p){
     <div class="sample" role="group" aria-label="${p.title}">
       <p class="prompt">${p.prompt}</p>
       ${interactive(p)}
-      <div class="sample-result" role="status" aria-atomic="true"><strong></strong><span></span></div>
+      <div class="sample-result"><strong></strong><span></span></div>
     </div>
     <p class="record-note">${p.note}</p>
     ${archiveProof(p.id,lineView(url+'/blob/'+ref+'/'+file))}

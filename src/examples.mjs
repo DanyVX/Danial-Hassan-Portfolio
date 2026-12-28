@@ -3,11 +3,11 @@ import {bench} from './bench.mjs'
 import {sentence,claimCases,conditions,searches} from './models.mjs'
 
 function slider(key,title,low,high,value,suffix='%',prefix='',idPrefix=''){
-  return `<label class="slider-row">
-    <span>${title}</span>
-    <output for="${idPrefix}ex-${key}" data-val="${key}">${prefix}${value}${suffix}</output>
+  return `<div class="slider-row">
+    <label for="${idPrefix}ex-${key}">${title}</label>
+    <output aria-live="off" for="${idPrefix}ex-${key}" data-val="${key}">${prefix}${value}${suffix}</output>
     <input id="${idPrefix}ex-${key}" type="range" min="${low}" max="${high}" step="1" value="${value}" data-field="${key}" data-pre="${prefix}" data-post="${suffix}">
-  </label>`
+  </div>`
 }
 function buttonGroup(labels,selection,label){
   return `<div class="button-group" role="group" aria-label="${label}">${labels.map((name,i)=>`<button data-index="${i}" aria-pressed="${i===selection}">${name}</button>`).join('')}</div>`
@@ -62,5 +62,5 @@ function runActions(i,prefix){
   </div>`
 }
 export function exampleMarkup(i,prefix=''){
-  return examples[i](prefix)+bench(i)+`<div class="demo-output" aria-live="polite" aria-atomic="true"></div><div id="${prefix}logic-panel" class="demo-explain" hidden></div><button type="button" class="compare-example" aria-expanded="false" aria-controls="${prefix}compare-example">Compare with starting settings +</button><div id="${prefix}compare-example" class="example-compare" hidden aria-live="polite"></div>`+runActions(i,prefix)
+  return examples[i](prefix)+bench(i)+`<div class="demo-output"></div><div id="${prefix}logic-panel" class="demo-explain" hidden></div><button type="button" class="compare-example" aria-expanded="false" aria-controls="${prefix}compare-example">Compare with starting settings +</button><div id="${prefix}compare-example" class="example-compare" hidden aria-live="polite"></div>`+runActions(i,prefix)
 }

@@ -1,4 +1,5 @@
 import {$,$$} from './math.js'
+import {feedback} from './feedback.js'
 import {bindComparison} from './compare.mjs'
 import {profile} from './profile.mjs'
 import revisions from './revisions.json' with {type:'json'}
@@ -10,6 +11,7 @@ import {example} from './examples.js'
 
 export function laboratory(app){
   const lab=$('#lab'), graph=$('.diagram',lab), knots=$$('.knot',graph)
+  const announce=feedback(lab)
   const variants=$$('[data-scenario]',lab)
   const run=$('.run',lab), single=$('.step',lab), restart=$('.reset',lab), previous=$('.previous-step',lab), timeline=$('#simulation-progress',lab)
   const title=$('.annotation h4',lab),copy=$('.annotation p',lab),ticker=$('.lab-counter',lab)
@@ -18,7 +20,7 @@ export function laboratory(app){
   const inspector=$('.trace',lab),buttons=$$('.knot-glyph',graph)
   let selected=-1
   const inject=$('.inject',lab),repair=$('.repair',lab)
-  bindComparison(lab,app)
+  bindComparison(lab,app,announce)
   function detail(){
     if(selected<0)return
     const [file,value,description]=inspectNode(selected,state)
@@ -103,6 +105,8 @@ export function laboratory(app){
     state=evaluate(kind,stage)
     if(state.done||state.approval)halt()
     paint()
+    const progress=timeline.getAttribute('aria-valuetext')
+    announce(`${progress}. ${state.title}${playing?'':'. '+state.text}`)
     if(stage>0)app.sfx('step')
   }
   function advance(){if(state.pending)change(state.stage+1)}

@@ -8,7 +8,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
-**37 of 42 checklist items complete.** The 1.2.1 patch adds six tasks to the original 36.
+**38 of 43 checklist items complete.** The 1.2.1 patch adds seven tasks to the original 36.
 
 | Area | State |
 |---|---|
@@ -106,6 +106,7 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Use sustained frame timing to adjust the hold, fold and skill labels. Defer character artwork to first inspection. Repeat the [4× CPU stress check](tests/stress.py) with the same Chromium instance settings for each version.
 - [x] Give all 43 search results their own artwork. Include 15 distinct skill keys, show thumbnails on compact screens and open the selected destination from its desktop preview. See [the print sheet](src/find-prints.mjs) and [browser checks](tests/finder.py).
 - [x] Start the return animation from the visible contact lettering even when the page stops 87 pixels short of the end. Test both landing positions on desktop and touch.
+- [x] Listen for stale results after modal close using Orca’s speech output log. Label every experiment slider explicitly, announce only deliberate changes and check the return to Search, About and Contact.
 - [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
 
 The expanded [accessibility checks](tests/a11y.py) covered 59 states across three viewport sizes with no failing WCAG rules at this stage. They include empty search, X-ray, the inspection panel, desk close-up and skill selection.
@@ -129,7 +130,7 @@ The earlier Cloud checks below used the production build from [`238571d`](https:
 
 - [ ] Run a manual screen-reader pass and observe a first-time visitor without guidance.
 
-  A fresh Chromium keyboard walk-through verified the accessible landmarks and names, the skip link, search result focus, case and CV dialogs, and focus restoration. The script-free view exposed 16 articles and the CV link. The [axe suite](tests/a11y.py) found zero failing rules in 44 scans at 1366 × 768, 390 × 844 and 320 × 568. A spoken screen-reader pass and observation of an unguided visitor still need separate sessions.
+  A fresh Chromium keyboard walk-through verified the accessible landmarks and names, the skip link, search result focus, case and CV dialogs, and focus restoration. The script-free view exposed 16 articles and the CV link. The [axe suite](tests/a11y.py) found zero failing rules in 44 scans at 1366 × 768, 390 × 844 and 320 × 568. The patch adds a 37-action pass through Chromium with Orca 48.1 and AT-SPI. Its speech output included the four main navigation links beyond Home, the project search, a named price control, a recalculation, the simulation stage, CV, desk, copy feedback and return link. A manual listening test and an unguided visitor session still need separate reviews.
 
 - [ ] Confirm external profile presentation from a signed-in account. The site already uses the supplied destinations.
 

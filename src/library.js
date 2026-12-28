@@ -1,17 +1,25 @@
 import {$,$$} from './math.js'
+import {feedback} from './feedback.js'
 import {article,library,foldStats,cartChange,priceRule,outcome} from './library.mjs'
 
 export function archive(app){
   const root=$('#archive'), preview=$('#archive-preview'), grid=$('.collection',root)
   const records=$$('.record',root),filters=$$('[data-group]',root)
+  const announce=feedback(root)
   const stacked=matchMedia('(max-width:820px)')
   let active=0,choice=-1,count=0
   function result(head,explain){
     $('.sample-result strong',preview).textContent=head
     $('.sample-result span',preview).textContent=explain
   }
+  function report(){
+    const head=$('.sample-result strong',preview).textContent
+    const body=$('.sample-result span',preview).textContent
+    announce(head+'. '+body)
+  }
   function price(input){
     const offer=Number(input.value),amount=priceRule(offer)
+    input.setAttribute('aria-valuetext','$'+offer)
     $('.rule output',preview).textContent='$'+offer
     result('$'+amount.toFixed(2),offer-1<15?'The floor keeps this offer at $15.':offer-1>32?'The seller’s ceiling caps the price at $32.':'One dollar below the competitor.')
   }
@@ -48,6 +56,7 @@ export function archive(app){
     preview.innerHTML=article(item)
     select(item.id==='face'||item.id==='cart'?-1:item.id==='rag'?1:0)
     if(reveal){
+      report()
       if(!app.pause)preview.animate([{opacity:.6,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
         {duration:260,easing:'ease-out'})
       const top=records[i].getBoundingClientRect().top
@@ -89,6 +98,7 @@ export function archive(app){
       const index=Number(step.dataset.phaseIndex)
       for(const [i,el] of $$('[data-phase-index]',preview).entries())el.setAttribute('aria-pressed',String(i===index))
       for(const [i,el] of $$('.code-decision',preview).entries())el.hidden=i!==index
+      announce($('.code-decision:not([hidden]) p',preview).textContent)
       app.sfx('step');app.refresh()
       return
     }
@@ -96,9 +106,14 @@ export function archive(app){
     if(!button)return
     const i=Number(button.dataset.pick)
     select(choice===i&&library[active].id==='face'?-1:i)
+    report()
     app.sfx('step')
   })
-  preview.addEventListener('input',e=>{if(e.target.id==='offer')price(e.target)})
+  preview.addEventListener('input',e=>{
+    if(e.target.id!=='offer')return
+    price(e.target)
+    report()
+  })
   stacked.addEventListener('change',()=>open(active<0?records.findIndex(b=>!b.hidden):active))
   open(stacked.matches?-1:0)
 }

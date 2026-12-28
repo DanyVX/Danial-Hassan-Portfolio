@@ -1,4 +1,5 @@
 import {icon} from './icons.mjs'
+import {feedback} from './feedback.js'
 import {bindCutaway} from './cutaway.mjs'
 import {$,$$,clamp,smooth,approach} from './math.js'
 import {projects} from './projects.mjs'
@@ -182,12 +183,14 @@ export function work(app){
     example(view,k,app)
     const flowButtons=$$('[data-flow]',details),playFlow=$('.flow-play',details)
     const layer=bindCutaway(details,k,p)
+    const announce=feedback($('.case-flow',details))
     let flowStep=0
     function flow(step){
       flowStep=step
       layer(step)
       for(const b of flowButtons)b.setAttribute('aria-pressed',String(Number(b.dataset.flow)===step))
       $('.flow-description',details).textContent=p.flowDetails[step]
+      announce(p.flowDetails[step])
     }
     function haltFlow(){stopFlow();playFlow.setAttribute('aria-pressed','false');playFlow.innerHTML='Play flow '+icon('play',14)}
     for(const btn of flowButtons)btn.addEventListener('click',()=>{haltFlow();flow(Number(btn.dataset.flow));app.sfx('pin')})

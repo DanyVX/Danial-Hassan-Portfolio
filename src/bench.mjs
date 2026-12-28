@@ -39,7 +39,7 @@ function artwork(i){
 function footage(){
   return `<div class="film-stage">
      <div class="film-strip" role="group" aria-label="Inspect ranked video frames">${moments.map((m,i)=>`<button type="button" class="film-frame" data-time="${m.time}" aria-pressed="false" aria-label="Inspect 00:${m.time}, ${m.name}">${artwork(i)}<span>00:${m.time}</span></button>`).join('')}</div>
-     <p class="film-detail" aria-live="polite"></p>
+     <p class="film-detail"></p>
    </div>`
 }
 function arcs(){
@@ -78,7 +78,7 @@ function moveItem(panel,v){
   })
 }
 
-function rank(panel,v){
+function rank(panel,v,announce){
   const order=fusion(v.visual,v.silent,v.selection)
   const stage=panel.querySelector('.film-stage')
   stage.hidden=!order.length
@@ -95,7 +95,10 @@ function rank(panel,v){
     frame.dataset.place=[1,0,2][i]
     frame.style.setProperty('--place',frame.dataset.place)
     frame.style.setProperty('--spin',[0,16,-16][i]+'deg')
-    frame.onclick=()=>inspect(+frame.dataset.time)
+    frame.onclick=()=>{
+      inspect(+frame.dataset.time)
+      announce(stage.querySelector('.film-detail').textContent)
+    }
   }
   inspect(order[0].time)
 }
@@ -139,6 +142,6 @@ function devices(panel,v){
   })
   right.textContent=claim.notice?format(claim.notice):claim.missed?'Listener off':'No record'
 }
-export function paintBench(panel,index,values){
-  ;[moveItem,rank,connect,devices][index](panel,values)
+export function paintBench(panel,index,values,announce){
+  ;[moveItem,rank,connect,devices][index](panel,values,announce)
 }

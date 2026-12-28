@@ -105,7 +105,7 @@ function caseMarkup(project,i) {
           <p>${p.story}</p>
           <h3>Design decision</h3>
           <p>${p.choice}</p>
-          <div class="case-flow" role="group" aria-label="Explore the ${p.name} pipeline"><h3>How it works</h3><div class="flow-steps">${p.flow.map((stage,j)=>`<button type="button" data-flow="${j}" aria-pressed="${j===0}"><span class="mono">0${j+1}</span>${stage}</button>`).join('')}</div>${cutaway(i,p,repo(p)+'/blob/'+revisions[p.repo]+'/'+p.source)}<p class="flow-description" aria-live="polite">${p.flowDetails[0]}</p><button type="button" class="flow-play" aria-pressed="false">Play flow ${icon('play',14)}</button></div>
+          <div class="case-flow" role="group" aria-label="Explore the ${p.name} pipeline"><h3>How it works</h3><div class="flow-steps">${p.flow.map((stage,j)=>`<button type="button" data-flow="${j}" aria-pressed="${j===0}"><span class="mono">0${j+1}</span>${stage}</button>`).join('')}</div>${cutaway(i,p,repo(p)+'/blob/'+revisions[p.repo]+'/'+p.source)}<p class="flow-description">${p.flowDetails[0]}</p><button type="button" class="flow-play" aria-pressed="false">Play flow ${icon('play',14)}</button></div>
           <ul class="tools">${p.stack.map(label=>`<li>${label}</li>`).join('')}</ul>
           ${links}
         </div>

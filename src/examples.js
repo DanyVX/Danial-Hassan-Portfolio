@@ -1,4 +1,5 @@
 import {$,$$} from './math.js'
+import {feedback} from './feedback.js'
 import {paintBench} from './bench.mjs'
 import {savedRun} from './run-store.js'
 import {describeRun,initialRuns} from './runs.mjs'
@@ -56,6 +57,7 @@ const demo = [
 
 export function example(root,index,app){
   const panel=$('.example',root)
+  const announce=feedback(panel)
   const out=$('.demo-output',panel), explain=$('.demo-explain',panel)
   const logic=$('.logic-toggle',panel),fields=$$('[data-field]',panel)
   const buttons=$$('[data-index]',panel)
@@ -71,7 +73,7 @@ export function example(root,index,app){
     }
     read()
   })
-  const read=()=>{
+  const read=(changed=true)=>{
     const values={selection:buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')}
     for(const el of fields){
       const {field,pre,post}=el.dataset
@@ -84,7 +86,7 @@ export function example(root,index,app){
       }
     }
     current=values
-    paintBench(panel,index,values)
+    paintBench(panel,index,values,announce)
     const [result,details]=demo[index](values)
     const receipt=out.querySelector('.receipt')
     if(index===0&&receipt&&result.startsWith('<div class="receipt">')){
@@ -93,12 +95,13 @@ export function example(root,index,app){
       receipt.replaceChildren(...template.content.firstChild.childNodes)
     }else out.innerHTML=result
     explain.innerHTML=details
-    updateComparison(values)
+    const resultInfo=describeRun(index,values)
+    updateComparison(resultInfo.summary)
     sync(values)
+    if(changed)announce(`${resultInfo.label} ${resultInfo.value}. ${resultInfo.caption}`)
   }
-  function updateComparison(values){
+  function updateComparison(now){
     const first=describeRun(index,initialRuns[index]).summary
-    const now=describeRun(index,values).summary
     comparison.replaceChildren()
     for(const [title,value] of [['Starting settings',first],['Current settings',now]]){
       const row=document.createElement('div'),label=document.createElement('span'),result=document.createElement('strong')
@@ -116,10 +119,10 @@ export function example(root,index,app){
       explain.scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
     }
   })
-  panel.addEventListener('input',read)
+  panel.addEventListener('input',()=>read())
   for(const btn of buttons)btn.addEventListener('click',()=>{
     for(const b of buttons)b.setAttribute('aria-pressed',String(b===btn))
     read()
   })
-  read()
+  read(false)
 }

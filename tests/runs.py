@@ -37,12 +37,23 @@ def run(b,w,h):
         if i:hit(C+'.next-case')
         expect(L(C+'.case-article')).to_have_attribute('data-project',name)
         expect(L(C+'.saved-run')).to_be_hidden()
+        # Populated results must not be read as fresh updates on dialog return.
+        note=L(C+'.example .change-note')
+        expect(note).to_have_attribute('role','status')
+        expect(note).to_be_empty()
+        assert L(C+'.demo-output').get_attribute('aria-live') is None
+        names = [['Supplier cost', 'Target margin', 'Promoted listing fee'], ['Visual weight'], [], []]
+        sliders = L(C+'.example input[type=range]')
+        expect(sliders).to_have_count(len(names[i]))
+        for idx, label in enumerate(names[i]):
+            expect(sliders.nth(idx)).to_have_accessible_name(label)
         start=L(C+'.demo-output').text_content()
         hit(C+'.save-run')
         expect(L(C+'.saved-run')).to_be_visible()
         expect(L(C+'.saved-note')).to_have_text('Saved on this device')
         expect(L(C+'.restore-run')).to_be_disabled()
         change(i)
+        expect(note).to_contain_text(['Suggested price','First match','Strongest attention','Claim decision'][i])
         now=L(C+'.demo-output').text_content()
         assert now!=start
         assert L(C+'.saved-run .changed').count()>=2
@@ -65,6 +76,7 @@ def run(b,w,h):
     q.goto(url+'#retrieval')
     q.reload()
     lab='.experiment-panel '
+    expect(L(lab+'.change-note')).to_be_empty()
     expect(L(lab+'.saved-run')).to_be_visible()
     hit(lab+'.restore-run')
     expect(L(lab+'[data-field=visual]')).to_have_value('23')
