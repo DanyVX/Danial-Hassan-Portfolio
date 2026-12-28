@@ -8,6 +8,8 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
+**31 of 36 checklist items complete.**
+
 | Area | State |
 |---|---|
 | Portfolio | All five destinations implemented and browser-tested |
@@ -16,6 +18,8 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 | Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 32 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
 | Publication | Source public. Live preview access-controlled. GitHub Pages disabled. |
+
+At commit [`31347cc`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/31347ccda4a3bea3be42563784641f17972f8a25), 29 of 36 checklist items were marked complete. A fresh checkout rebuilt the tracked `dist/` byte for byte, passed all 32 code tests and passed the local HTTP delivery checks. Chromium passed search, saving, restoring, clearing, blocked storage and PNG export checks across desktop and narrow touch viewports. The four repository screenshots at that commit predated those features. GitHub Pages was disabled, there were no GitHub releases, and the linked `FINAL_QA.md` was missing from `main`.
 
 ## What to build and how to check it
 
@@ -80,8 +84,10 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Add a searchable index with 43 destinations across projects, smaller experiments, technical skills, the desk, CV and key destinations. Support touch, arrow keys, Enter, Escape, / and Ctrl or Cmd + K. Direct links can open individual experiments and skill evidence. See [routing tests](tests/finder.py).
 - [x] Let visitors save a local run from each of the four project models, restore inputs and compare a saved result against current settings. Use the same four slots in Work, cases and Lab. Keep an in-memory copy if browser storage is unavailable. See [saved-run tests](tests/runs.py).
 - [x] Render an illustrated, downloadable result card from the actual inputs and outputs. Feed it through a miniature print slot, give the reader a preview and a full-resolution PNG, and skip the motion when asked. Explain the model limits on the card and keep user data local.
-- [ ] Give each of the four covers a specific motion. Feed the receipt, move the film, separate the attention layers and lift the payment slip. Keep the underlying art, the X-ray lens and the static version intact.
-- [ ] Verify the index, saved state, clearing, export, narrow layouts and keyboard paths. Rebuild the tracked site and refresh the screenshots.
+- [x] Give each cover a short animation when selected in view. ListJet feeds the receipt, Video Search advances the film, Transformer separates the attention layers and PayBridge lifts the payment slip. The artwork settles back in place. X-ray and reduced motion use the resting artwork.
+- [x] Verify search, saving, restoring, clearing and exporting on desktop and narrow touch layouts, including keyboard paths. Rebuild `dist/` and refresh the [map](docs/views/map.jpg), [work](docs/views/work.jpg), [Lab](docs/views/lab.jpg) and [desk](docs/views/desk.jpg) screenshots. The work screenshot shows the Transformer layers partway through the animation.
+
+**Verify** the [cover artwork](src/editions.mjs) and [motion](src/gallery.css) with keyboard selection and touch controls. The Chromium checks exercised all four covers at 1440 × 900 and 390 × 844, including X-ray, reduced motion and opening a case. See the [search](tests/finder.py), [saved-run](tests/runs.py) and [PNG export](tests/cards.py) checks.
 
 ### 7 · Delivery and reliability
 

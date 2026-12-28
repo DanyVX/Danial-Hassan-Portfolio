@@ -27,6 +27,33 @@
 .deck:hover .cover.front .edition{transform:perspective(680px) rotateX(var(--tiltx,0deg)) rotateY(var(--tilty,0deg)) scale(1.075);transition:transform .1s linear}
 .deck .cover:not(.front) .reverse-print{clip-path:circle(0% at 50% 50%)}
 .paused .cover{translate:none;rotate:none;scale:1;--rest:0deg}
+
+/* Play the selected print once as it enters view. The lens stays on its own layer. */
+.js:not(.paused,.case-open) .deck.in-view:not(.xray) .cover.front{
+  .cover-receipt{transform-origin:262px 369px;animation:feed-receipt 820ms ease-in-out}
+  .cover-film{animation:advance-film 940ms var(--ease)}
+  :is(.cover-attention-top,.cover-attention-middle,.cover-attention-bottom){animation:separate-attention 970ms ease-in-out}
+  .cover-attention-top{--layer-offset:-48px}
+  .cover-attention-middle{--layer-offset:-9px}
+  .cover-attention-bottom{--layer-offset:29px}
+  .cover-voucher{transform-origin:410px 570px;animation:lift-voucher 890ms ease-in-out}
+}
+@keyframes feed-receipt{
+  44%{transform:scaleY(1.13)}
+  72%{transform:scaleY(1.09)}
+}
+@keyframes advance-film{
+  38%{transform:translateX(-116px)}
+  58%{transform:translateX(-116px)}
+}
+@keyframes separate-attention{
+  48%,60%{transform:translateY(var(--layer-offset))}
+}
+@keyframes lift-voucher{
+  46%,57%{transform:translate(38px,-48px) rotate(-5deg)}
+  82%{transform:translateY(5px) rotate(1deg)}
+}
+
 .work .project-list{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);border-bottom:1px solid var(--hair);margin-bottom:26px}
 .project-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:90px;padding:clamp(21px,2vw,41px) 0}
 .row-no{position:absolute;top:0;left:0;opacity:0}

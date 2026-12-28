@@ -2,6 +2,7 @@ import {cutaway} from './cutaway.mjs'
 import {catalogue} from './library.mjs'
 import {projects} from './projects.mjs'
 import {icon} from './icons.mjs'
+import {coverArt,coverPatterns} from './editions.mjs'
 export function projectMarkers(){
   return projects.map((p,i)=>`<div class="landmark" style="--color:${p.color}">
    <a href="#project/${p.id}" data-case="${p.id}" class="pin" aria-label="Open ${p.name}"><span class="map-label"><b class="mono">0${i+1}</b>${p.name} ${icon('arrow',15)}</span><span class="pinpoint" aria-hidden="true"></span></a></div>`).join('')
@@ -14,8 +15,8 @@ import {exampleMarkup} from './examples.mjs'
 
 const repo=p=>profile.github+'/'+p.repo
 const target='target="_blank" rel="noopener"'
-export function poster(p,i){
-  return `<svg class="edition edition-${i}" role="img" aria-label="${p.art}" viewBox="0 0 800 800" focusable="false"><rect width="800" height="800" fill="${p.color}"/><text x="46" y="720" font-size="126" letter-spacing="-7" font-weight="650" fill="#141519">${p.name}</text><use href="./media/editions.svg#${p.id}"/></svg>`
+export function poster(p,i,art=`<use href="./media/editions.svg#${p.id}"/>`){
+  return `<svg class="edition edition-${i}" role="img" aria-label="${p.art}" viewBox="0 0 800 800" focusable="false"><rect width="800" height="800" fill="${p.color}"/><text x="46" y="720" font-size="126" letter-spacing="-7" font-weight="650" fill="#141519">${p.name}</text>${art}</svg>`
 }
 function entry(p,i){
   return `<li><a href="#project/${p.id}" class="project-row ${i===0?'current':''}" data-case="${p.id}" data-id="${i}" data-cursor="Open">
@@ -25,7 +26,7 @@ function entry(p,i){
 }
 function slide(p,i){
   return `<a class="cover ${i===0?'front cover-hit':''}" href="#project/${p.id}" data-case="${p.id}" data-cursor="Inspect" style="--color:${p.color};--order:${i};--slot:${i}" data-cover="${i}" aria-label="Open ${p.name}" tabindex="${i===0?0:-1}">
-    ${poster(p,i)}
+    ${poster(p,i,coverArt(i))}
     <div class="reverse-print" aria-hidden="true">${reversePrint(p,i)}</div>
     <span class="beam"></span>
   </a>`
@@ -59,6 +60,7 @@ export function workMarkup(){
       <div class="deck-panel">
        <div class="deck">
           ${projects.map(slide).join('')}
+          ${coverPatterns()}
        </div>
        <div class="deck-notes">
         <div class="cycle"><button type="button" class="prev" aria-label="Previous project">${icon('right',17)}</button><span class="mono current-id">01 / 04</span><button type="button" class="next" aria-label="Next project">${icon('right',17)}</button></div>

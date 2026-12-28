@@ -31,6 +31,10 @@ export function work(app){
     app.refresh()
   },{rootMargin:'12% 0px'})
   viewObserver.observe(section)
+  const deckObserver=new IntersectionObserver(([entry])=>{
+    deck.classList.toggle('in-view',entry.intersectionRatio>=.25)
+  },{threshold:.25})
+  deckObserver.observe(deck)
   function describe(){
     const p=projects[idx]
     $('#project-diagram').textContent=fixed?p.name+' architecture. '+p.flow.join(' → '):''
