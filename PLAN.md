@@ -73,7 +73,16 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 **Verify** copy success and fallback, keyboard dismissal, return and motion changes. See [contact](src/contact.js), [signature](src/signature.js), [inspection](src/diagnostics.js) and [position checks](tests/position.py).
 
-### 6 · Delivery and reliability
+### 6 · Find work and take an experiment with you
+
+Make the extra project depth useful to a visitor who has only a minute. The additions share the current typography, project art and motion preferences.
+
+- [ ] Add a searchable index for projects, smaller experiments, technical skills, the desk, CV and key destinations. Support touch, arrow keys, Enter, Escape and a keyboard shortcut.
+- [ ] Let visitors save a local run from each of the four project models, restore inputs and compare a saved result against current settings.
+- [ ] Render an illustrated, downloadable result card from the actual inputs and outputs. Explain the model limits on the exported card and keep user data local.
+- [ ] Verify the index, saved state, clearing, export, narrow layouts and keyboard paths. Rebuild the tracked site and refresh the screenshots.
+
+### 7 · Delivery and reliability
 
 - [x] Ship local fonts, media, artwork, mesh and shader files. Use WebGL 2 with Canvas and image fallbacks, a text index when scripting fails and a working 404 page.
 - [x] Support mobile portrait and landscape, keyboard use, reduced motion, browser history and short-window reflow. Check for overlaps, missing assets, runtime errors and leaked listeners.
