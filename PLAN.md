@@ -99,12 +99,23 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 
 ## Follow-up checks
 
-These require a different test environment or an explicit publishing decision. They do not prevent local use.
+Cloud checks below used the production build from [`238571d`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/238571dbf76035bec9a1c01f8b16e5bca3fc6e0f).
 
 - [ ] Profile the hold, globe and full scroll on physical mid-range phones, including iOS Safari and Android Chrome.
+
+  A 412 × 839 Chromium touch emulation passed hold and release, globe selection and pause, and scrolling from the top to the footer without a script error. Isolated Cloud stress samples with the Canvas renderer and 4× CPU slowdown measured animation callback rates of about 6 Hz during the hold, 5 Hz on the globe, and 3 Hz during the full scroll. These measurements describe the Cloud browser. Physical iOS Safari and Android Chrome profiling remains open.
+
 - [ ] Run a manual screen-reader pass and observe a first-time visitor without guidance.
+
+  A fresh Chromium keyboard walk-through verified the accessible landmarks and names, the skip link, search result focus, case and CV dialogs, and focus restoration. The script-free view exposed 16 articles and the CV link. The [axe suite](tests/a11y.py) found zero failing rules in 44 scans at 1366 × 768, 390 × 844 and 320 × 568. A spoken screen-reader pass and observation of an unguided visitor still need separate sessions.
+
 - [ ] Confirm external profile presentation from a signed-in account. The site already uses the supplied destinations.
+
+  Both profile URLs in the built site match the supplied destinations. GitHub's authenticated account API and public profile API both returned `DanyVX` and the display name Danial Hassan. LinkedIn returned HTTP 999 to the public Cloud request. Signed-in visual review of the profile pages remains open.
+
 - [ ] Only if a public site is requested, choose a production origin, set canonical metadata and the intended indexing policy, then validate the host. Keep this separate from source publication.
+
+  The tracked build serves `noindex,nofollow,noarchive` without a canonical URL. A local check with a test origin confirmed canonical and social image URLs while preserving the existing robots policy. The Cloud preview returned HTTP 401 without authentication, and GitHub Pages is disabled. A production origin and host check depend on a public deployment decision.
 
 ## Repository update practice
 
