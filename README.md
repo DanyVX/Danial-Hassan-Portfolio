@@ -70,6 +70,8 @@ Linux may also need Playwright's browser system dependencies. Chromium tests pre
 | ![Four labels on a contour map](docs/views/map.jpg) | ![ListJet, Video Search, Transformer and PayBridge](docs/views/work.jpg) |
 | **[Failed integration check](docs/views/lab.jpg)** | **[Interactive desk](docs/views/desk.jpg)** |
 | ![Two worker paths and the failed contract](docs/views/lab.jpg) | ![Six selectable objects on the projected desk](docs/views/desk.jpg) |
+| **[Illustrated search](docs/views/search.jpg)** | **[Printable experiment](docs/views/run-card.jpg)** |
+| ![Archive results and matching artwork](docs/views/search.jpg) | ![A saved ListJet pricing experiment](docs/views/run-card.jpg) |
 
 ## Edit the content
 
@@ -94,4 +96,4 @@ Download the editable source ZIP, static deployment ZIP, evidence ZIP and SHA-25
 
 - [Implementation and five destinations](MASTER_BLUEPRINT.md) · [Stage and status register](PROJECT_STATUS.md) · [Changes](CHANGELOG.md)
 - [All 75 opportunities](FEATURE_REGISTER.md) · [35 additional storyboard concepts](STORYBOARD_VERIFICATION.md) · [Animation and controls](ANIMATION_SYSTEM.md)
-- [Seven briefs and 35 section checks](PROMPT_VERIFICATION.md) · [Reference comparison](COMPETITIVE_AUDIT.md) · [Results, reproduction and limits](FINAL_QA.md)
+- [Seven briefs and 35 section checks](PROMPT_VERIFICATION.md) · [Reference comparison](COMPETITIVE_AUDIT.md) · [Linked source lines](docs/source-index.md) · [Results, reproduction and limits](FINAL_QA.md)

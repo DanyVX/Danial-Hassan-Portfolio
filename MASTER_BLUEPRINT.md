@@ -31,4 +31,11 @@ High-commitment effects are optional. The gallery, keyboard links and reading in
 4. `work.js`, `library.js`, `examples.js` and `lab.js` run local examples. Project records, public commit IDs, line anchors and the two disposable Concord JSON fixtures are separately editable. No source checkout runs on the visitor's device.
 5. `darkroom.js`, `desk.js`, `globe.js`, `cv.js` and `contact.js` own independent interactions. `diagnostics.js` and `signature.js` provide inspection and the optional monogram discovery. `serve.mjs` delivers only the built files.
 
+## Search, experiment history and export
+
+- `find-data.mjs` derives 43 destinations from the project, archive, page and skill records. Each entry points to one of four project prints, a supplied site image or a symbol from `find-prints.mjs`. `find.js` opens the destination using the normal case, navigation or dialog controls. Compact layouts show thumbnails. The search field never sends text to a server.
+- `run-store.js` and `runs.mjs` share one optional, validated example per featured project between Work, the case and the corresponding Lab panel. An unavailable storage API falls back to memory. The user chooses when to save, replace, restore or clear the inputs.
+- `card.js` imports `print-run.js` on demand. The local card redraws the matching art, calculation and underlying example as a 1200 × 1500 PNG. The export dialog returns focus to the original control.
+- The [source index](docs/source-index.md) records the revisions and line ranges behind the demos and labels. Pin a new revision and check its line numbers when updating a source.
+
 The original eight phases and current 17 stages are mapped in [Project status](PROJECT_STATUS.md). [README](README.md) gives the edit points and [QA](FINAL_QA.md) explains reproducible tests and residual limits.
