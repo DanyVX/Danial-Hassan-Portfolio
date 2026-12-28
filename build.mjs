@@ -1,5 +1,6 @@
 import {build} from 'esbuild'
 import {cp,writeFile,mkdir,access} from 'node:fs/promises'
+import {findPrints} from './src/find-prints.mjs'
 import {page} from './src/page.mjs'
 import {editions} from './src/editions.mjs'
 import {mark} from './src/icons.mjs'
@@ -18,6 +19,7 @@ await Promise.all([
   build({...options,entryPoints:['src/main.js'],external:['./print-run.js'],outfile:'dist/site.js', loader:{'.mesh':'binary','.glsl':'text'}}),
   build({...options,entryPoints:['src/site.css'],outfile:'dist/style.css', external:['./fonts/*','./media/*']}),
 ])
+await writeFile('dist/media/find-prints.svg',findPrints())
 await writeFile('dist/media/editions.svg',editions())
 const html = page(process.env.SITE_URL)
 await writeFile('dist/index.html',html)

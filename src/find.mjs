@@ -11,7 +11,7 @@ export function findMarkup(){
     <div class="find-bar">
       <h2 id="find-heading" class="sr">Search the portfolio</h2>
       ${icon('find',25)}
-      <input type="search" id="find-input" role="combobox" aria-label="Search the portfolio" aria-controls="find-options" aria-autocomplete="list" aria-expanded="true" placeholder="Find a project, tool or page" maxlength="90" spellcheck="false" autocomplete="off" enterkeyhint="go">
+      <input type="search" id="find-input" role="combobox" aria-label="Search the portfolio" aria-controls="find-options" aria-autocomplete="list" aria-expanded="true" placeholder="Search portfolio" maxlength="90" spellcheck="false" autocomplete="off" enterkeyhint="go">
       <button class="find-close" aria-label="Close search" type="button">${icon('close',23)}</button>
     </div>
     <div class="find-tabs" role="group" aria-label="Narrow search">
@@ -22,7 +22,7 @@ export function findMarkup(){
        <div id="find-options" role="listbox" aria-label="Search results"></div>
        <div class="no-matches" hidden><strong>No matches.</strong><p>Try “video”, “Git” or “payments”.</p><button class="reset-find" type="button">Clear search</button></div>
      </div>
-     <aside class="find-feature" aria-hidden="true"><div class="find-art"></div><strong></strong><p></p></aside>
+     <button type="button" class="find-feature"><span class="find-art" aria-hidden="true"></span><strong></strong><span class="find-summary"></span></button>
     </div>
     <div class="find-foot"><span class="find-count" role="status"></span><span>↑ ↓ Choose &nbsp; ↵ Open &nbsp; Esc Close</span></div>
    </div>

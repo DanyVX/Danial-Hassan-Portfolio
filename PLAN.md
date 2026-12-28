@@ -8,14 +8,14 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
-**35 of 41 checklist items complete.** The 1.2.1 patch adds five tasks to the original 36.
+**36 of 41 checklist items complete.** The 1.2.1 patch adds five tasks to the original 36.
 
 | Area | State |
 |---|---|
 | Portfolio | All five destinations implemented and browser-tested |
 | Content | 4 featured cases, 11 archive experiments, Concord, 15 linked skills and 5 dated changes |
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
-| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 33 automated code checks. |
+| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 34 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
 | Publication | Source and [v1.2.0 release downloads](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0) public. Live preview access-controlled. GitHub Pages disabled. |
 
@@ -102,7 +102,7 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Reproduce the WebKit failure on a rapid second tap in the 1.2.0 gallery. Keep cover rotation and replace its animated brightness filter with a separate shadow. Cover repeated selection and X-ray with [the regression test](tests/gallery.py).
 - [x] Share 13 SVG pieces across cases and the gallery, preserve activation on entry and replay the artwork after it reaches a case. The page HTML shrank from 225,200 to 179,519 bytes. See the [motion tests](tests/covers.py).
 - [x] Use sustained frame timing to adjust the hold, fold and skill labels. Defer character artwork to first inspection. Repeat the [4× CPU stress check](tests/stress.py) with the same Chromium instance settings for each version.
-- [ ] Give the search catalogue destination-specific artwork. Bring the preview to compact screens, let visitors open the selected drawing directly and check every result in three engines.
+- [x] Give all 43 search results their own artwork. Include 15 distinct skill keys, show thumbnails on compact screens and open the selected destination from its desktop preview. See [the print sheet](src/find-prints.mjs) and [browser checks](tests/finder.py).
 - [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
 
 The expanded [accessibility checks](tests/a11y.py) covered 59 states across three viewport sizes with no failing WCAG rules at this stage. They include empty search, X-ray, the inspection panel, desk close-up and skill selection.

@@ -32,6 +32,24 @@ def run(b,w,h):
     q.goto(url)
     q.wait_for_selector('html.is-ready')
     show()
+    if phone:
+        expect(L('.find-thumb')).to_have_count(43)
+        q.wait_for_function("""()=>[...document.querySelectorAll('.find-thumb svg use')].every(e=>e.getBBox().width>0)
+                    && [...document.querySelectorAll('.find-thumb img')].every(img=>img.naturalWidth>0)""")
+        assert rows.evaluate_all("rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)")
+    else:
+        for i in range(43):
+            title=rows.nth(i).locator('strong').inner_text()
+            expect(L('.find-feature')).to_have_accessible_name('Open '+title)
+            q.wait_for_function("""()=>{const el=document.querySelector('.find-art img,.find-art use')
+                return el?.naturalWidth>0 || (el?.getBBox && el.getBBox().width>0)}""")
+            field.press('ArrowDown')
+        expect(rows.first).to_have_attribute('aria-selected','true')
+        field.fill('explore my desk')
+        click('.find-feature')
+        expect(L('#desk')).to_be_visible()
+        click('.desk-close')
+        show()
     for scope,n in [('Archive',11),('Tools',15),('Work',4),('Pages',13),('All',43)]:
         click('[data-scope='+scope+']')
         expect(rows).to_have_count(n)
@@ -87,6 +105,6 @@ with sync_playwright() as pw:
     for name in sys.argv[1:] or ['chromium']:
         b=getattr(pw,name).launch(**({'executable_path':shutil.which('chromium')} if name=='chromium' else {}))
         print(name,b.version,flush=True)
-        for w,h in [(1366,768),(390,844)]:
+        for w,h in [(1366,768),(390,844),(320,568)]:
             run(b,w,h)
         b.close()

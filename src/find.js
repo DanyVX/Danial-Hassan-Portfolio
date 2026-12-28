@@ -1,29 +1,31 @@
 import {$,$$} from './math.js'
-import {matches} from './find-data.mjs'
-import {icon,mark} from './icons.mjs'
+import {matches,artwork} from './find-data.mjs'
+import {icon} from './icons.mjs'
 
 export function finder(app){
   const page=document.documentElement,trigger=$('.open-find'),sheet=$('#finder')
   const query=$('#find-input'),options=$('#find-options'),feature=$('.find-feature')
   const scopes=$$('[data-scope]',sheet),count=$('.find-count'),empty=$('.no-matches')
   let results=[],active=0,prior=trigger,scope='All',previousPrint=''
+  const narrow=matchMedia('(max-width:660px),(max-height:460px)')
+  function picture(item){
+    const url=artwork(item)
+    if(url.endsWith('.webp'))return `<img alt="" width="120" height="120" src="${url}" class="find-${item.id}">`
+    return `<svg aria-hidden="true" focusable="false" viewBox="0 0 120 120"><use height="120" width="120" href="${url}"/></svg>`
+  }
   function preview(item){
     feature.hidden=!item
     if(!item)return
     const cover=$('.find-art',feature)
     if(item.id!==previousPrint){
       previousPrint=item.id
-      cover.replaceChildren()
-      if(item.print>=0)cover.append($('.cover[data-cover="'+item.print+'"] .edition').cloneNode(true))
-      else if(item.group==='Archive'){
-        const initials=document.createElement('span')
-        initials.textContent=item.label.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()
-        cover.append(initials)
-      }else cover.innerHTML=mark
+      cover.innerHTML=picture(item)
+      feature.setAttribute('aria-label','Open '+item.label)
+      feature.scrollTop=0
       if(!app.pause)cover.animate([{opacity:.36,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
     }
     $('strong',feature).textContent=item.label
-    $('p',feature).textContent=item.summary
+    $('.find-summary',feature).textContent=item.summary
   }
   function highlight(i,move=false){
     if(!results.length)return
@@ -55,6 +57,7 @@ export function finder(app){
       const label=document.createElement('strong'),kind=document.createElement('span')
       label.textContent=item.label
       kind.textContent=item.group
+      if(narrow.matches)row.insertAdjacentHTML('afterbegin','<span class="find-thumb" aria-hidden="true">'+picture(item)+'</span>')
       row.append(label,kind)
       row.insertAdjacentHTML('beforeend',icon('arrow',16))
       fragment.append(row)
@@ -68,6 +71,16 @@ export function finder(app){
     if(results.length)highlight(0)
     else preview(null)
   }
+  // A software keyboard can reduce the visual viewport without resizing
+  // 100dvh. Keep the selected row visible above it, including after rotation.
+  function fit(){
+    const viewport=globalThis.visualViewport
+    if(!viewport||!sheet.open)return
+    sheet.style.setProperty('--find-height',viewport.height+'px')
+    sheet.style.setProperty('--find-top',viewport.offsetTop+'px')
+  }
+  globalThis.visualViewport?.addEventListener('resize',fit)
+  globalThis.visualViewport?.addEventListener('scroll',fit)
   function close(){
     if(!sheet.open)return
     sheet.close()
@@ -90,6 +103,7 @@ export function finder(app){
     scope='All'
     query.value=''
     sheet.showModal()
+    fit()
     render()
     query.focus({preventScroll:true})
     app.sfx('pin')
@@ -103,6 +117,13 @@ export function finder(app){
     else if(hit.id.startsWith('project/'))app.showCase(hit.id.slice(8),true,prior)
     else app.nav.go(hit.id,'push',true,true)
   }
+  feature.addEventListener('click',()=>activate(active))
+  narrow.addEventListener('change',()=>{
+    if(!sheet.open)return
+    const choice=active
+    render()
+    highlight(choice,true)
+  })
   query.addEventListener('input',render)
   query.addEventListener('keydown',e=>{
     if(e.isComposing)return

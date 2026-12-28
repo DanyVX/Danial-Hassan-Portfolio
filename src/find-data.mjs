@@ -34,8 +34,19 @@ export const catalogue=[
   ...projects.map((p,i)=>item('project/'+p.id,'Work',p.name,p.line,[p.type,...p.stack,p.repo,p.story,demoTerms[p.id],'demo'].join(' '),i)),
   ...pages.map(([id,label,summary,tags])=>item(id,'Pages',label,summary,tags)),
   ...library.map(p=>item('archive/'+p.id,'Archive',p.name,p.title,p.tools+' '+p.repo+' '+p.body)),
-  ...skills.map(([,name,project,text],i)=>item('skill/'+skillSlugs[i],'Tools',name,text,(projects[project]?.name||'Concord')+' technology',Number.isInteger(project)?project:-1))
+  ...skills.map(([,name,project,text],i)=>item('skill/'+skillSlugs[i],'Tools',name,text,(projects[project]?.name||'Concord')+' technology'))
 ]
+// The project illustrations already live in the gallery. Page and archive
+// artwork share a lighter sheet that is only requested on opening Search.
+export function artwork({id,print}){
+  if(id==='about')return './media/danial.webp'
+  if(id==='home')return './media/switch-small.webp'
+  if(id.startsWith('skill/'))return './media/find-prints.svg#tool-'+id.slice(6)
+  if(print>=0)return './media/editions.svg#'+projects[print].id
+  const plate=id.replace('archive/','')
+  return './media/find-prints.svg#'+plate
+}
+
 export function matches(query,group='All'){
   const phrase=normalize(query),words=phrase.split(' ').filter(Boolean)
   if(!phrase&&query.trim())return []
