@@ -56,6 +56,13 @@ export function signature(app){
     stop()
     w=innerWidth;h=innerHeight
     if(app.pause||app.menu||w<260||h<270||!$('.elastic').offsetWidth)return false
+    // The footer moves into view before the header changes color. Its
+    // return link already works at that point, including after a reflow.
+    // Sample the visible letters even when the last few pixels remain.
+    const clip=Math.max(0,$('.footer-wrap').getBoundingClientRect().top)
+    if(clip>=h)return false
+    const print=$('.invitation').getBoundingClientRect()
+    if(print.top>=h||print.bottom<=clip)return false
     const seeds=takeImprint(w,h)
     if(seeds.length<60)return false
     const stencil=stamp(paths,w<540?72:117,w<540?38:61)

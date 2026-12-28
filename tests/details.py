@@ -205,6 +205,19 @@ def visit(browser, w, h):
     q.wait_for_selector('.reprise',state='detached')
     assert q.evaluate('scrollY')<3
     done('Lost key, robot and return to DH')
+    # The contact panel can be read before the final scroll position.
+    # Its link must collect the letters even before the header switches.
+    q.evaluate('scrollTo(0,document.body.scrollHeight-innerHeight-87)')
+    q.wait_for_function("""()=>{
+        const link=document.querySelector('.return').getBoundingClientRect()
+        return link.top>0 && link.bottom<=innerHeight
+    }""")
+    assert q.evaluate('document.body.scrollHeight-innerHeight-scrollY')>40
+    loc('.return').click()
+    q.wait_for_selector('.reprise',state='attached')
+    q.wait_for_selector('.reprise',state='detached')
+    assert q.evaluate('scrollY')<3
+    done('Visible footer 87px before the end, return animation and landing')
     q.close()
 
 

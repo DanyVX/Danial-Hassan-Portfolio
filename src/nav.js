@@ -124,7 +124,7 @@ export function navigation(app){
       if(focus)afterScroll(dest)
       return
     }
-    const returning=id==='home'&&root.classList.contains('on-contact')&&app.signature.begin()
+    const returning=id==='home'&&app.signature.begin()
     const duration=returning?1290:clamp(660+Math.abs(dist)/innerHeight*405,800,1540)
     const start=performance.now()
     app.snapping=true

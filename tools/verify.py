@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ENGINES = ('webkit', 'chromium', 'firefox')
 SHARED = ('journey', 'responsive', 'expanded', 'position', 'desk', 'details',
           'continuity', 'finder', 'runs', 'cards', 'covers', 'gallery', 'inspection')
-CHROMIUM = ('browser', 'a11y', 'recovery', 'zoom', 'fallback', 'timeline')
-SERIAL = ('entry', 'performance', 'travel', 'stress')
+CHROMIUM = ('browser', 'a11y', 'zoom', 'fallback', 'timeline')
+SERIAL = ('entry', 'recovery', 'performance', 'travel', 'stress')
 
 
 def checks():

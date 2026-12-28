@@ -2,6 +2,7 @@
 
 - **Gallery and case studies** Fixed a WebKit page crash on rapid touch navigation. The deck shades moving covers with a separate overlay. Shared illustrations now move inside each case and use 45,681 fewer bytes of page markup.
 - **Motion** Frame timing adapts Canvas point density during the hold and the ink fold. The skill labels move without a layout pass on every frame. Character artwork is prepared the first time inspection opens.
+- **Back to top** The footer lettering forms the DH mark when the return control is visible, even after a change of motion settings leaves a small amount of scrolling left.
 - **Illustrated search** All 43 destinations have a distinct preview. The 15 skills are printed on individual keys. Open a desktop preview directly or scan the drawings beside the results on a phone. The sheet loads with Search.
 - **Verification** Added tests for rapid selection, moving case artwork, adaptive detail and constrained CPU behavior. The optional [browser runner](tools/verify.py) covers desktop, touch, reduced motion, HTTP delivery and accessibility. See [the test report](FINAL_QA.md).
 
