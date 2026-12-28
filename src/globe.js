@@ -42,7 +42,7 @@ export function globe(app){
     if(!d)return
     if(!seen){c=null;return}
     globe??=unpack()
-    ratio=Math.min(1.8,Math.max(1,900/d),devicePixelRatio>1?devicePixelRatio:1.5)
+    ratio=Math.min(app.constrained?1.4:1.8,Math.max(1,900/d),devicePixelRatio>1?devicePixelRatio:1.5)
     c=fitCanvas(earth,d,d,ratio)
     layer.width=layer.height=earth.width
     image=ink.createImageData(layer.width,layer.height)
@@ -73,7 +73,8 @@ export function globe(app){
       if(slot<0)continue
       const [u,v]=seat(slot,0,q.width)
       if(!seen||app.pause||stationary||!q.placed){
-        q.cx=u;q.cy=v;q.placed=true
+        q.baseX=q.cx=u;q.baseY=q.cy=v;q.placed=true;q.place=null
+        btn.style.translate='0px 0px'
         btn.style.setProperty('--left',u+'%')
         btn.style.setProperty('--top',v+'%')
       }
@@ -94,7 +95,7 @@ export function globe(app){
   function relationships(){
     const included=disciplines[discipline]
     const related=skills.map((_,i)=>included.includes(i)&&relatedSkills(i,activeSkill))
-    const pos=i=>[parseFloat(buttons[i].style.getPropertyValue('--left')),parseFloat(buttons[i].style.getPropertyValue('--top'))]
+    const pos=i=>[lerp[i].cx,lerp[i].cy]
     const [x,y]=pos(activeSkill)
     network.replaceChildren()
     buttons.forEach((button,i)=>{
@@ -228,38 +229,45 @@ export function globe(app){
     const reduced=app.pause||stationary
     if(pause.disabled!==app.pause)pause.disabled=app.pause
     const t=reduced?0:app.time
-    const rect=orbit.getBoundingClientRect()
+    const stillLabels=reduced||app.constrained
+    const rect=app.mouse.visible&&!reduced?orbit.getBoundingClientRect():null
     if(!active&&!reduced){
       angle+=dt*spin
       spin=approach(spin,-.099,1.84,dt)
       pitch=approach(pitch,.29,1.3,dt)
     }
-    const near=app.mouse.visible&&!reduced&&app.mouse.x>=rect.left-100&&app.mouse.x<=rect.right+100&&app.mouse.y>=rect.top-100&&app.mouse.y<=rect.bottom+100
+    const near=rect&&app.mouse.x>=rect.left-100&&app.mouse.x<=rect.right+100&&app.mouse.y>=rect.top-100&&app.mouse.y<=rect.bottom+100
     const dx=near?clamp((app.mouse.x-rect.left)/d-.5,-.6,.6):0
     const dy=near?clamp((app.mouse.y-rect.top)/d-.5,-.6,.6):0
     yawOff=approach(yawOff,dx*.18,4.5,dt);tiltOff=approach(tiltOff,-.13*dy,4.6,dt)
+    let moved=false
     for(let i=0;i<lerp.length;i++){
       const q=lerp[i]
       if(q.slot<0)continue
-      const [x,y]=seat(q.slot,t,q.width)
+      const [x,y]=seat(q.slot,stillLabels?0:t,q.width)
       q.cx=reduced?x:approach(q.cx,x,10,dt)
       q.cy=reduced?y:approach(q.cy,y,10,dt)
-      buttons[i].style.setProperty('--left',q.cx.toFixed(2)+'%')
-      buttons[i].style.setProperty('--top',q.cy.toFixed(2)+'%')
+      // Keep the original seat as the layout anchor. Translate the hit
+      // area and its label together without reflowing the page each frame.
+      const place=((q.cx-q.baseX)*d*.01).toFixed(2)+'px '+((q.cy-q.baseY)*d*.01).toFixed(2)+'px'
+      if(q.place!==place){
+        buttons[i].style.translate=q.place=place
+        moved=true
+      }
       if(near&&!buttons[i].inert){
         const mx=app.mouse.x-rect.left-d*q.cx*.01,my=app.mouse.y-rect.top-d*q.cy*.01
         const influence=Math.exp(-(mx*mx+my*my)/18000)
         q.tx=clamp(mx*.12*influence,-9,9);q.ty=clamp(my*.12*influence,-9,9)
       }else q.tx=q.ty=0
       q.x=approach(q.x,q.tx,10,dt);q.y=approach(q.y,q.ty,10,dt)
-      const phase=t*.43+i*2.1
-      q.orbitX=reduced?0:Math.sin(phase)*Math.min(5,d*.009)
-      q.orbitY=reduced?0:Math.cos(phase)*Math.min(4,d*.006)
+      const phase=(stillLabels?0:t*.43)+i*2.1
+      q.orbitX=stillLabels?0:Math.sin(phase)*Math.min(5,d*.009)
+      q.orbitY=stillLabels?0:Math.cos(phase)*Math.min(4,d*.006)
       buttons[i].style.zIndex=i===activeSkill?'4':Math.sin(phase)>0?'3':'2'
-      chips[i].style.scale=reduced?'1':String((.97+.03*(1+Math.sin(phase))).toFixed(3))
+      chips[i].style.scale=stillLabels?'1':String((.97+.03*(1+Math.sin(phase))).toFixed(3))
       chips[i].style.translate=reduced?'0 0':`${(q.x+q.orbitX).toFixed(2)}px ${(q.y+q.orbitY).toFixed(2)}px`
     }
-    for(const line of network.querySelectorAll('line')){
+    if(moved)for(const line of network.querySelectorAll('line')){
       const j=Number(line.dataset.target),a=lerp[activeSkill],b=lerp[j]
       line.setAttribute('x1',a.cx)
       line.setAttribute('y1',a.cy)

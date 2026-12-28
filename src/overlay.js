@@ -76,7 +76,7 @@ export function overlays(dust,paths,pins){
   }
   function atmosphere(s){
     const {p,energy:k,camera,focus}=s
-    const key=p>.30?[w,h,p,Math.round(s.velocity*70)*(p<.54),camera.yaw,camera.pitch,camera.zoom,focus.x,focus.y,focus.a,s.inspect].join():null
+    const key=p>.30?[w,h,p,Math.round(s.velocity*70)*(p<.54),camera.yaw,camera.pitch,camera.zoom,focus.x,focus.y,focus.a,s.inspect,s.lite].join():null
     if(key&&key===landKey)return
     landKey=key
     const nothing=p===0&&!s.gpu&&k<.01&&s.aim.z<.01&&!(s.wave.rebound&&s.wave.a>.01)

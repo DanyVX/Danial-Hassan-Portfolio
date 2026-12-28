@@ -24,7 +24,8 @@ export function vortex(c,s){
   c.fillStyle=glow
   c.fillRect(-radius*1.3,-radius*1.3,radius*2.6,radius*2.6)
   c.lineCap='round'
-  for(let i=0;i<lanes.length;i++){
+  const strands=s.lite?64:lanes.length,steps=s.lite?30:48
+  for(let i=0;i<strands;i++){
     const [u,v,w,b]=lanes[i]
     const phase=(i%4)*Math.PI/2+u*.84+.84*t+.59*Math.sin(b*12+t*.44)
     const start=(.104+v*.105)
@@ -33,7 +34,6 @@ export function vortex(c,s){
     c.globalAlpha=a*(.055+.19*b)
     c.strokeStyle=i%8===0?'#121a5a':i%3===1?'#173ffe':'#1226a0'
     c.beginPath()
-    const steps=48
     const begin=(t*(.155+.218*b)+v)%1
     for(let j=0;j<=steps;j++){
       const q=(j/steps)*(.4+u*.42)+.12*v
@@ -82,8 +82,10 @@ export function passage(c,s){
   const co=Math.cos(cam.yaw),si=Math.sin(cam.yaw)
   const pitch=cam.pitch,zoom=cam.zoom
   const height=s.tall?.63:.77
-  const detail=s.tall?94:s.low?129:166
-  const edge=Math.min(cols,245)
+  // Restore full topographic detail at the map, even on a slow device.
+  const tracing=s.lite&&p<.92
+  const detail=tracing?(s.tall?58:89):s.tall?94:s.low?129:166
+  const edge=Math.min(cols,tracing?110:245)
   const stages=1-smooth(.79,1,p)
   const mesh=!!s.inspect
   const width=c.canvas.width,high=c.canvas.height

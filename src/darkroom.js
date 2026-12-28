@@ -187,7 +187,7 @@ export function darkroom(app){
       }
     }
     if(light&&shade>.005&&clear<1){
-      const n=box.d>620?137:105
+      const n=app.constrained&&box.d<500?72:box.d>620?137:105
       const space=box.d/n
       g.fillStyle='#edf1ff'
       // The same columns become halftone dots before the photograph develops.

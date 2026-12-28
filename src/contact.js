@@ -125,20 +125,20 @@ export function finale(app){
     }
     const m=app.mouse
     const t=app.pause?0:app.time
-    const b=bot.getBoundingClientRect()
-    const mx=m.x-(b.x+b.width*.5),my=m.y-(b.y+b.height*.54)
-    const q=Math.hypot(mx,my)||1
     const looking=m.visible&&!app.pause
+    const b=looking?bot.getBoundingClientRect():null
+    const mx=looking?m.x-(b.x+b.width*.5):0,my=looking?m.y-(b.y+b.height*.54):0
+    const q=Math.hypot(mx,my)||1
     bot.style.setProperty('--ex',(looking?mx/q:0)*4+'px')
     bot.style.setProperty('--ey',(looking?my/q:0)*3+'px')
     const rise=smooth(.43,.885,progress)
     bot.style.setProperty('--rise',rise)
     bot.style.opacity=smooth(.12,.35,progress)
     cap.style.opacity=smooth(.48,.86,progress)
-    const title=invite.getBoundingClientRect()
+    const title=looking?invite.getBoundingClientRect():null
     const dx=looking?(m.x-title.left)/title.width:-2
     const dy=looking?clamp((m.y-title.top)/title.height,-.2,1.2):.5
-    const strength=1-smooth(.5,1.5,Math.abs((m.y-title.top)/title.height-.5))
+    const strength=looking?1-smooth(.5,1.5,Math.abs((m.y-title.top)/title.height-.5)):0
     for(let i=0;i<letters.length;i++){
       const v=letterMotion[i]
       const kick=(1-smooth(.15+i*.024,.52+i*.039,progress))*.76

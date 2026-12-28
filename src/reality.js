@@ -1,5 +1,5 @@
 // The inspection layer is generated from the same artwork as the project deck.
-// Only four small samples are rasterised, once, after the interface is ready.
+// Only four small samples are rasterised, once, on the first inspection request.
 import {projects} from './projects.mjs'
 export async function prepareInspection(){
   try{

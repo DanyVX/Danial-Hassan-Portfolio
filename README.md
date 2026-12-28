@@ -37,6 +37,22 @@ Each project has a single optional local save. Only pressing Save run or Update 
 
 A first install needs the npm registry or an existing package cache. The only build dependency is esbuild. There are no API keys, third-party font calls, remote rendering services or application servers to configure. External profile and source links leave the site. Serve only `dist/`. Search indexing is disabled in this release. See [Deployment](DEPLOYMENT.md) for publishing and privacy settings.
 
+## Run the browser checks
+
+The browser suite is optional for local development. Start the included preview first. In a second terminal, install Python Playwright and Pillow in a virtual environment, install the browser engines, and supply a local copy of axe-core for accessibility checks. The following commands use a POSIX shell.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install playwright==1.62.0 Pillow==13.0.0
+python -m playwright install chromium firefox webkit
+npm install --prefix .venv --no-save --ignore-scripts axe-core@4.11.1
+export AXE_PATH="$PWD/.venv/node_modules/axe-core/axe.min.js"
+python tools/verify.py --jobs 2
+```
+
+Linux may also need Playwright's browser system dependencies. Chromium tests prefer `chromium` on PATH and otherwise use Playwright's browser. The [runner](tools/verify.py) checks the served files, exercises all three engines and runs timing samples in isolation. `python tools/verify.py --list` lists each check. Use names to select a subset, for example `python tools/verify.py chromium-gallery webkit-gallery`. Logs go to `test-results/`. Set `TEST_URL` to the local server URL, with its trailing slash, when using a different port.
+
 ## Try it
 
 - Hold and release the switch. Scroll in either direction, drag the terrain or go straight to Selected work.

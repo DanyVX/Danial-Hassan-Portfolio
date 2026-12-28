@@ -76,7 +76,7 @@ export function software(canvas,img,plates){
     if(k<.01)return
     c.save()
     const d=face.d
-    const N=s.tall?42:57
+    const N=s.lite?32:s.tall?42:57
     const coord=new Float32Array(N*N*3)
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){
       const i=(y*N+x)*3
@@ -181,7 +181,9 @@ export function software(canvas,img,plates){
     const cx=Math.cos(s.rx+travel*.94),sx=Math.sin(s.rx+travel*.94)
     const cy=Math.cos(s.ry-travel*.45),sy=Math.sin(s.ry-travel*.45)
     const n=s.terrain.points.length/4
-    const num=idle?Math.min(6800*7,count):entry>0&&p===0&&!s.held?Math.min(10800*7,count):count
+    // The cloud is shuffled at construction. A prefix gives a fixed,
+    // evenly distributed lower-density sample without reseeding the image.
+    const num=s.lite||idle?Math.min(6800*7,count):entry>0&&p===0&&!s.held?Math.min(10800*7,count):count
     if(!particles){
       field.width=width;field.height=height
       particles=ctx.createImageData(width,height)
@@ -223,7 +225,7 @@ export function software(canvas,img,plates){
         py=mix(py,s.h*.56+ey*.31,blend)+wave*d*(.04*Math.sin(7*u+b*.92)+.06*v)
         alpha=(alpha+.12*blend)*seamy
       }
-      alpha*=show
+      alpha*=s.lite?show*1.15:show
       const xx=(px*ratio)|0,yy=(py*ratio)|0
       if(xx<1||yy<1||xx>=width-2||yy>=height-2||alpha<.045)continue
       const address=xx+yy*width

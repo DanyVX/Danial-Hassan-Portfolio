@@ -8,14 +8,14 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
-**32 of 36 checklist items complete.**
+**35 of 40 checklist items complete.** The 1.2.1 patch adds four verification tasks to the original 36.
 
 | Area | State |
 |---|---|
 | Portfolio | All five destinations implemented and browser-tested |
 | Content | 4 featured cases, 11 archive experiments, Concord, 15 linked skills and 5 dated changes |
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
-| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 32 automated code checks. |
+| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 33 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
 | Publication | Source and [v1.2.0 release downloads](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0) public. Live preview access-controlled. GitHub Pages disabled. |
 
@@ -101,12 +101,21 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 
 - [x] Reproduce the WebKit failure on a rapid second tap in the 1.2.0 gallery. Keep cover rotation and replace its animated brightness filter with a separate shadow. Cover repeated selection and X-ray with [the regression test](tests/gallery.py).
 - [x] Share 13 SVG pieces across cases and the gallery, preserve activation on entry and replay the artwork after it reaches a case. The page HTML shrank from 225,200 to 179,519 bytes. See the [motion tests](tests/covers.py).
-- [ ] Repeat constrained CPU measurements, reduce measured bottlenecks and document the remaining device limits.
+- [x] Use sustained frame timing to adjust the hold, fold and skill labels. Defer character artwork to first inspection. Repeat the [4× CPU stress check](tests/stress.py) with the same Chromium instance settings for each version.
 - [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
+
+Three separate runs of each build at 412 × 839 with touch, 2× pixels, Canvas and 4× CPU slowdown gave these median animation callback rates. A higher rate indicates more opportunities to draw. This measures the headless browser on one machine, with variation between runs. The scroll difference is small.
+
+| Scene | v1.2.0 | Current |
+|---|---:|---:|
+| Hold | 17.3 Hz | 20.6 Hz |
+| DH to terrain | 12.6 Hz | 18.9 Hz |
+| Globe | 14.7 Hz | 22.7 Hz |
+| Full scroll | 21.5 Hz | 22.6 Hz |
 
 ## Follow-up checks
 
-Cloud checks below used the production build from [`238571d`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/238571dbf76035bec9a1c01f8b16e5bca3fc6e0f).
+The earlier Cloud checks below used the production build from [`238571d`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/238571dbf76035bec9a1c01f8b16e5bca3fc6e0f).
 
 - [ ] Profile the hold, globe and full scroll on physical mid-range phones, including iOS Safari and Android Chrome.
 

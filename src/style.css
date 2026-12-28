@@ -141,7 +141,6 @@ html.paused .pause .ic-play{display:block}
   :root{--pad:6vw;--nav:clamp(64px,9svh,88px)}
   .theatre{--dim:min(107vw,53svh);--center:61%;--axis:32%}
   .world{background:radial-gradient(ellipse 65% 39% at 65% 30%,#0c151a,transparent 95%),var(--bg)}
-  .world:after{position:absolute;content:"";inset:47% 0 38%;background:linear-gradient(transparent 0%,#0b0d1050 65%,#0b0d10);pointer-events:none;opacity:var(--intro-alpha,1)}
   .sculpture{mask-image:none}
   .intro{align-items:flex-end;padding-bottom:14svh;padding-top:0}
   .intro-copy{width:min(83vw,45.4svh);margin-inline:auto;left:-2.4vw}
@@ -397,3 +396,5 @@ html.menu,html.case-open{overflow:hidden;overscroll-behavior:none}
  .title{filter:drop-shadow(0 1px 3px black)}
  button{border:1px solid currentColor}
 }
+
+@property --progress{syntax:"<number>";inherits:false;initial-value:0}

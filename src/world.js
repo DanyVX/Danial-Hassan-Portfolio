@@ -120,7 +120,6 @@ export function world(app){
     if(p!==lastProgress||forced){
       const x=stacked.matches?0:smooth(0,.33,p),y=stacked.matches?1:smooth(.67,.92,p)
       const a=stacked.matches?1:1-smooth(.04,.225,p)
-      stage.style.setProperty('--intro-alpha',a.toFixed(4))
       intro.style.opacity=a
       intro.style.visibility=a===0?'hidden':'visible'
       map.style.opacity=y
@@ -173,6 +172,7 @@ export function world(app){
     else travel=approach(travel,p,19,dt)
     if(Math.abs(p-travel)<.0007)travel=p
     s.p=travel
+    s.lite=!s.gpu&&!reduce&&app.constrained
     s.inspect=document.documentElement.classList.contains('reality')
     if(reduce&&s.p===lastProgress&&!forced&&!first)return
     if(first&&!stopped)since=app.now

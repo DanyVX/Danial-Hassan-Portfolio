@@ -84,7 +84,7 @@ html.scroll-reality .transmission{display:block}
 .satellite .skill-chip{display:flex;align-items:center;gap:7px}
 .satellite[hidden]{display:none}
 .capabilities .skill-network line{stroke-width:1.5;stroke-dasharray:3 4;stroke:#1a37ce;opacity:.97}
-.capabilities .satellite{transition:background .28s,border-color .28s,color .28s;will-change:left,top;touch-action:pan-y pinch-zoom}
+.capabilities .satellite{transition:background .28s,border-color .28s,color .28s;will-change:translate;touch-action:pan-y pinch-zoom}
 .capabilities .satellite:not(.related):not([aria-pressed=true]){background:#f7f7f4eb;border-color:#1b1d2690}
 .satellite[data-center]{box-shadow:0 0 0 6px #f7f7f4b0}
 .spin-toggle{display:grid;place-items:center;margin-left:auto;min-width:38px}

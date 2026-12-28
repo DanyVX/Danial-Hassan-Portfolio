@@ -1,3 +1,9 @@
+# Changes in 1.2.1
+
+- **Gallery and case studies** Fixed a WebKit page crash on rapid touch navigation. The deck shades moving covers with a separate overlay. Shared illustrations now move inside each case and use 45,681 fewer bytes of page markup.
+- **Motion** Frame timing adapts Canvas point density during the hold and the ink fold. The skill labels move without a layout pass on every frame. Character artwork is prepared the first time inspection opens.
+- **Verification** Added tests for rapid selection, moving case artwork, adaptive detail and constrained CPU behavior. The optional [browser runner](tools/verify.py) covers desktop, touch, reduced motion, HTTP delivery and accessibility. See [the test report](FINAL_QA.md).
+
 # Changes in 1.2.0
 
 This release continues the supplied site. Older generated reports have been reconciled with the working source and the latest visual feedback.

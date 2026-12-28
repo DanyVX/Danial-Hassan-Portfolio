@@ -3,19 +3,22 @@ import {$,$$,clamp} from './math.js'
 export function navigation(app){
   const root=document.documentElement, menu=$('.hamburger')
   const links=$$('a[data-route]')
+  const states=['scrolled','past-intro','on-contact','on-paper','on-map','on-lab']
   const stages=['home','map','work','lab','about','skills','contact']
   const subroutes={archive:['#archive',0],history:['.revision-log',91],attention:['.lab-experiments',91],retrieval:['.lab-experiments',91]}
   const detail=id=>/^(archive|skill)\/[a-z0-9-]+$/.test(id)
   const known=id=>stages.includes(id)||Object.hasOwn(subroutes,id)||detail(id)
   const mobile=matchMedia('(max-width:820px)')
-  let req=0, focusFrame=0, page='', opened=false, bounds=[], end=0
+  let req=0, focusFrame=0, page='', opened=false, bounds=[], end=0, nightStart=Infinity, viewportHeight=innerHeight, previous=[]
   function measure(){
     bounds=stages.map(id=>{
       const e=document.getElementById(id)
       if(!e)return Infinity
       return id==='contact'?$('#contact-start')?.getBoundingClientRect().top+scrollY||e.offsetTop:e.getBoundingClientRect().top+scrollY
     })
-    end=Math.max(0,document.body.scrollHeight-innerHeight)
+    nightStart=$('.fault-line').getBoundingClientRect().top+scrollY-45
+    viewportHeight=innerHeight
+    end=Math.max(0,document.body.scrollHeight-viewportHeight)
     active()
   }
   // The motion switch changes the length of three sticky scenes. Save the
@@ -38,18 +41,20 @@ export function navigation(app){
   }
   function active(){
     const pos=scrollY
-    const night=$('.fault-line').getBoundingClientRect().top<45
-    const onWork=pos>=bounds[1]*.55 && !night
-    root.classList.toggle('scrolled',pos>38)
-    root.classList.toggle('past-intro',pos>innerHeight*.65)
-    root.classList.toggle('on-contact',pos>=Math.min(end-2,bounds[6]-38))
-    root.classList.toggle('on-paper',onWork)
-    root.classList.toggle('on-map',pos>=bounds[1]*.64&&pos<bounds[2]-36)
-    root.classList.toggle('on-lab',night&&pos<bounds[4]-36)
-    const line=pos+innerHeight*.41
+    const night=pos>nightStart
+    // Mark a boundary only when it is crossed. The header rules share the
+    // root with the whole document, so avoid invalidating them on each scroll.
+    const flags=[
+      pos>38, pos>viewportHeight*.65, pos>=Math.min(end-2,bounds[6]-38),
+      pos>=bounds[1]*.55&&!night, pos>=bounds[1]*.64&&pos<bounds[2]-36,
+      night&&pos<bounds[4]-36
+    ]
+    for(let i=0;i<states.length;i++)if(previous[i]!==flags[i])root.classList.toggle(states[i],flags[i])
+    previous=flags
+    const line=pos+viewportHeight*.41
     let selected=stages[0]
     for(let i=1;i<stages.length;i++)if(line>=bounds[i])selected=stages[i]
-    if(document.getElementById('contact')&&end>50&&pos>=end-4)selected='contact'
+    if(Number.isFinite(bounds[6])&&end>50&&pos>=end-4)selected='contact'
     if(selected==='map')selected='work'
     if(selected==='skills')selected='about'
     if(selected!==page){

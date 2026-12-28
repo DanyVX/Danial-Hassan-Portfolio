@@ -1,3 +1,4 @@
+import {cadence} from './cadence.mjs'
 import {printer} from './card.js'
 import {finder} from './find.js'
 import {desk} from './desk.js'
@@ -22,6 +23,7 @@ html.classList.replace('no-js','js')
 const media=matchMedia('(prefers-reduced-motion: reduce)')
 let requestId=0
 let stamp=performance.now()
+const frameBudget=cadence()
 function request(){
   if(!requestId&&!document.hidden)requestId=requestAnimationFrame(frame)
 }
@@ -55,6 +57,7 @@ function frame(ms){
   requestId=0
   if(document.hidden)return
   const elapsed=clamp((ms-stamp)/1000,.001,.25)
+  app.constrained=frameBudget(ms-stamp,!app.pause&&!app.modal&&!app.menu)
   stamp=app.now=ms
   const dt=Math.min(elapsed,.055)
   if(!app.pause&&!app.modal&&!app.menu)app.time+=elapsed
@@ -120,10 +123,6 @@ function ensurePrints(){
   preparing=true
   prepareInspection().then(refresh)
 }
-const nearWork=new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting){nearWork.disconnect();ensurePrints()}
-},{rootMargin:'35% 0px'})
-nearWork.observe(document.getElementById('work'))
 
 // M provides a momentary view. The button keeps the same inspection state
 // available to touch and keyboard users without requiring a sustained hold.

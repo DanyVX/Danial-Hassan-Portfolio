@@ -1,3 +1,4 @@
+import {cadence} from '../src/cadence.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,statSync} from 'node:fs'
@@ -107,4 +108,16 @@ test('Project links, editions, case templates and skills agree',()=>{
     assert.ok(ids.includes(id)||projects.some(p=>'project/'+p.id===id),id)
   }
   assert.ok(!/\b(NaN|undefined|Infinity)\b/.test(art))
+})
+
+test('Canvas adapts only to sustained pressure and recovers after stable frames',()=>{
+  const sample=cadence()
+  for(const ms of [16,46,55,50,610,63,90,80])assert.equal(sample(ms),false)
+  assert.equal(sample(84,false),false)
+  for(let n=0;n<3;n++)assert.equal(sample(50),false)
+  assert.equal(sample(50),true)
+  for(let n=0;n<79;n++)assert.equal(sample(16),true)
+  assert.equal(sample(32),true)
+  for(let n=0;n<79;n++)assert.equal(sample(16),true)
+  assert.equal(sample(16),false)
 })
