@@ -8,7 +8,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
-**31 of 36 checklist items complete.**
+**32 of 36 checklist items complete.**
 
 | Area | State |
 |---|---|
@@ -17,7 +17,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
 | Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 32 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
-| Publication | Source public. Live preview access-controlled. GitHub Pages disabled. |
+| Publication | Source and [v1.2.0 release downloads](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0) public. Live preview access-controlled. GitHub Pages disabled. |
 
 At commit [`31347cc`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/31347ccda4a3bea3be42563784641f17972f8a25), 29 of 36 checklist items were marked complete. A fresh checkout rebuilt the tracked `dist/` byte for byte, passed all 32 code tests and passed the local HTTP delivery checks. Chromium passed search, saving, restoring, clearing, blocked storage and PNG export checks across desktop and narrow touch viewports. The four repository screenshots at that commit predated those features. GitHub Pages was disabled, there were no GitHub releases, and the linked `FINAL_QA.md` was missing from `main`.
 
@@ -95,7 +95,7 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Support mobile portrait and landscape, keyboard use, reduced motion, browser history and short-window reflow. Check for overlaps, missing assets, runtime errors and leaked listeners.
 - [x] Run a clean install, development edit, production build, automated tests, browser checks and a fresh clone comparison.
 - [x] Capture desktop, phone and tablet screenshots plus two actual walkthroughs.
-- [ ] Finish publishing the final evidence documents and downloadable archives. Verify them against the repository after upload.
+- [x] Publish the [final QA report](FINAL_QA.md) and the source, deployment and evidence ZIPs on [GitHub Releases](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0). Download all four files linked from the release, including the checksum manifest, and verify the three ZIPs with SHA-256. The source matched all 202 files at `v1.2.0`, the deployment matched all 29 files in `dist/`, and the evidence matched the tagged QA report and four desktop screenshots. The evidence also includes three phone and tablet screenshots and two walkthroughs.
 
 ## Follow-up checks
 
