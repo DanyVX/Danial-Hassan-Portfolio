@@ -32,7 +32,9 @@ export function work(app){
   },{rootMargin:'12% 0px'})
   viewObserver.observe(section)
   const deckObserver=new IntersectionObserver(([entry])=>{
-    deck.classList.toggle('in-view',entry.intersectionRatio>=.25)
+    const inView=entry.intersectionRatio>=.25
+    deck.classList.toggle('in-view',inView)
+    preview[idx].classList.toggle('play-press',inView&&!app.pause&&!app.modal&&!fixed)
   },{threshold:.25})
   deckObserver.observe(deck)
   function describe(){
@@ -58,6 +60,7 @@ export function work(app){
       const z=(i-idx+projects.length)%projects.length
       cover.style.setProperty('--order',z)
       cover.classList.toggle('front',i===idx)
+      cover.classList.toggle('play-press',activated&&i===idx&&!app.pause&&!fixed&&!app.modal)
       cover.classList.toggle('cover-hit',z===0)
       cover.tabIndex=z===0?0:-1
       entries[i].classList.toggle('current',i===idx)
@@ -81,6 +84,14 @@ export function work(app){
       app.sfx('swish')
     }
     activated=true
+  }
+  for(const [i,cover] of preview.entries()){
+    const cue=()=>{if(i===idx&&!app.pause&&!fixed)cover.classList.add('play-press')}
+    cover.addEventListener('pointerenter',cue)
+    cover.addEventListener('focus',cue)
+    cover.addEventListener('animationend',e=>{
+      if(e.target.matches('.piece'))cover.classList.remove('play-press')
+    })
   }
   for(const [i,link] of entries.entries()){
     link.addEventListener('pointerenter',e=>{

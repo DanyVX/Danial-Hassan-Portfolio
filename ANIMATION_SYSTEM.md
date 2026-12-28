@@ -33,6 +33,12 @@ Everything shares the same physical vocabulary. Pull the switch apart, lay the p
 | 08 Capabilities | Cycle photograph-style print, dots and the inspection treatment. Drag the illustrated desk to its six destinations or move the globe to inspect a technical decision. | `desk-model.js`, `desk.js`, `globe.js`, `skills.mjs` |
 | 09 Closing | The paper layer lifts above dark contact. The robot, key and type respond independently. Returning samples the closing letters and reassembles the header mark. | `closing.css`, `contact.js`, `signature.js`, `nav.js` |
 
+## Project artwork and printed runs
+
+The gallery and project cases share a print with thirteen SVG groups across the four designs. `editions.mjs` generates the illustrations and `print-parts.mjs` names their layers. The active gallery print moves as the group enters view, when a visitor selects it, or on a deliberate return. The film lasts 1.62 seconds, the other motions 1.12 seconds. In a case the gesture follows the arrival of the cover. The pinned X-ray and pause controls hold the print still. On a phone, a shadow tints the sheets behind the active print so the browser can move the stack without animating an image filter.
+
+The 43 search results reuse the illustrations and diagrams without starting another loop. The four local models support comparing, saving and restoring settings. The printer loads `print-run.js` on demand, draws the current data and plate to a 1200 × 1500 canvas, and offers a PNG. `card.js` manages a three-step paper feed, focus and cleanup. Reduced motion skips the feed. Sound is opt-in. Printing does not store inputs.
+
 ## Rendering and cost
 
 - `main.js` runs the animation frame loop. Elapsed time is capped at 250 ms, physics at 55 ms. Modal and menu state stop background work. The hidden tab suspends the loop. Normal section jumps take 800–1540 ms depending on distance. The return takes about 1290 ms. Manual input can interrupt.

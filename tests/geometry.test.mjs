@@ -9,6 +9,7 @@ import {terrain,project} from '../src/terrain.js'
 import {placeLabels} from '../src/markers.js'
 import {projects} from '../src/projects.mjs'
 import {skills} from '../src/skills.mjs'
+import {parts as printGroups} from '../src/print-parts.mjs'
 import {editions} from '../src/editions.mjs'
 import {page} from '../src/page.mjs'
 import revisions from '../src/revisions.json' with {type:'json'}
@@ -91,6 +92,11 @@ test('Project links, editions, case templates and skills agree',()=>{
     assert.ok(html.includes('/'+project.repo+'/blob/'+revisions[project.repo]+'/'+project.source))
     assert.ok(html.includes('id="tpl-'+project.id+'"'))
     assert.ok(art.includes('<symbol id="'+project.id+'"'))
+    for(const group of ['ground',...printGroups[project.id]]){
+      const id=project.id+'-'+group
+      assert.ok(art.includes('<g id="'+id+'"'))
+      assert.ok(html.includes('href="./media/editions.svg#'+id+'"'))
+    }
     assert.ok(html.includes('href="./media/editions.svg#'+project.id+'"'))
   }
   for(const [,,link] of skills)assert.ok(link==='lab'||projects[link])

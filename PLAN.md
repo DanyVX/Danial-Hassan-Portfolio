@@ -87,7 +87,7 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Give each cover a short animation when selected in view. ListJet feeds the receipt, Video Search advances the film, Transformer separates the attention layers and PayBridge lifts the payment slip. The artwork settles back in place. X-ray and reduced motion use the resting artwork.
 - [x] Verify search, saving, restoring, clearing and exporting on desktop and narrow touch layouts, including keyboard paths. Rebuild `dist/` and refresh the [map](docs/views/map.jpg), [work](docs/views/work.jpg), [Lab](docs/views/lab.jpg) and [desk](docs/views/desk.jpg) screenshots. The work screenshot shows the Transformer layers partway through the animation.
 
-**Verify** the [cover artwork](src/editions.mjs) and [motion](src/gallery.css) with keyboard selection and touch controls. The Chromium checks exercised all four covers at 1440 × 900 and 390 × 844, including X-ray, reduced motion and opening a case. See the [search](tests/finder.py), [saved-run](tests/runs.py) and [PNG export](tests/cards.py) checks.
+**Verify** the [cover artwork](src/editions.mjs) and [motion](src/press.css) with keyboard selection and touch controls. The Chromium checks exercised all four covers at 1440 × 900 and 390 × 844, including X-ray, reduced motion and opening a case. See the [search](tests/finder.py), [saved-run](tests/runs.py) and [PNG export](tests/cards.py) checks.
 
 ### 7 · Delivery and reliability
 
@@ -100,7 +100,7 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 ## Patch verification
 
 - [x] Reproduce the WebKit failure on a rapid second tap in the 1.2.0 gallery. Keep cover rotation and replace its animated brightness filter with a separate shadow. Cover repeated selection and X-ray with [the regression test](tests/gallery.py).
-- [ ] Recover the case-specific motion from the interrupted workspace, keep the current gallery's activation on entry and check whether the two views can share lighter artwork.
+- [x] Share 13 SVG pieces across cases and the gallery, preserve activation on entry and replay the artwork after it reaches a case. The page HTML shrank from 225,200 to 179,519 bytes. See the [motion tests](tests/covers.py).
 - [ ] Repeat constrained CPU measurements, reduce measured bottlenecks and document the remaining device limits.
 - [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
 

@@ -1,7 +1,8 @@
 // Print plates for the four project covers. Each one is a scalable drawing.
-// The gallery animates layers from the same drawings used by the other views.
+// We reuse one symbol per cover in the index, map preview and detail view.
 import {attention, listing, usd, moments, claimCases, matchClaim, processListing, fusion} from './models.mjs'
 import {random} from './math.js'
+import {parts} from './print-parts.mjs'
 
 const paper='#fffefb', black='#10131b', blue='#2046e9', indigo='#172783', sky='#c7d6ff', red='#ee532e'
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
@@ -14,11 +15,14 @@ const dots=(id,color,d,rad)=>`<pattern id="${id}" width="${d}" height="${d}" pat
 const fill=id=>'url(#'+id+')'
 const pat=fill('ink-screen'),white=fill('light-screen')
 const dashed=(d,c,w=2.5,dash='10 8')=>path(d,c,w,`stroke-dasharray="${dash}"`)
-const sheet=(id,bg,ink)=>`<symbol id="${id}" viewBox="0 0 800 800">${rect(0,0,800,800,bg)}${ink}</symbol>`
-const motion=(enabled,name,art)=>enabled?`<g class="cover-${name}">${art}</g>`:art
+function sheet(id,bg,...layers){
+  if(parts[id].length!==layers.length)throw new Error('Mismatched artwork for '+id)
+  const pieces=layers.map((body,i)=>`<g id="${id}-${parts[id][i]}">${body}</g>`)
+  return `<symbol id="${id}" viewBox="0 0 800 800"><g id="${id}-ground">${rect(0,0,800,800,bg)}</g>${pieces.join('')}</symbol>`
+}
 
 // Thermal paper. Build the core as rings and warp the bars around the tear.
-function receipt(v,animate){
+function receipt(v){
   const result=v?processListing(v.cost,v.margin,v.ads,v.selection):{accepted:true,bill:listing(25,15)}
   const {price,profit,fee,promotion,cost}=result.bill||{cost:v.cost}
   const amounts=result.accepted?[['Supplier cost',cost],['Fees',fee+promotion],['Net profit',profit]]:[['Supplier cost',cost],[result.label,null],['Not exported',null]]
@@ -49,14 +53,16 @@ function receipt(v,animate){
     group('matrix(1,0,-.90,1,0,0)',rect(650,396,358,3,black)+text(674,462,result.accepted?'Total':'Status',39,black,640)+text(1030,462,result.accepted?usd(price):'Skipped',result.accepted&&price<100?62:52,black,780,'end'))+
     dashed('M174 593h367',black)+bars
   const shadow='M165 153H686V382L557 577L699 718H303L143 605L154 496L251 385L149 259Z'
-  return sheet('listjet',blue,group('rotate(-10 400 400) translate(-3 16)',
-    group('translate(-35 34)',path(shadow,indigo)+path(shadow,pat))+
-    path('M165 50H585V270H165',indigo)+top+spool+motion(animate,'receipt',turn)+print))
+  const position=art=>group('rotate(-10 400 400) translate(-3 16)',art)
+  return sheet('listjet',blue,
+    position(group('translate(-35 34)',path(shadow,indigo)+path(shadow,pat))+
+      path('M165 50H585V270H165',indigo)+top+spool),
+    position(turn),position(print))
 }
 
 // A fictional three-frame reel, using the three time bins in the example.
 // Volcanic ridges and layers of ash are drawn with the same two screens as the roll.
-function film(v,animate){
+function film(v){
   const order=v?fusion(v.visual,v.silent,v.selection):null
   const flame='#ff633c',snow='#ffeecf',charcoal='#151517'
   const rng=random(2600)
@@ -77,17 +83,20 @@ function film(v,animate){
       const x=271+(rng()-.5)*194,y=28+rng()*116
       return circle(Math.round(x),Math.round(y),i%3+1,black)
     })
-  const strip=rect(-630,-276,1260,552,charcoal)+repeat(18,i=>
-    rect(i*71-620,-255,42,29,red,5)+rect(i*71-620,226,42,29,red,5))+
+  // Two more frame widths of sprockets let the film advance without a seam.
+  const strip=rect(-1270,-276,2540,552,charcoal)+repeat(36,i=>
+    rect(i*71-1259,-255,42,29,red,5)+rect(i*71-1259,226,42,29,red,5))+
     repeat(3,i=>group(`translate(${(i-1)*584-276} -190)`,
-      frame+text(0,-12,order?.length===0?'OFF':'00:'+(order?.[(i+2)%3]??moments[i]).time,15,flame)+text(551,215,'35 MM   '+(12+i)+' A',17,flame,0,'end')+
+      frame+(i===1?'':i===0?path('M243 138L229 192 199 216 218 225 192 276M259 137L275 196 294 210 296 240 354 316',flame,8):
+        path('M53 376Q50 288 86 260L92 234Q61 190 98 167Q152 143 157 182L190 198H159Q153 235 134 242L142 267Q190 282 197 376Z',charcoal)+path('M120 268L131 286L151 270',snow,6))+
+      text(0,-12,order?.length===0?'OFF':'00:'+(order?.[(i+2)%3]??moments[i]).time,15,flame)+text(551,215,'35 MM   '+(12+i)+' A',17,flame,0,'end')+
       path('M46 198h19l-9 14',flame)))
-  return sheet('video',red,group('rotate(-24 400 400) translate(400 400)',motion(animate,'film',strip)))
+  return sheet('video',red,group('rotate(-24 400 400) translate(400 400)',strip))
 }
 
 // Project the five-token causal mask into a small stack of printing plates.
 // The radius on the top plane encodes the actual masked attention weight.
-function decoder(v,animate){
+function decoder(v){
   const mask=v?.mask??true
   const shade='#142a97',mint='#d2e0ff',wash='#789bff'
   const axes='matrix(.875 .452 -.875 .452 400 0)'
@@ -112,16 +121,17 @@ function decoder(v,animate){
   const guides=y=>group('translate(0 '+y+')',
     repeat(5,i=>dashed(`M${122+i*61.6} ${175+i*31.8}v156`,wash,1.9,'4 6')+
       dashed(`M${678-i*61.6} ${175+i*31.8}v156`,wash,1.9,'4 6')))
-  return sheet('transformer',black,motion(animate,'attention-bottom',layer(406,wash,shade,paper,black,2))+guides(223)+
-    motion(animate,'attention-middle',layer(231,blue,shade,wash,black,1))+guides(48)+
-    motion(animate,'attention-top',layer(56,paper,wash,blue,mint,0)+
-      group('matrix(.875 .452 0 1 92 219)',text(10,0,'Q',17,paper,670))+
-      group('matrix(.875 -.452 0 1 400 377)',text(319,1,'K',17,paper,670))))
+  return sheet('transformer',black,
+    layer(406,wash,shade,paper,black,2)+guides(223),
+    layer(231,blue,shade,wash,black,1)+guides(48),
+    layer(56,paper,wash,blue,mint,0)+
+    group('matrix(.875 .452 0 1 92 219)',text(10,0,'Q',17,paper,670))+
+    group('matrix(.875 -.452 0 1 400 377)',text(319,1,'K',17,paper,670)))
 }
 
 // A deliberately fictional paper slip. The matching amount appears on the
 // handset beneath it. This is a diagram, not a capture from a live payment app.
-function payment(v,animate){
+function payment(v){
   const item=claimCases[v?.selection??0]
   const amount=item.notice?.toLocaleString('en-US')??'—'
   const claimed=item.request[0].toLocaleString('en-US')
@@ -148,22 +158,18 @@ function payment(v,animate){
     text(70,200,'P A Y B R I D G E',17,paper)+
     rect(602,15,12,222,paper)+repeat(9,i=>rect(602,18+i*25,12,10,blue))+
     path('M41 37h100M41 48h54',paper,5))
-  return sheet('paybridge',mauve,phone+motion(animate,'voucher',voucher))
+  return sheet('paybridge',mauve,phone,voucher)
 }
 
 function dotsMarkup(){
   return `<defs>${dots('ink-screen',black,5.8,1.42)}${dots('light-screen',paper,5.8,1.4)}${dots('blue-screen',blue,5.8,1.05)}</defs>`
 }
 
-const plates=[receipt,film,decoder,payment]
-const ink=symbol=>symbol.replace(/^<symbol [^>]*>/,'').replace(/<\/symbol>$/,'')
-export const coverArt=i=>ink(plates[i](undefined,true))
-export const coverPatterns=()=>`<svg width="0" height="0" aria-hidden="true" class="sr">${dotsMarkup()}</svg>`
-
 // Make a self-contained plate for the visitor's exact run without an HTTP
 // image dependency. The same drawing functions supply the main gallery.
 export function runPlate(i,v){
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">${dotsMarkup()}${ink(plates[i](v))}</svg>`
+  const plate=[receipt,film,decoder,payment][i](v).replace(/^<symbol [^>]*>/,'').replace(/<\/symbol>$/,'')
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">${dotsMarkup()}${plate}</svg>`
 }
 
 export function editions(){

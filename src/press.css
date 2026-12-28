@@ -1,0 +1,67 @@
+/* A short gesture specific to each printed object. All positions are in the
+   800-unit coordinate space of the original illustration. */
+.edition .piece{transform-box:view-box;transform-origin:400px 400px}
+.edition .piece-slip{transform-origin:400px 360px;--action-name:issue-slip}
+.edition .piece-type{--action-name:stamp-items}
+.edition .piece-roll{--action-name:roll-click}
+.edition .piece-film{--action-name:film-advance;--playback:1.62s}
+.edition .piece-mask{--action-name:lift-mask}
+.edition .piece-matrix{--action-name:offset-matrix}
+.edition .piece-base{--action-name:release-base}
+.edition .piece-handset{--action-name:tap-phone}
+.edition .piece-voucher{transform-origin:558px 590px;--action-name:peel-voucher}
+html:not(.paused) :is(.deck.in-view .cover.front.play-press,.mini-art) .piece:not(.piece-ground){
+  animation:var(--action-name) var(--playback,1.12s) cubic-bezier(.33,.02,.25,1) both
+}
+html:not(.paused) .mini-art .piece:not(.piece-ground){animation-delay:.64s}
+html:not(.paused) #case[data-entrance=map] .mini-art .piece:not(.piece-ground){animation-delay:.94s}
+html.case-open .deck .cover .piece,.deck.xray .cover .piece{animation:none!important}
+@keyframes roll-click{
+  0%,100%{transform:none}
+  20%{transform:translate(-3px,-18px) rotate(-2deg)}
+  42%{transform:translateY(3px)}
+  70%{transform:translateY(-5px)}
+}
+@keyframes issue-slip{
+  0%,100%{transform:none}
+  23%{transform:translate(-6px,-27px) scale(1,.55)}
+  48%{transform:translateY(-8px) scale(1,.79)}
+  59%{transform:translateY(-9px) scale(1,.79)}
+  85%{transform:translateY(-4px) scale(1,1.04)}
+}
+@keyframes stamp-items{
+  0%,100%{transform:none;opacity:1}
+  16%{opacity:0;transform:translateY(-41px)}
+  19%{opacity:0;transform:translateY(34px)}
+  53%{opacity:1;transform:translateY(-5px)}
+}
+@keyframes film-advance{
+  0%,100%{transform:none}
+  21%,37%{transform:translate(533.51px,-237.53px)}
+  61%,78%{transform:translate(-533.51px,237.53px)}
+}
+@keyframes lift-mask{
+  0%,100%{transform:none}
+  34%,52%{transform:translate(65px,-48px) rotate(4deg)}
+  80%{transform:translate(-5px,7px)}
+}
+@keyframes offset-matrix{
+  0%,100%{transform:none}
+  38%,54%{transform:translate(-72px,0) rotate(-5deg)}
+  86%{transform:translateX(6px)}
+}
+@keyframes release-base{
+  0%,100%{transform:none}
+  40%,58%{transform:translate(38px,33px) rotate(3deg)}
+}
+@keyframes tap-phone{
+  0%,100%{transform:none}
+  31%{transform:rotate(-11deg) translateY(-22px)}
+  46%{transform:rotate(-7deg) translateY(-9px)}
+  57%{transform:rotate(-10deg) translateY(-17px)}
+}
+@keyframes peel-voucher{
+  0%,100%{transform:none}
+  35%,54%{transform:translate(-43px,39px) rotate(13deg)}
+  81%{transform:translate(9px,-24px) rotate(-2deg)}
+}
