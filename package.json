@@ -1,0 +1,25 @@
+{
+  "name": "danial-hassan",
+  "version": "1.2.0",
+  "description": "Interactive software and AI portfolio",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node serve.mjs"
+  },
+  "keywords": [],
+  "author": "Danial Hassan",
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

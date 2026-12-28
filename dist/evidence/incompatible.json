@@ -1,0 +1,18 @@
+{
+  "candidate_commit": null,
+  "fixture_base": "e8b8675585062eaecda1c7114d79b2cea34d1d6d",
+  "fixture_main_unchanged": true,
+  "human_acceptance": false,
+  "integration_state": "attempt_unverified",
+  "outcome": "expected rejection",
+  "plan_fingerprint": "ac5dbf26f0e6e0540b06941a7999a3ad4dc5af145a37ed613433b8a1fbd617e0",
+  "provenance": "scripted_disposable_demo",
+  "provider_calls": 0,
+  "real_agent_validation": false,
+  "review_published_locally": false,
+  "scenario": "incompatible",
+  "worker_states": {
+    "backend": "scope_checked",
+    "frontend": "scope_checked"
+  }
+}

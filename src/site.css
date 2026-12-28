@@ -1,0 +1,17 @@
+@import './style.css';
+@import './print.css';
+
+@import './library.css';
+@import './editorial.css';
+@import './atlas.css';
+@import './gallery.css';
+@import './sequence.css';
+@import './bench.css';
+@import './closing.css';
+@import './reader.css';
+
+@import './static.css';
+
+@import './desk.css';
+
+@import './compact.css';

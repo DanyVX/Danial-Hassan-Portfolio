@@ -1,0 +1,20 @@
+/* Keep a useful page even if the script bundle is blocked. */
+.reading-view{display:none}
+.no-js .reading-view{display:block;padding-block:30px 10vh;overflow-wrap:anywhere;line-height:1.48;font-size:clamp(16px,1.4vw,23px)}
+.no-js body>:not(main),.no-js main>:not(h1,.reading-view){display:none}
+.no-js .reading-view a{color:var(--blue);text-decoration:underline;text-underline-offset:.13em}
+.reading-head,.reading-lead{display:flex;align-items:center;justify-content:space-between}
+.reading-head{border-bottom:1px solid var(--hair);padding-bottom:25px}
+.reading-lead{padding-block:38px}
+.reading-lead img{width:35%;height:auto}
+.reading-lead .plain-name{font-weight:650;font-size:min(10vw,182px);letter-spacing:-.075em;line-height:.88;margin:.21em 0;width:7ch}
+.reading-view p{max-width:62ch}
+.reading-view article{padding-block:23px;border-top:1px solid var(--hair)}
+.reading-view article p{margin:12px 0}
+.reading-view h2{font:800 clamp(46px,6.5vw,130px)/1 'Barlow Condensed',Geist,sans-serif;text-transform:uppercase;margin:1.2em 0 .5em}
+.reading-view h3{font-size:clamp(25px,2.4vw,42px);line-height:1.17;letter-spacing:-.04em}
+@media(max-width:660px){
+  .reading-lead{display:block}
+  .reading-lead img{display:none}
+  .reading-lead .plain-name{font-size:18vw}
+}

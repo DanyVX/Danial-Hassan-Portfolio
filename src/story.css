@@ -1,0 +1,37 @@
+/* Scroll sections use the page scroll position and remain interruptible. */
+.story-line{font:800 clamp(48px,7.55vw,162px)/.95 'Barlow Condensed',Geist,sans-serif;letter-spacing:-.024em;text-transform:uppercase}
+.story-line span{display:block}
+.fault-line,.portrait-take{position:relative}
+.fault-line{height:152svh;background:#15171b;color:#fff}
+.failure-stage{position:sticky;top:0;overflow:hidden;height:100svh;display:grid;align-items:center}
+.story-inner{width:100%;min-width:0;position:relative;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:3%;padding-top:5svh}
+.failure-copy{position:relative;z-index:2}
+.failure-copy h2{font-size:clamp(46px,min(7.25vw,12.7svh),145px)}
+.failure-copy h2 span+span+span{color:#a8beff}
+.failure-copy .quiet-link{margin-top:clamp(14px,4svh,47px);font-size:clamp(16px,1.3vw,25px);border-bottom:1px solid}
+.test-field{position:relative;width:min(100%,76svh);max-width:100%;aspect-ratio:1;justify-self:center;perspective:1000px}
+.test-wires{position:absolute;inset:-25%;width:150%;height:150%;pointer-events:none}
+.fault-print{isolation:isolate;display:grid;position:absolute;inset:50% auto auto 50%;width:38%;transform-origin:50% 50%;background:#17191f;border:1px solid #ffffff55;box-shadow:0 6px 16px #0002;backface-visibility:hidden}
+.fault-print .edition{display:block;width:100%;aspect-ratio:1}
+.fault-print span{font-size:clamp(12px,1.1vw,22px);padding:6px 9px;white-space:nowrap}
+.fault-print i{position:absolute;inset:auto 0 0 auto;display:grid;place-items:center;color:white;font:500 21px/1 var(--mono);width:1.5em;height:1.5em;background:#ad3a30;opacity:0}
+.fault-print[data-broken]{border-color:#ffa290}
+.fault-print[data-broken] i{opacity:1}
+.fault-print[data-broken] .edition{filter:grayscale(1) contrast(1.35)}
+.paused .fault-line,.no-js .fault-line{height:auto}
+.paused .failure-stage,.no-js .failure-stage{height:auto;min-height:50svh;padding-block:56px}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+  .story-inner{display:flex;flex-direction:column;align-items:start;gap:2svh;padding-top:max(68px,8svh)}
+  .failure-copy h2{font-size:min(12.7vw,7.7svh)}
+  .failure-copy .quiet-link{margin-top:13px;font-size:15px}
+  .test-field{align-self:center;width:min(100%,46svh);margin-top:1svh}
+  .fault-print span{font-size:12px;padding:3px 7px}
+  .fault-print i{font-size:15px}
+}
+@media(max-height:499px) and (orientation:landscape){
+  .story-inner{display:grid;padding-top:10svh;align-items:center}
+  .failure-copy h2{font-size:min(6.9vw,11svh)}
+  .test-field{width:min(39vw,63svh)}
+  .fault-print span{padding:1px 4px;font-size:9px}
+  .fault-print i{font-size:10px}
+}

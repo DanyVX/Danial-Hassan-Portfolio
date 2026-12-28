@@ -1,0 +1,147 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./fonts/barlow-condensed.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --surface: #f7f7f4;
+  --ink: #131416;
+  --editorial-accent: #1d3dd5;
+}
+
+.header:before,
+.on-paper:not(.menu) .header:before {
+  background: #f7f7f4f5;
+}
+
+.header .nav a[aria-current],
+.on-paper:not(.menu) .nav a[aria-current] {
+  color: var(--editorial-accent);
+}
+
+.intro .role:before {
+  background: var(--editorial-accent);
+}
+
+.intro-copy .title {
+  width: 95%;
+  margin: clamp(14px, 3vh, 35px) 0 clamp(14px, 2.5vh, 26px);
+}
+
+.intro-description {
+  max-width: 36ch;
+  font-size: clamp(16px, 1.52vw, 26px);
+  line-height: 1.38;
+  text-wrap: pretty;
+  margin-bottom: clamp(14px, 2.8vh, 36px);
+}
+
+.intro-actions .direct-work {
+  min-height: 46px;
+  padding: 0 clamp(18px,1.5vw,26px);
+  gap: 18px;
+  min-height: clamp(48px,3.85vw,62px);
+  color: white;
+  background: var(--ink);
+  border-radius: 3px;
+}
+
+.intro-actions .direct-work:hover {
+  background: var(--editorial-accent);
+}
+
+.intro-actions .direct-work:before {
+  display: none;
+}
+
+.intro-actions .map-entry {
+  min-height: 44px;
+  padding: 0;
+  gap: 7px;
+}
+
+.intro-actions .map-entry:hover {
+  color: var(--editorial-accent);
+}
+
+.work .headline, .about .headline, .lab .headline {
+  font-family: 'Barlow Condensed', Geist, sans-serif;
+  font-weight: 800;
+  font-size: clamp(49px, 8vw, 145px);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  margin-left: 0;
+}
+
+.work .headline span,
+.about .headline span,
+.work .project-row.current .row-no {
+  color: var(--editorial-accent);
+}
+
+.work .project-row.current .row-arrow {
+  background: var(--editorial-accent);
+}
+
+.preview-demo {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+
+.preview-demo summary {
+  width: fit-content;
+  padding-block: 10px;
+  color: var(--editorial-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.preview-example {
+  max-width: 860px;
+}
+
+.preview-example .example {
+  color: var(--paper);
+  --hair: #ffffff42;
+  margin-top: 12px;
+}
+
+@media (max-aspect-ratio: 10/11) {
+  .intro-copy .title {
+    width: min(85%, 34svh);
+    margin-block: 12px;
+  }
+  .intro-description {
+    font-size: clamp(13px, 1.95svh, 20px);
+    margin-bottom: 10px;
+  }
+  .intro-actions {
+    gap: clamp(12px, 4vw, 27px);
+  }
+}
+
+@media (max-width: 650px) {
+  .work-preview {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+  .work .headline, .about .headline, .lab .headline {
+    font-size: clamp(42px, 10vw, 72px);
+  }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  .intro-copy .title {
+    width: 73%;
+    margin-block: 7px;
+  }
+  .intro-description {
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+  .intro-actions .direct-work, .intro-actions .map-entry {
+    min-height: 38px;
+  }
+}

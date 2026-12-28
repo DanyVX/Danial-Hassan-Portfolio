@@ -1,0 +1,71 @@
+"""Check WCAG A/AA rules including 2.2. Run npm start first.
+
+Requires Python Playwright and a local axe-core distribution (AXE_PATH).
+An automated scan only covers a subset of accessibility requirements.
+"""
+import os, shutil, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+URL=os.getenv("TEST_URL","http://127.0.0.1:3000/")
+AXE=Path(os.getenv('AXE_PATH','node_modules/axe-core/axe.min.js'))
+assert AXE.is_file(), "Set AXE_PATH to the location of axe.min.js"
+check="""async root => {
+ const report=await axe.run(root?document.querySelector(root):document,
+  {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+ return {passes:report.passes.length,items:report.violations.map(
+  v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>[n.target.join(' '),n.failureSummary])}))}
+}"""
+findings=[]
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+    for width,height in [(1366,768),(390,844),(320,568)]:
+        p=b.new_page(viewport={'width':width,'height':height},reduced_motion="reduce")
+        p.set_default_timeout(7500)
+        p.goto(URL)
+        p.wait_for_selector('.world.gl')
+        p.add_script_tag(path=str(AXE))
+        p.evaluate('document.fonts.ready')
+        def scan(label,root=''):
+            p.mouse.move(2,2)
+            p.wait_for_timeout(170)
+            data=p.evaluate(check,root)
+            print(width,label,data['passes'],'applicable rules passed,',len(data['items']),'failing rules',flush=True)
+            for v in data['items']:
+                findings.append([width,label,v])
+                print(v['id'],len(v['nodes']),json.dumps(v['nodes'][:4]),flush=True)
+        scan('Main page')
+        p.locator('.map-entry').click()
+        scan('Map','.opening')
+        p.locator('.map-top a').click()
+        p.locator('.preview-demo summary').click()
+        scan('Work','#work')
+        p.locator('#archive [data-record="rag"]').click()
+        p.locator('.archive-proof summary').click()
+        scan('Archive','#archive')
+        for i in range(4):
+            p.locator('.project-row').nth(i).click()
+            p.locator('#case .compare-example').click()
+            p.locator('#case .logic-toggle').click()
+            scan('Case '+str(i+1),'#case')
+            p.keyboard.press('Escape')
+            p.wait_for_selector('#case',state='hidden')
+        p.locator('.compare summary').click()
+        p.locator('[data-experiment="2"]').click()
+        p.locator('.experiment-panel .logic-toggle').click()
+        scan('Lab','#lab')
+        p.locator('.cv-preview').click()
+        scan('CV','#cv-reader')
+        p.keyboard.press('Escape')
+        p.locator('.desk-entry').click()
+        scan('Desk','#desk')
+        p.keyboard.press('Escape')
+        if width<820:
+            p.locator('.hamburger').click()
+            scan('Menu','.header')
+            p.keyboard.press('Escape')
+        p.evaluate('scrollTo(0,document.body.scrollHeight)')
+        scan('Footer','#contact-start')
+        p.close()
+    b.close()
+assert not findings, f"{len(findings)} rule failures across all views"

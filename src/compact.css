@@ -1,0 +1,31 @@
+/* A short zoomed window needs room to pan to every control. */
+@media (max-height:307px) {
+  html .opening,html.paused .opening{height:744px}
+  html .theatre{position:relative;overflow:visible;height:372px;--axis:46%;--dim:min(44vw,217px);--center:76%}
+  .opening #map{height:372px}
+  /* A resize can leave offscreen pins at their previous projected positions
+     until the map enters the viewport and updates them. */
+  .theatre .map-view{top:100%;bottom:auto;height:100%;overflow:clip}
+  .theatre.land-ready .world canvas{top:100%}
+  .theatre.land-ready .world .sculpture{visibility:visible}
+  .opening .intro-copy{width:min(48vw,275px)}
+  .opening .intro-copy .title{width:min(94%,194px)}
+  .opening .intro-actions{width:max-content}
+  .theatre .sculpture-target{top:22%;height:47%;width:42%}
+  .theatre .map-top h2{font-size:26px}
+  .theatre .map-tip{max-width:51%}
+  .nav{min-height:0;padding:62px var(--pad) 12px;gap:0;scroll-padding-top:62px}
+  .nav a{min-height:44px}
+  .opening a,.opening button{scroll-margin-block:62px 5px}
+}
+@media (max-width:540px) and (orientation:landscape){
+  .theatre .socials{gap:11px}
+  .theatre .socials .ic{display:none}
+  .theatre .modes{gap:8px}
+  .theatre .socials a,.theatre .sound{font-size:12px}
+  .contact .outreach{gap:8px;padding-left:0}
+  .contact .mail-out{font-size:clamp(14px,5.25vw,24px)}
+  .contact{--note:152px}
+  .contact .foot-note{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 0 14px}
+  .contact .foot-links{grid-column:1/-1;grid-row:1;justify-content:space-between;gap:0}
+}

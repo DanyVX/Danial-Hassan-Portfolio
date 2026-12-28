@@ -1,0 +1,43 @@
+import {bench} from './bench.mjs'
+import {sentence,claimCases,conditions,searches} from './models.mjs'
+
+function slider(key,title,low,high,value,suffix='%',prefix='',idPrefix=''){
+  return `<label class="slider-row">
+    <span>${title}</span>
+    <output for="${idPrefix}ex-${key}" data-val="${key}">${prefix}${value}${suffix}</output>
+    <input id="${idPrefix}ex-${key}" type="range" min="${low}" max="${high}" step="1" value="${value}" data-field="${key}" data-pre="${prefix}" data-post="${suffix}">
+  </label>`
+}
+function buttonGroup(labels,selection,label){
+  return `<div class="button-group" role="group" aria-label="${label}">${labels.map((name,i)=>`<button data-index="${i}" aria-pressed="${i===selection}">${name}</button>`).join('')}</div>`
+}
+const examples=[
+  (prefix)=>`<h3>Price one listing</h3>
+    <div class="demo-inputs">
+       ${buttonGroup(conditions.map(c=>c.label),0,'Supplier record')}
+       ${slider('cost','Supplier cost',5,150,25,'','$',prefix)}
+       ${slider('margin','Target margin',0,45,15,'%','',prefix)}
+       ${slider('ads','Promoted listing fee',0,15,0,'%','',prefix)}
+    </div>`,
+  (prefix)=>`<h3>Find the eruption</h3>
+    <p>Choose a query and change the weight of the picture. These are illustrated frames with simulated model rankings.</p>
+    <div class="demo-inputs">
+      ${buttonGroup(searches.map(c=>c.text),0,'Video query')}
+      ${slider('visual','Visual weight',0,100,65,'%','',prefix)}
+      <label class="switch"><input type="checkbox" data-field="silent"><span></span>Remove the speech channel</label>
+    </div>`,
+  ()=>`<h3>Which words can it see?</h3>
+    <p>Select a word to inspect its attention. Switch off the causal mask to see future words leak into the calculation.</p>
+    <div class="demo-inputs tokens">
+      ${buttonGroup(sentence,2,'Query token')}
+      <label class="switch"><input type="checkbox" checked data-field="mask"><span></span>Causal mask</label>
+    </div>`,
+  ()=>`<h3>Match the payment</h3>
+     <p>Choose a simulated payment. Compare the customer’s claim with the notification on the merchant’s phone.</p>
+     <div class="demo-inputs claim-options">
+       ${buttonGroup(claimCases.map(c=>c.label),1,'Payment test case')}
+     </div>`
+]
+export function exampleMarkup(i,prefix=''){
+  return examples[i](prefix)+bench(i)+`<div class="demo-output" aria-live="polite" aria-atomic="true"></div><div id="${prefix}logic-panel" class="demo-explain" hidden></div><button type="button" class="compare-example" aria-expanded="false" aria-controls="${prefix}compare-example">Compare with starting settings +</button><div id="${prefix}compare-example" class="example-compare" hidden aria-live="polite"></div>`
+}

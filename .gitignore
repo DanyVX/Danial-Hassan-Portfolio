@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+npm-debug.log*
+__pycache__/
+.venv/
+playwright-report/
+test-results/

@@ -1,0 +1,60 @@
+# Danial Hassan · Software & AI Engineer
+
+An editable static portfolio. The supplied project is still the base. The main route follows a DH switch into four projects, a Concord experiment, a portrait and a contact page. A direct work link skips the scroll sequence.
+
+## Open the included build
+
+Use Node.js 22.12 or newer. The release was built with 24.22.3 and npm 11.19.1. From the extracted folder run the following command, then visit [localhost on port 3000](http://localhost:3000/).
+
+```sh
+npm start
+```
+
+The checked-in `dist/` needs no package install for this command. Opening the HTML directly from the file manager bypasses HTTP, which some of the interactions depend on.
+
+## Edit and rebuild
+
+```sh
+npm ci
+npm run dev
+```
+
+Save a change in `src/` or `public/` and refresh the browser when the console reports an update. Stop the development server with Ctrl+C. Produce a minified build and run the fast checks with these commands.
+
+```sh
+npm run build
+npm test
+npm run preview -- --host 127.0.0.1 --port 3000
+```
+
+A first install needs the npm registry or an existing package cache. The only build dependency is esbuild. There are no API keys, third-party font calls, remote rendering services or application servers to configure. External profile and source links leave the site. Serve only `dist/`. Search indexing is disabled in this release. See [Deployment](DEPLOYMENT.md) for publishing and privacy settings.
+
+## Try it
+
+- Hold and release the switch. Scroll in either direction, drag the terrain or go straight to Selected work.
+- Pick a project. Change an input in its example, compare it with a saved state, select a component and open the corresponding source. Try the smaller projects in the archive too.
+- In the Lab, introduce a contract mismatch, scrub to the check and compare it with a passing run. Both are scripted fixture replays. The browser never invokes real workers or processes a payment.
+- Cycle the portrait, explore the six objects on the desk, or open a dated source change. Pick a technology for the code behind it.
+- Hold **M** or use the eye control to inspect the page. Double-activate the header monogram at home. Try the loose key in the footer and the return control. The site starts silent. The motion switch respects reduced motion and lets you change it.
+- Tab and Shift+Tab move between controls. Use Enter or Space to activate buttons and Escape to close an open overlay. The text index remains available when scripting fails.
+
+## Edit the content
+
+| Change | Source |
+|---|---|
+| Name, role, contact destinations | `src/profile.mjs` and the biography in `src/about.mjs` |
+| Featured case studies, covers, examples | `src/projects.mjs`, `src/editions.mjs`, `src/examples.mjs`, `src/models.mjs` |
+| Project archive, experiments and source anchors | `src/library.mjs`, `src/bench.mjs`, `src/archive-proof.mjs`, `src/library-sources.json` |
+| Skills, public commit history | `src/skills.mjs`, `src/revisions.mjs`, `src/revisions.json` |
+| Concord replay evidence | `public/evidence/`, `src/fixture.mjs`, `src/lab.mjs` |
+| CV contents, reader and file | `src/cv.json`, `src/cv.mjs`, `public/Danial-Hassan-CV.pdf` |
+| Fonts, images, silent loops, sharing image | `public/fonts/` and `public/media/` |
+| Layout, entry point, metadata | `src/site.css` and imports, `src/page.mjs`, `src/main.js`, `src/static.mjs` |
+
+Optional asset tools run from this directory. `python3 tools/cv.py` needs ReportLab, FontTools and Brotli. `python3 tools/wordmark.py` regenerates the existing name outlines with FontTools and Brotli. `node tools/render-switch.mjs` renders the mechanical artwork offline with FFmpeg. These steps are unnecessary for a normal install. Keep the font and artwork notices bundled with the site. The About portrait is a generated monochrome interpretation of the supplied cap reference. Replace `public/media/danial.webp` if a literal source photograph is desired.
+
+## Release notes and evidence
+
+- [Implementation and five destinations](MASTER_BLUEPRINT.md) · [Stage and status register](PROJECT_STATUS.md) · [Changes](CHANGELOG.md)
+- [All 75 opportunities](FEATURE_REGISTER.md) · [35 additional storyboard concepts](STORYBOARD_VERIFICATION.md) · [Animation and controls](ANIMATION_SYSTEM.md)
+- [Seven briefs and 35 section checks](PROMPT_VERIFICATION.md) · [Reference comparison](COMPETITIVE_AUDIT.md) · [Results, reproduction and limits](FINAL_QA.md)

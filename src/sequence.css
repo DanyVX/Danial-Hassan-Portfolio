@@ -1,0 +1,113 @@
+/* Section geometry for the print developing from the descending character field. */
+.about{position:relative;--lead:108svh}
+.portrait-take{background:#15171b}
+.exposure{position:sticky;top:0;isolation:isolate;background:#15171b;overflow:clip}
+.exposure:before{content:'';position:absolute;inset:0;background:var(--surface);clip-path:inset(0 calc(100% - var(--develop,100%)) 0 0)}
+.exposure .bio,.exposure .portrait{clip-path:inset(0 calc(100% - var(--born,100%)) 0 0)}
+.about .film-distance{height:var(--lead);pointer-events:none}
+.portrait-stop{position:absolute;top:var(--lead);width:1px;height:1px;pointer-events:none}
+.about .about-grid{position:relative;min-height:100svh;display:grid;align-items:center;grid-template-columns:1fr .96fr;gap:7%;padding-block:clamp(104px,14svh,182px) clamp(48px,8svh,103px)}
+.bio,.portrait{min-width:0}
+.bio .headline{font-size:clamp(63px,7vw,143px)}
+.bio-intro{font-size:clamp(27px,2.94vw,70px);margin:clamp(20px,3.4svh,60px) 0 clamp(20px,2.3vw,55px);letter-spacing:-.047em;max-width:25ch}
+.bio-detail{font-size:clamp(16px,1.33vw,29px);max-width:43ch;line-height:1.47}
+.bio-actions{margin-top:clamp(25px,3.9svh,75px)}
+.about .cv-preview{margin-top:7px}
+.portrait{display:block;position:relative;color:white;isolation:isolate;width:100%;max-width:min(100%,81svh);justify-self:end;overflow:hidden;aspect-ratio:1;--md:0}
+.portrait img,.print-surface{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.print-surface{pointer-events:none;opacity:0;transition:opacity .38s}
+.portrait[aria-pressed=true] .print-surface,.portrait[aria-pressed=true]:hover .print-surface,.reality .print-surface{opacity:1}
+.portrait-label{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:10px;min-height:42px;padding-inline:14px;font-size:15px;letter-spacing:-.03em;background:#f7f7f4;color:#11141c;border-radius:2px}
+.portrait-label i{width:17px;height:17px;background:radial-gradient(circle,#111 1.25px,transparent 1.4px) 50% 50%/5px 5px}
+.portrait[aria-pressed=true] .portrait-label i{background:#14151a}
+.portrait:hover .portrait-label{background:#e5eafa}
+.transmission{position:absolute;inset:0;width:100%;height:100svh;pointer-events:none;z-index:2}
+.person-line{position:absolute;left:var(--pad);right:var(--pad);top:50svh;transform:translateY(-40%);z-index:3;color:white;pointer-events:none;opacity:0;font-size:min(6.65vw,11.2svh,143px)}
+.person-line span:last-child{color:#adc1ff}
+.paused .about,.no-js .about{--lead:0px}
+.paused .exposure,.no-js .exposure{background:var(--surface)!important}
+.paused .transmission,.paused .person-line{display:none}
+.capabilities{position:relative;display:grid;grid-template-columns:.91fr 1.12fr;gap:8%;align-items:center;padding-block:clamp(73px,7vw,150px) clamp(98px,11vw,204px);background:var(--surface)}
+.capabilities:before{content:'';height:1px;background:var(--hair);position:absolute;top:0;inset-inline:var(--pad)}
+.skill-journal h3{font:800 clamp(51px,6.3vw,138px)/.94 'Barlow Condensed',Geist,sans-serif;text-transform:uppercase;letter-spacing:-.025em}
+.skill-journal>p{color:#464952;line-height:1.45;letter-spacing:-.024em;font-size:clamp(17px,1.36vw,26px);margin-top:20px;max-width:40ch}
+.revision-log{margin-top:clamp(32px,4vw,79px)}
+.revision-log h4{font-size:clamp(22px,2.27vw,44px);letter-spacing:-.05em;margin-bottom:22px}
+.revision-log details{border-top:1px solid var(--hair)}
+.revision-log details:last-child{border-bottom:1px solid var(--hair)}
+.revision-log summary{display:grid;grid-template-columns:30% 1fr auto;align-items:center;gap:9px;padding-block:14px;cursor:pointer;list-style:none;line-height:1.24;font-weight:500;font-size:clamp(18px,1.53vw,32px);letter-spacing:-.04em}
+.revision-log summary::-webkit-details-marker{display:none}
+.revision-log time{font:500 clamp(12px,1vw,20px) var(--mono);letter-spacing:-.025em;color:#525660}
+.revision-log details[open] summary,.revision-log summary:hover{color:var(--blue)}
+.revision-log details[open] svg.ic-plus{rotate:45deg}
+.revision-log details>div{padding-left:calc(30% + 9px);font-size:clamp(15px,1.1vw,21px);line-height:1.45;color:#474952}
+.revision-log .quiet-link{color:var(--blue);font-size:15px;margin-bottom:8px;gap:5px}
+.evidence-links{display:flex;gap:14px}
+.evidence-links a{gap:5px}
+.bio:focus{outline:none}
+@media(max-width:990px){.about .about-grid,.capabilities{gap:4%}.skill-info{flex-direction:column;align-items:start;gap:6px}.bio-actions .pill{font-size:15px;padding:0 17px;gap:11px}}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+  .about .about-grid,.capabilities{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:34px}
+  .about .about-grid{padding-top:max(92px,11svh);padding-bottom:49px}
+  .portrait{order:-1;align-self:center;max-width:min(100%,52svh)}
+  .person-line{font-size:min(10.3vw,7.1svh);top:min(63svh,calc(110px + 88vw));transform:none}
+  .bio .headline{font-size:clamp(44px,12vw,90px)}
+  .about .bio-intro{font-size:clamp(25px,5.4vw,48px);margin-top:22px}
+  .bio-detail{font-size:clamp(16px,2.75vw,23px);max-width:55ch}
+  .skill-journal h3{font-size:clamp(44px,10vw,90px)}
+  .capabilities .skill-space{width:min(100%,610px);margin-inline:auto;margin-top:14px}
+  .revision-log summary{grid-template-columns:104px 1fr auto}
+  .revision-log details>div{padding-left:0}
+  .portrait-label{right:12px;bottom:12px;font-size:14px;min-height:39px}
+  .capabilities{padding-block:50px 128px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .person-line{font-size:6.1vw;top:48svh}
+  .about .about-grid{display:grid;gap:5%;align-items:start;padding-top:75px}
+  .portrait{order:0;align-self:start;max-width:74svh}
+  .bio .headline{font-size:45px}
+  .about .bio-intro{font-size:24px}
+}
+@media(max-width:365px){.bio-actions{gap:14px}.bio-actions .pill{font-size:14px;gap:7px;padding-inline:14px}}
+
+.portrait.no-proof .portrait-label,.portrait.no-proof img{display:none}
+.portrait.no-proof{display:grid;place-content:center;background:#101113;opacity:1;color:var(--surface)}
+.portrait.no-proof .mark{width:min(34vw,290px);height:auto}
+.lab-experiments .example{background-color:rgb(24 27 32/calc(1 - var(--dissolve,0)));border-color:rgb(229 237 255/calc(.18 + var(--dissolve,0)*.65))}
+.lab-experiments .film-frame{opacity:calc(1 - .89*var(--dissolve,0))}
+.lab-experiments .button-group button{outline:1px solid rgb(255 255 255 / var(--dissolve,0));translate:0 calc(var(--dissolve,0)*-22px)}
+.lab-experiments .experiment-head{translate:0 calc(var(--dissolve,0)*-6%)}
+.on-lab.scroll-reality .header:before{background:#15171bf7}
+html.scroll-reality .transmission{display:block}
+
+.capabilities .skill-space{max-width:min(100%,max(458px,72svh));min-width:0}
+.satellite .skill-chip{display:flex;align-items:center;gap:7px}
+.satellite[hidden]{display:none}
+.capabilities .skill-network line{stroke-width:1.5;stroke-dasharray:3 4;stroke:#1a37ce;opacity:.97}
+.capabilities .satellite{transition:background .28s,border-color .28s,color .28s;will-change:left,top;touch-action:pan-y pinch-zoom}
+.capabilities .satellite:not(.related):not([aria-pressed=true]){background:#f7f7f4eb;border-color:#1b1d2690}
+.satellite[data-center]{box-shadow:0 0 0 6px #f7f7f4b0}
+.spin-toggle{display:grid;place-items:center;margin-left:auto;min-width:38px}
+.spin-toggle .ic-play,.spin-toggle[aria-pressed=true] .ic-pause{display:none}
+.spin-toggle[aria-pressed=true] .ic-play{display:block}
+.capabilities .spin-toggle:disabled{display:none}
+.capabilities .skill-info{padding-top:18px;min-height:127px;align-items:start;flex-direction:column;gap:6px}
+.skill-source{color:var(--blue);font-size:15px}
+.capabilities .skill-name{color:var(--blue)}
+.capabilities .skill-details p{font-size:clamp(16px,1.14vw,24px);line-height:1.4;max-width:55ch}
+.capabilities .skill-info a{gap:8px}
+.capabilities .evidence-links{gap:24px}
+.capabilities .orbit{
+  /* Leave the filter row and the source link on screen together at
+     laptop heights. A short landscape screen can still scroll normally. */
+  width:min(100%,max(354px,100svh - 350px));
+  margin:12px auto
+}
+@media(max-width:990px){.capabilities .satellite{padding:8px 10px;min-height:38px}.capabilities .skill-info{min-height:164px}}
+@media(max-width:379px){.capabilities .skill-filters{gap:5px}.capabilities .skill-filters button{padding-inline:8px}.capabilities .satellite{padding-inline:8px}.skill-chip{font-size:11px}}
+
+/* Keep the upper and lower seats distinct on shallow laptops. */
+@media(min-width:991px) and (max-height:764px){
+  .capabilities .satellite{min-height:38px;padding:7px 10px;font-size:14px}
+  .capabilities .skill-chip{gap:5px;font-size:14px}
+}

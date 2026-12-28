@@ -1,0 +1,104 @@
+{
+  "sources": {
+    "face-recognition-pipeline": {
+      "ref": "6c3382d83e5cef21157ac1a56b5c3d4bc818cbd4",
+      "file": "results/lfw_verification.json"
+    },
+    "ebay-automation-bot": {
+      "ref": "16a103e1c9834cfae95086b8c48cc97cc0855335",
+      "file": "lib/ebay/repricing.ts"
+    },
+    "listjet-web": {
+      "ref": "e36813583a243374083b2ea6239097e469c38ae5",
+      "file": "lib/job-recovery.ts"
+    },
+    "research-opportunity-portal": {
+      "ref": "718356866d9ecb6ee3296a5ffced1eb270c293a8",
+      "file": "backend/app.py"
+    },
+    "liveness_detection": {
+      "ref": "1012003e7ba91aef33c07221f7bb4d61aba79233",
+      "file": "src/liveness/train.py"
+    },
+    "madina-stock-bot": {
+      "ref": "a82ea481607428b544cf841ceebbb6f0ddf2afbe",
+      "file": "storage.py"
+    },
+    "kyc-verification": {
+      "ref": "c6a8e265be7ec97835d083c692cacbaaf1c5ef9c",
+      "file": "src/kyc/validate.py"
+    },
+    "realtime-cv-": {
+      "ref": "4175a7804707dc7dadf0059185be0b21dd4e8f6d",
+      "file": "src/rcs/server/app.py"
+    },
+    "rag-with-evals": {
+      "ref": "95408ed9f04df39670ca25b18f47a3b49368e407",
+      "file": "docs/ARCHITECTURE.md"
+    },
+    "cashierless-retail-tracker": {
+      "ref": "a0358843242d5eba868c9feccf41d59a3472d755",
+      "file": "src/crt/events/cart.py"
+    },
+    "ml-platform-starter": {
+      "ref": "9af68512a8d765eb4f8fe72bc2b0433f1474e14b",
+      "file": "eval/drift_injection.py"
+    },
+    "ebay-listing-llm-pipeline": {
+      "ref": "00a62ef401397894c35b20b389c25e25d711d114",
+      "file": "eval/benchmark.py"
+    }
+  },
+  "folds": [
+    {
+      "pairs": 600,
+      "errors": 3,
+      "detectionFailures": 0
+    },
+    {
+      "pairs": 600,
+      "errors": 1,
+      "detectionFailures": 1
+    },
+    {
+      "pairs": 600,
+      "errors": 2,
+      "detectionFailures": 2
+    },
+    {
+      "pairs": 600,
+      "errors": 9,
+      "detectionFailures": 8
+    },
+    {
+      "pairs": 600,
+      "errors": 4,
+      "detectionFailures": 1
+    },
+    {
+      "pairs": 600,
+      "errors": 2,
+      "detectionFailures": 2
+    },
+    {
+      "pairs": 600,
+      "errors": 2,
+      "detectionFailures": 0
+    },
+    {
+      "pairs": 600,
+      "errors": 0,
+      "detectionFailures": 0
+    },
+    {
+      "pairs": 600,
+      "errors": 1,
+      "detectionFailures": 0
+    },
+    {
+      "pairs": 600,
+      "errors": 6,
+      "detectionFailures": 5
+    }
+  ]
+}

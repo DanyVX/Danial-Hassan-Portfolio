@@ -1,0 +1,54 @@
+{
+  "intro": "Computer science student building AI search tools and e-commerce software. I work across the stack, from training small language models in PyTorch to running background jobs for sellers.",
+  "projects": [
+    [
+      "01",
+      "ListJet",
+      "listjet-api",
+      "Python  /  FastAPI  /  PostgreSQL  /  Next.js",
+      "Built an eBay listing pipeline that filters supplier inventory, checks for duplicates by account and calculates prices after fees. Moved batch work into a job queue so closing the browser no longer interrupts a run."
+    ],
+    [
+      "02",
+      "Video Search",
+      "video-understanding-search",
+      "Python  /  OpenCLIP  /  Whisper  /  FAISS",
+      "Combined frame and transcript rankings to find moments in local videos. Weighted rank fusion keeps the search working even when one channel returns no results."
+    ],
+    [
+      "03",
+      "Transformer from Scratch",
+      "transformer-from-scratch",
+      "PyTorch  /  Byte-level BPE  /  Causal attention",
+      "Implemented a decoder, tokenizer and key-value cache. Checked logits against a small, randomly initialized GPT-2 reference and added CPU tests for cached decoding and attention masks."
+    ],
+    [
+      "04",
+      "PayBridge",
+      "pay-bridge",
+      "Kotlin  /  Android  /  Room  /  WorkManager",
+      "Built and tested the matching logic for an Android prototype. It flags ambiguous claims and distinguishes a missed notification from a listener outage. Provider parsers remain in development."
+    ],
+    [
+      "05",
+      "Concord",
+      "Concord",
+      "Python  /  SQLite  /  Git worktrees",
+      "Built a coordination tool for coding agents in separate Git worktrees. Tested a shared contract that catches incompatible edits even when both workers stay in scope."
+    ]
+  ],
+  "skills": [
+    [
+      "Languages",
+      "Python, TypeScript, Kotlin, SQL"
+    ],
+    [
+      "Machine learning",
+      "PyTorch, computer vision, retrieval, tokenization, evaluation"
+    ],
+    [
+      "Software",
+      "FastAPI, Next.js, PostgreSQL, Supabase, Android, Git, GitHub Actions"
+    ]
+  ]
+}
