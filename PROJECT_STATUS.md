@@ -58,7 +58,7 @@ A completed cell groups shipped behaviors. Partial and refinement cells record a
 | Animation systems | Nine connected sequences | Renderer detail varies | — | Heavy hold and travel | Recovery, motion, film |
 | Responsive development | 57 engine/size pairs | Emulation | — | Physical hardware coverage | Responsive, zoom |
 | Performance | Adaptive graphics and transfer budget | No field data | — | Mobile main-thread time | Lighthouse, performance, travel |
-| Accessibility | Keyboard, focus, pause, fallback, selection | No full assistive technology audit | — | Independent testing | 41 axe scans and interaction tests |
+| Accessibility | Keyboard, focus, pause, fallback, selection | No full assistive technology audit | — | Independent testing | 44 axe scans and interaction tests |
 | Production readiness | Install, build, server, project archives | Public hosting intentionally off | — | Configure final host when chosen | Delivery, npm and fresh clone |
 
 **Feature accounting** · 68 direct, five combined, two replacements. Both formerly omitted storyboard options are included. The [feature register](FEATURE_REGISTER.md) and [QA report](FINAL_QA.md) specify the differences, verification levels and remaining limitations.

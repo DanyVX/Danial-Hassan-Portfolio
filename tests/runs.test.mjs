@@ -52,3 +52,17 @@ test('All six payment scenarios retain their decisions and distinguish consumed 
     assert.equal(distribution.indexOf(1),result.winner)
   })
 })
+
+test('Each print derives its illustration from the run and stays self-contained',async()=>{
+  const {runPlate}=await import('../src/editions.mjs')
+  const changes=[{margin:25},{selection:1},{mask:false},{selection:2}]
+  for(const [i,defaults] of initialRuns.entries()){
+    const input={...defaults,...changes[i]}
+    const svg=runPlate(i,input)
+    assert.notEqual(svg,runPlate(i,defaults))
+    assert.match(svg,/^<svg.*width="800" height="800"/)
+    assert.ok(svg.endsWith('</svg>'))
+    assert.doesNotMatch(svg,/undefined|NaN|<script|<foreignObject|<image|<symbol|href=/)
+    if(i===0)assert.ok(svg.includes(describeRun(0,input).value))
+  }
+})

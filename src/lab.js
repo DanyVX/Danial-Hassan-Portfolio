@@ -161,7 +161,7 @@ export function laboratory(app){
     link.firstChild.textContent=search?'Video Search case study ':'Transformer case study '
     experimentTabs.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.experiment)===index)))
     experimentPanel.innerHTML=`<div class="example" style="--color:${index===1?'#ffae91':'#b5c7ff'}"><div class="example-heading"><span class="mono"><i></i>Interactive example</span><button type="button" class="logic-toggle" aria-pressed="false" aria-controls="lab-logic-panel">${icon('iris',18)} X-ray</button></div>${exampleMarkup(index,'lab-')}</div>`
-    example(experimentPanel,index)
+    example(experimentPanel,index,app)
     if(!app.pause)experimentPanel.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
   }
   for(const tab of experimentTabs)tab.addEventListener('click',()=>{experiment(Number(tab.dataset.experiment));app.refresh()})

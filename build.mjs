@@ -14,7 +14,8 @@ await mkdir('dist',{recursive:true})
 await cp('public','dist',{recursive:true})
 const options = {bundle:true, minify:!process.env.DEV, target:'es2020', legalComments:'none', charset:'utf8'}
 await Promise.all([
-  build({...options,entryPoints:['src/main.js'],outfile:'dist/site.js', loader:{'.mesh':'binary','.glsl':'text'}}),
+  build({...options,entryPoints:['src/print-run.js'],outfile:'dist/print-run.js',format:'esm'}),
+  build({...options,entryPoints:['src/main.js'],external:['./print-run.js'],outfile:'dist/site.js', loader:{'.mesh':'binary','.glsl':'text'}}),
   build({...options,entryPoints:['src/site.css'],outfile:'dist/style.css', external:['./fonts/*','./media/*']}),
 ])
 await writeFile('dist/media/editions.svg',editions())

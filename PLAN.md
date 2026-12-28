@@ -13,7 +13,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 | Portfolio | All five destinations implemented and browser-tested |
 | Content | 4 featured cases, 11 archive experiments, Concord, 15 linked skills and 5 dated changes |
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
-| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 31 automated code checks. |
+| Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 32 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
 | Publication | Source public. Live preview access-controlled. GitHub Pages disabled. |
 
@@ -79,7 +79,8 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 
 - [x] Add a searchable index with 43 destinations across projects, smaller experiments, technical skills, the desk, CV and key destinations. Support touch, arrow keys, Enter, Escape, / and Ctrl or Cmd + K. Direct links can open individual experiments and skill evidence. See [routing tests](tests/finder.py).
 - [x] Let visitors save a local run from each of the four project models, restore inputs and compare a saved result against current settings. Use the same four slots in Work, cases and Lab. Keep an in-memory copy if browser storage is unavailable. See [saved-run tests](tests/runs.py).
-- [ ] Render an illustrated, downloadable result card from the actual inputs and outputs. Feed it through a miniature print slot, give the reader a preview and a full-resolution PNG, and skip the motion when asked. Explain the model limits on the card and keep user data local.
+- [x] Render an illustrated, downloadable result card from the actual inputs and outputs. Feed it through a miniature print slot, give the reader a preview and a full-resolution PNG, and skip the motion when asked. Explain the model limits on the card and keep user data local.
+- [ ] Give each of the four covers a specific motion. Feed the receipt, move the film, separate the attention layers and lift the payment slip. Keep the underlying art, the X-ray lens and the static version intact.
 - [ ] Verify the index, saved state, clearing, export, narrow layouts and keyboard paths. Rebuild the tracked site and refresh the screenshots.
 
 ### 7 · Delivery and reliability

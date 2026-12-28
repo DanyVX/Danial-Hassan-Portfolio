@@ -4,6 +4,7 @@ This release continues the supplied site. Older generated reports have been reco
 
 - **Opening** Preserved the fonts and DH-to-map route. Added a skippable typesetting sequence, a progressive key press, a release pulse, a local inspection lens and a continuous ink landscape in place of the rejected blue tunnel.
 - **Work** Connected the map and the four-cover index to the same case studies. Expanded the source-linked models, selectable stages, before/after tools and all eleven archive experiments. Hover no longer replaces a demo in use.
+- **Search and results** Indexed 43 destinations with individual archive and skill links. Saved comparisons work across the gallery, cases and Lab. The optional print preview generates a full-resolution PNG from the live result and redraws its matching illustration.
 - **Lab** Connected the case artwork to the merge experiment. Added failure injection, synchronized comparisons, evidence links, alternate experiments and a reversible transition into About.
 - **About** Added three portrait treatments, a six-object perspective desk, five dated commit records, links from 15 skills and a working CV reader. Resized the globe and its labels for short screens.
 - **Contact** Added the lifting paper edge, dark footer, expressive robot, loose Esc key, copy recovery and kinetic return.

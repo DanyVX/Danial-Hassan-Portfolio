@@ -44,7 +44,7 @@ export function work(app){
       <span class="mono">Interactive example</span>
       <button class="logic-toggle" type="button" aria-pressed="false" aria-controls="preview-logic-panel">Show logic</button>
     </div>${exampleMarkup(idx,'preview-')}</div>`
-    example(demoHost,idx)
+    example(demoHost,idx,app)
   }
   demo.addEventListener('toggle',renderPreviewDemo)
   function select(chosen){
@@ -164,7 +164,7 @@ export function work(app){
     if(!demo.open&&idx!==k)select(k)
     details.replaceChildren($('#tpl-'+p.id).content.cloneNode(true))
     $('.case-no').textContent=`0${k+1} / 0${projects.length}`
-    example(view,k)
+    example(view,k,app)
     const flowButtons=$$('[data-flow]',details),playFlow=$('.flow-play',details)
     const layer=bindCutaway(details,k,p)
     let flowStep=0

@@ -32,7 +32,13 @@ export function sounds(){
   }
   function play(kind){
     if(!active||document.hidden||audio.state!=='running')return
-    if(kind==='warp'){
+    if(kind==='paper'){
+      // Three short bursts of paper feed, timed to the travel of the print.
+      for(const delay of [0,.4,.79]){
+        grain(1440,360,.082,.18,.023,delay)
+        grain(2850,840,.047,.083,.002,delay+.085)
+      }
+    }else if(kind==='warp'){
       grain(95,4740,.23,1.16,.36)
       grain(460,50,.5,1.12,.095)
     }else if(kind==='swish'){

@@ -1,4 +1,5 @@
 const paths = {
+  print:'<path d="M6 8V3h12v5M6 18H2V8h20v10h-4M6 14h12v7H6zM17 11h1"/>',
   find:'<circle cx="10.4" cy="10.4" r="6.9"/><path d="m15.3 15.3 5.4 5.4"/>',
   arrow: '<path d="M5 19 19 5M5 5h14v14"/>',
   down: '<path d="M12 3v17m-7-7 7 7 7-7"/>',

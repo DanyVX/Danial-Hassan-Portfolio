@@ -162,6 +162,23 @@ ${contactMarkup()}
 ${cvMarkup()}
 ${deskMarkup()}
 ${findMarkup()}
+<dialog id="print-preview" aria-labelledby="print-title">
+  <div class="print-wrap">
+    <div class="print-rail">
+      <h2 id="print-title">Run card</h2>
+      <button class="close-print" type="button" aria-label="Close card preview">${icon('close',22)}</button>
+    </div>
+    <div class="print-output">
+      <img alt="" width="1200" height="1500">
+      <span class="printing" role="status"></span>
+    </div>
+    <div class="print-controls">
+      <a class="save-png" download hidden>Download PNG ${icon('download',20)}</a>
+      <button class="retry-print" type="button" hidden>Try again ${icon('reset',17)}</button>
+      <small>1200 × 1500</small>
+    </div>
+  </div>
+</dialog>
 <div class="pointer" aria-hidden="true"><i></i><span></span><em></em></div>
 <div id="toast" role="status" aria-live="polite"></div>
 </body></html>`

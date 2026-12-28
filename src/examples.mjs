@@ -43,6 +43,7 @@ function runActions(i,prefix){
   return `<div class="run-tools" data-run="${i}">
     <div class="run-actions">
       <button type="button" class="save-run" aria-controls="${prefix}saved-run">${icon('plus',17)}<span class="save-label">Save run</span></button>
+      <button type="button" class="make-card" aria-haspopup="dialog" aria-controls="print-preview">${icon('print',18)}Print card</button>
     </div>
     <span class="run-status sr" role="status" aria-atomic="true"></span>
     <div class="saved-run" id="${prefix}saved-run" hidden>

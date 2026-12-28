@@ -1,3 +1,4 @@
+import {printer} from './card.js'
 import {finder} from './find.js'
 import {desk} from './desk.js'
 import {reader} from './cv.js'
@@ -44,6 +45,7 @@ desk(app)
 const visual=world(app)
 app.nav=navigation(app)
 finder(app)
+printer(app)
 const narrative=storyBeats(app)
 const technical=diagnostics(app)
 

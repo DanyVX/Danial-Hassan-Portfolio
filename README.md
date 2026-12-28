@@ -41,7 +41,7 @@ A first install needs the npm registry or an existing package cache. The only bu
 
 - Hold and release the switch. Scroll in either direction, drag the terrain or go straight to Selected work.
 - Open Search in the header or menu, or press **/** or **Ctrl/Cmd + K**. Search across all 43 destinations, narrow by category and open the highlighted result with Enter. Try `#archive/face`, `#skill/whisper` or `#retrieval` for a direct route.
-- Pick a project. Change an input in its example, choose **Save run**, change it again and compare the two results. Restore the exact inputs or clear the saved run. Select a component and open the corresponding source. Try the smaller projects in the archive too.
+- Pick a project. Change an input in its example, choose **Save run**, change it again and compare the two results. Restore the exact inputs or clear the saved run. Choose **Print card** for a 1200 × 1500 PNG of the current experiment. Select a component and open the corresponding source. Try the smaller projects in the archive too.
 - In the Lab, introduce a contract mismatch, scrub to the check and compare it with a passing run. Both are scripted fixture replays. The browser never invokes real workers or processes a payment.
 - Cycle the portrait, explore the six objects on the desk, or open a dated source change. Pick a technology for the code behind it.
 - Hold **M** or use the eye control to inspect the page. Double-activate the header monogram at home. Try the loose key in the footer and the return control. The site starts silent. The motion switch respects reduced motion and lets you change it.
@@ -61,7 +61,7 @@ A first install needs the npm registry or an existing package cache. The only bu
 |---|---|
 | Name, role, contact destinations | `src/profile.mjs` and the biography in `src/about.mjs` |
 | Featured case studies, covers, examples | `src/projects.mjs`, `src/editions.mjs`, `src/examples.mjs`, `src/models.mjs` |
-| Saved inputs and computed results | `src/runs.mjs` and `src/run-store.js` |
+| Saved inputs and computed results | `src/runs.mjs`, `src/run-store.js`, `src/card.js` and `src/print-run.js` |
 | Project archive, experiments and source anchors | `src/library.mjs`, `src/bench.mjs`, `src/archive-proof.mjs`, `src/library-sources.json` |
 | Search results, tags and keyboard controls | `src/find-data.mjs` and `src/find.js` |
 | Skills, public commit history | `src/skills.mjs`, `src/revisions.mjs`, `src/revisions.json` |

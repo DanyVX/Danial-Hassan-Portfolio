@@ -54,12 +54,14 @@ const demo = [
   }
 ]
 
-export function example(root,index){
+export function example(root,index,app){
   const panel=$('.example',root)
   const out=$('.demo-output',panel), explain=$('.demo-explain',panel)
   const logic=$('.logic-toggle',panel),fields=$$('[data-field]',panel)
   const buttons=$$('[data-index]',panel)
   const compare=$('.compare-example',panel),comparison=$('.example-compare',panel)
+  let current
+  $('.make-card',panel).addEventListener('click',e=>app.openPrint(index,current,e.currentTarget))
   const sync=savedRun(panel,index,values=>{
     for(const [i,b] of buttons.entries())b.setAttribute('aria-pressed',String(i===values.selection))
     for(const el of fields){
@@ -81,6 +83,7 @@ export function example(root,index){
         el.style.setProperty('--fill',((el.value-el.min)/(el.max-el.min)*100)+'%')
       }
     }
+    current=values
     paintBench(panel,index,values)
     const [result,details]=demo[index](values)
     const receipt=out.querySelector('.receipt')

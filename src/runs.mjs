@@ -40,9 +40,10 @@ export function describeRun(index,v){
   if(index===1){
     const order=fusion(v.visual,v.silent,v.selection),winner=order[0]
     const value=winner?'00:'+winner.time:'No match'
-    const inputs=[['Query',searches[v.selection].text],['Image weight',percent(v.visual)],['Speech',v.silent?'Off':'On']]
+    const mix=!winner?'None':v.silent||v.visual===100?'Image only':v.visual===0?'Speech only':v.visual+' / '+(100-v.visual)
+    const inputs=[['Query',searches[v.selection].text],['Image slider',percent(v.visual)],['Speech',v.silent?'Off':'On'],['Image / audio',mix]]
     return {label:'First match',value,inputs,summary:winner?value+' · '+winner.name:'No active channel',
-      caption:winner?winner.name+' wins with a combined score of '+winner.score.toFixed(5)+'.':'Both channels have zero weight. There are no ranked moments.',
+      caption:winner?'“'+winner.name+'” ranks first with a score of '+winner.score.toFixed(5)+'.':'Both channels have zero weight. There are no ranked moments.',
       distribution:order.map(item=>item.time)}
   }
   if(index===2){

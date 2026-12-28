@@ -54,6 +54,11 @@ with sync_playwright() as pw:
             p.locator('#case .save-run').click()
             p.locator('#case .button-group button').last.click()
             scan('Case '+str(i+1),'#case')
+            if i==0:
+                p.locator('#case .make-card').click()
+                p.wait_for_selector('.save-png[href]')
+                scan('Print','#print-preview')
+                p.keyboard.press('Escape')
             p.locator('#case .clear-run').click()
             p.keyboard.press('Escape')
             p.wait_for_selector('#case',state='hidden')
