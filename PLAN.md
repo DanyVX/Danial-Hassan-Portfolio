@@ -8,7 +8,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
-**39 of 43 checklist items complete.** [Portfolio 1.2.1](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) is the current release. The four remaining items cover physical phones, manual accessibility and user sessions, signed-in profiles and a public launch only if requested.
+**40 of 43 checklist items complete.** [Portfolio 1.2.1](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) is the current release. The three remaining items cover physical phones, manual accessibility and user sessions, and signed-in profiles.
 
 | Area | State |
 |---|---|
@@ -17,7 +17,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
 | Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 34 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
-| Publication | Public [source](https://github.com/DanyVX/Danial-Hassan-Portfolio) and [releases](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases). Live preview access-controlled. GitHub Pages disabled. |
+| Publication | Public [source](https://github.com/DanyVX/Danial-Hassan-Portfolio) and [releases](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases). [Live portfolio](https://danyvx.github.io/Danial-Hassan-Portfolio/) on GitHub Pages with HTTPS enforced. |
 
 At commit [`31347cc`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/31347ccda4a3bea3be42563784641f17972f8a25), 29 of 36 checklist items were marked complete. A fresh checkout rebuilt the tracked `dist/` byte for byte, passed all 32 code tests and passed the local HTTP delivery checks. Chromium passed search, saving, restoring, clearing, blocked storage and PNG export checks across desktop and narrow touch viewports. The four repository screenshots at that commit predated those features. GitHub Pages was disabled, there were no GitHub releases, and the linked `FINAL_QA.md` was missing from `main`.
 
@@ -113,7 +113,7 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 
 The [release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) links to three ZIPs, two MP4s and the SHA-256 manifest in [v1.2.1-downloads](https://github.com/DanyVX/Danial-Hassan-Portfolio/tree/v1.2.1-downloads/release-downloads). All six files were downloaded from those links. The five checksums matched. The source matched all 215 files in [v1.2.1](https://github.com/DanyVX/Danial-Hassan-Portfolio/tree/v1.2.1). That download started without an install, passed 34 tests and rebuilt the exact 30-file deployment. The offline gallery opened all 85 images in Chromium, Firefox and WebKit at 320 and 1440 pixels. The two video files have 21 and 16 chapters.
 
-This entry closes the release check after publication. It changes the plan only. Source and production files on `main` still match the release.
+At the release check, the source and production files on `main` matched the release. The later Pages build adds a separate publication target and leaves the portable `dist/` unchanged.
 
 The [release report](FINAL_QA.md) covers [a43f715](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/a43f7155637acb30f67b3d4cbb93c4fe583af71e). The clean clone passed all 34 code tests and all 52 browser and delivery checks. Both Node 22.12 and 24.22 rebuilt the same 30 production files.
 
@@ -144,9 +144,9 @@ The earlier Cloud checks below used the production build from [`238571d`](https:
 
   Both profile URLs in the built site match the supplied destinations. GitHub's authenticated account API and public profile API both returned `DanyVX` and the display name Danial Hassan. LinkedIn returned HTTP 999 to the public Cloud request. Signed-in visual review of the profile pages remains open.
 
-- [ ] Only if a public site is requested, choose a production origin, set canonical metadata and the intended indexing policy, then validate the host. Keep this separate from source publication.
+- [x] Publish the portfolio on GitHub Pages with canonical metadata, search indexing and verified public access.
 
-  The tracked build serves `noindex,nofollow,noarchive` without a canonical URL. A local check with a test origin confirmed canonical and social image URLs while preserving the existing robots policy. The Cloud preview returned HTTP 401 without authentication, and GitHub Pages is disabled. A production origin and host check depend on a public deployment decision.
+  The [live site](https://danyvx.github.io/Danial-Hassan-Portfolio/) serves the [gh-pages branch](https://github.com/DanyVX/Danial-Hassan-Portfolio/tree/gh-pages) over HTTPS. The [first deployment](https://github.com/DanyVX/Danial-Hassan-Portfolio/actions/runs/52486323607) succeeded. Anonymous requests returned the homepage and all 30 production files byte for byte. A nested missing path returned the custom 404 with a link to the portfolio. The separate Cloud preview requires authentication.
 
 ## Repository update practice
 

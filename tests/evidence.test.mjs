@@ -142,6 +142,11 @@ test('Static metadata works locally and for an optional subdirectory deployment'
   assert.match(local,/noindex,nofollow,noarchive/)
   assert.doesNotMatch(local,/rel="canonical"/)
   const prefix='https://example.org/work/'
+  assert.match(page(prefix),/noindex,nofollow,noarchive/)
+  const live=page(prefix,{indexable:true})
+  assert.match(live,/<meta name="robots" content="index,follow,max-image-preview:large">/)
+  assert.doesNotMatch(live,/noindex/)
+  assert.ok(live.includes('rel="canonical" href="'+prefix+'"'))
   const published=metadata(prefix.slice(0,-1))
   assert.ok(published.includes('rel="canonical" href="'+prefix+'"'))
   assert.ok(published.includes(prefix+'media/portfolio.jpg'))

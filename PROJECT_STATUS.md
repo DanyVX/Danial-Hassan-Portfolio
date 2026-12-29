@@ -1,6 +1,6 @@
 # Release status · 1.2.1
 
-**Ready with documented limitations.** The five destinations, static build and interaction paths are usable. The source repository is public by authorization. The hosted preview remains private. Publishing the source does not enable GitHub Pages.
+**Ready with documented limitations.** The five destinations, static build and interaction paths are usable. The [live portfolio](https://danyvx.github.io/Danial-Hassan-Portfolio/) and source repository are public. The separate Cloud preview still requires authentication.
 
 ## Which baseline is being compared?
 
@@ -26,7 +26,7 @@ The later 17-stage assessment is the consistent baseline for this release. The p
 | 13 Optimization | Partial | Complete | Cached line samples, bounded drawing, deferred lower sections, compressed HTTP and idle work limits measured. The heaviest software-rendered scenes still lose frames. |
 | 14 Creative QA | Partial | Complete | Captured, reviewed and corrected first-paint sequencing, visual continuity, globe label collisions and zoom clipping. This records a completed review, not an audience verdict. |
 | 15 Production verification | Complete | Complete | Clean install, rebuild, test, development rebuild, local server, failure, delivery and GitHub clone checks. |
-| 16 Delivery | Complete | Complete | Source, standalone build, documentation, private preview, screenshots, walkthrough recordings and a public code repository. |
+| 16 Delivery | Complete | Complete | Source, standalone build, documentation, GitHub Pages site, private preview, screenshots, walkthrough recordings and a public code repository. |
 
 ## Section checks
 
@@ -59,6 +59,6 @@ A completed cell groups shipped behaviors. Partial and refinement cells record a
 | Responsive development | 57 engine/size pairs | Emulation | — | Physical hardware coverage | Responsive, zoom |
 | Performance | Adaptive graphics and transfer budget | No field data | — | Mobile main-thread time | Lighthouse, performance, travel |
 | Accessibility | Keyboard, focus, pause, fallback, selection | No full assistive technology audit | — | Independent testing | 59 axe scans, keyboard tests and an Orca speech log |
-| Production readiness | Install, build, server, project archives | Public hosting intentionally off | — | Configure final host when chosen | Delivery, npm and fresh clone |
+| Production readiness | Install, build, server, project archives, GitHub Pages | — | — | — | Fresh clone, delivery and [public file checks](tests/pages.py) |
 
 **Feature accounting** · 68 direct, five combined, two replacements. Both formerly omitted storyboard options are included. The [feature register](FEATURE_REGISTER.md) and [QA report](FINAL_QA.md) specify the differences, verification levels and remaining limitations.

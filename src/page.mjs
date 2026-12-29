@@ -111,7 +111,7 @@ function hero(){
     <div id="map" aria-hidden="true"></div>
   </section>`
 }
-export function page(base){
+export function page(base,{indexable=false}={}){
   return `<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -119,7 +119,7 @@ export function page(base){
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f4">
 <meta name="color-scheme" content="light">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="${indexable?'index,follow,max-image-preview:large':'noindex,nofollow,noarchive'}">
 ${metadata(base)}
 <link rel="icon" href="./dh.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>

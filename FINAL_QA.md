@@ -101,6 +101,10 @@ python tools/verify.py --jobs 2
 
 The screenshots ZIP includes `Checks.txt` with the run logs and measurements. The [scope matrix](PROMPT_VERIFICATION.md), [feature register](FEATURE_REGISTER.md), [storyboard](STORYBOARD_VERIFICATION.md) and [comparison](COMPETITIVE_AUDIT.md) distinguish working features, visual judgments and alternatives.
 
+## GitHub Pages launch
+
+The public build uses the same scripts, styles, fonts, media, CV and project data as the portable build. The homepage adds canonical, social and structured profile URLs and permits indexing. The custom 404 uses paths under the repository name. The [public delivery check](tests/pages.py) compared the homepage and all 30 hosted files byte for byte, then confirmed that a nested missing route returned the custom error page with HTTP 404. The [Chromium smoke test](tests/browser.py) ran against the public HTTPS address in desktop, simulated mobile and reduced-motion contexts. The map, case studies, lab, CV download, contact controls and keyboard return passed with no unhandled script or resource errors.
+
 ## Remaining boundaries
 
-The private conversation, full reel playback and signed-in LinkedIn presentation were unavailable. No visitor panel, employment claims, live payments or external merge operations are implied. The site uses local examples and a scripted Concord replay. The source and downloadable materials are public. GitHub Pages is disabled. An unauthenticated check of the live preview returned HTTP 401. The [deployment guide](DEPLOYMENT.md) explains access control, indexing and the steps for a future host.
+The private conversation, full reel playback and signed-in LinkedIn presentation were unavailable. No visitor panel, employment claims, live payments or external merge operations are implied. The site uses local examples and a scripted Concord replay. The [public portfolio](https://danyvx.github.io/Danial-Hassan-Portfolio/), source and downloadable materials are available without a login. The separate private preview returned HTTP 401 without authentication. The [deployment guide](DEPLOYMENT.md) explains how to verify the public build.

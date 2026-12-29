@@ -30,16 +30,29 @@ Open http://127.0.0.1:3000/. For a fast read of the included build alone, `npm s
 4. Serve WOFF2, WebP, SVG, JPEG, JSON, PDF, MP4 and WebM with their normal MIME types. Allow byte ranges for video and PDF. Enable gzip or Brotli for scripts, CSS, text and SVG. These files keep stable names, so use revalidation or purge old versions together. A strict policy must accommodate the inline styling, generated image URLs and JSON-LD used by this build.
 5. Test the root, `#map`, `#project/listjet`, `#archive`, `#lab`, `#about`, `#skills` and `#contact` in a fresh tab. Check Back, the CV download, keyboard navigation and the missing-page link. Locally `node tests/delivery.mjs` checks the bundled Node server against `dist`. The assertions about caching and compression are specific to that server.
 
-## When choosing to go public
+## GitHub Pages
 
-The source repository is public. The running preview is private. To publish with indexing, change the robots tag in `src/page.mjs` and set the final directory URL at build time. Keep the error page excluded. For example, on a POSIX shell with the actual domain substituted, run the following command.
+The [public portfolio](https://danyvx.github.io/Danial-Hassan-Portfolio/) is served over HTTPS from the root of the [gh-pages branch](https://github.com/DanyVX/Danial-Hassan-Portfolio/tree/gh-pages). The source stays on `main`. A push to `main` alone leaves the live site unchanged.
+
+Run these commands in a clean checkout to reproduce the public build and compare it with the deployed files. The last command uses Python 3 with the standard library and needs internet access.
 
 ```sh
-SITE_URL=https://example.org/ npm run build
+npm ci
+npm test
+npm run build:pages
+python3 tests/pages.py
 ```
 
-`SITE_URL` is optional. It sets the canonical address, absolute social preview paths and structured profile URL. It never publishes files. Check the profile, supplied email, local résumé, generated portrait interpretation and links against what you wish to make public. The download includes professional contact information. There is no analytics service, API key, backend, paid account or remote model to provision.
+The Pages build writes `.pages/Danial-Hassan-Portfolio/`. It sets the canonical address, social image and profile URL, allows search indexing and adjusts the 404 link and font path. The empty `.nojekyll` file keeps the static output intact. Before a new deployment, serve `.pages/` with a local static server and check the project subdirectory. Publish only the contents of `.pages/Danial-Hassan-Portfolio/` to the root of `gh-pages`, including `.nojekyll`. Remove stale site files when replacing a build. Once GitHub reports a successful deployment, rerun `python3 tests/pages.py`. The check will catch a stale cache or a different build.
+
+For a browser check with the [test dependencies](README.md#run-the-browser-checks) installed, run the following command.
+
+```sh
+TEST_URL=https://danyvx.github.io/Danial-Hassan-Portfolio/ python3 tests/browser.py
+```
+
+The ordinary `npm run build` keeps `dist/` portable and requests no indexing. Setting `SITE_URL` on that command adds canonical and social metadata without changing the indexing policy. Neither build command uploads any files. The public site includes the CV and professional contact details. The separate Cloud preview requires authentication.
 
 ## Rollback and portability
 
-Retain the previous deployment ZIP. Replace the document root as a unit and revalidate cached files to roll back. Install packages afresh on each operating system because esbuild includes a platform-specific binary. Do not upload the editable archive, tests, reports or package directory as public site content. The [QA report](FINAL_QA.md) lists local verification commands and coverage boundaries.
+For GitHub Pages, revert a deployment commit on `gh-pages` to republish its predecessor. For other hosts, retain the previous deployment ZIP. Replace the document root as a unit and revalidate cached files to roll back. Install packages afresh on each operating system because esbuild includes a platform-specific binary. Do not upload the editable archive, tests, reports or package directory as public site content. The [QA report](FINAL_QA.md) lists local verification commands and coverage boundaries.

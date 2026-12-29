@@ -1,12 +1,10 @@
 # Danial Hassan · Software & AI Engineer
 
-**[Portfolio plan and progress](PLAN.md)** · [Commit history](https://github.com/DanyVX/Danial-Hassan-Portfolio/commits/main/) · [Feature register](FEATURE_REGISTER.md) · [Deployment](DEPLOYMENT.md)
+**[Live portfolio](https://danyvx.github.io/Danial-Hassan-Portfolio/)** · [Portfolio plan and progress](PLAN.md) · [Commit history](https://github.com/DanyVX/Danial-Hassan-Portfolio/commits/main/) · [Feature register](FEATURE_REGISTER.md) · [Deployment](DEPLOYMENT.md)
 
 An interactive portfolio built with native JavaScript, WebGL 2 and Canvas. An exploded DH switch unfolds into four project summits. Inspect a model, test a failing merge or go directly to the work.
 
-![Danial Hassan portfolio opening with the five-part DH switch](public/media/portfolio.jpg)
-
-The source is public. The live preview remains private and GitHub Pages is disabled.
+[![Danial Hassan portfolio opening with the five-part DH switch](public/media/portfolio.jpg)](https://danyvx.github.io/Danial-Hassan-Portfolio/)
 
 ## Open the included build
 
@@ -35,7 +33,7 @@ npm run preview -- --host 127.0.0.1 --port 3000
 
 Each project has a single optional local save. Only pressing Save run or Update run stores inputs. The other examples for that project see the same saved values. When device storage is blocked, the page remembers them in memory until reload. Nothing is uploaded.
 
-A first install needs the npm registry or an existing package cache. The only build dependency is esbuild. There are no API keys, third-party font calls, remote rendering services or application servers to configure. External profile and source links leave the site. Serve only `dist/`. Search indexing is disabled in this release. See [Deployment](DEPLOYMENT.md) for publishing and privacy settings.
+A first install needs the npm registry or an existing package cache. The only build dependency is esbuild. There are no API keys, third-party font calls, remote rendering services or application servers to configure. External profile and source links leave the site. The portable build in `dist/` requests no indexing. The [public site](https://danyvx.github.io/Danial-Hassan-Portfolio/) uses `npm run build:pages` and allows indexing. See [Deployment](DEPLOYMENT.md) for the build and verification commands.
 
 ## Run the browser checks
 
