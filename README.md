@@ -92,7 +92,7 @@ Optional asset tools run from this directory. `python3 tools/cv.py` needs Report
 
 ## Release notes and evidence
 
-Download the editable source ZIP, static deployment ZIP, evidence ZIP and SHA-256 checksums from the [GitHub release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0).
+The [1.2.1 release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) includes the editable source, the static site, a screenshot gallery, two chaptered walkthroughs and SHA-256 checksums. For the gallery, extract `Portfolio-Screenshots.zip` and open `index.html` locally. The arrow keys step through 81 browser captures and four generated run cards. To run the portfolio itself, use the source package and `npm start`.
 
 - [Implementation and five destinations](MASTER_BLUEPRINT.md) · [Stage and status register](PROJECT_STATUS.md) · [Changes](CHANGELOG.md)
 - [All 75 opportunities](FEATURE_REGISTER.md) · [35 additional storyboard concepts](STORYBOARD_VERIFICATION.md) · [Animation and controls](ANIMATION_SYSTEM.md)

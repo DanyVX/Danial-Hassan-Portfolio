@@ -1,4 +1,4 @@
-# Release status · 1.2.0
+# Release status · 1.2.1
 
 **Ready with documented limitations.** The five destinations, static build and interaction paths are usable. The source repository is public by authorization. The hosted preview remains private. Publishing the source does not enable GitHub Pages.
 
@@ -13,11 +13,11 @@ The later 17-stage assessment is the consistent baseline for this release. The p
 | 00 Recovery | Partial | Partial | The editable source, seven available text briefs, visual references and prior reports were recovered. The separate private chat required authentication. |
 | 01 Reference audit | Partial | Partial | Mueez and Lando routes and controls were sampled. Only reel captions were available. [Comparison](COMPETITIVE_AUDIT.md) records the limits. |
 | 02 Foundation | Complete | Complete | Existing modules and typography retained. Static fallback, small key artwork and HTML metadata added. Fresh clone rebuilt successfully. |
-| 03 Global interactions | Complete | Complete | Inspection, measured scene values, gesture controls, focus restoration and sound opt-in. |
+| 03 Global interactions | Complete | Complete | Inspection, measured scene values, gesture controls, focus restoration, 43 illustrated search results, scoped announcements and sound opt-in. |
 | 04 Hero | Complete | Complete | Session-aware type construction, key mechanics, interruption and recovery. Delayed-script checks in three engines. |
-| 05 Transitions | Complete | Complete | The ink fold replaced the full blue tunnel. Print, merge, portrait and footer transitions work in both directions. |
+| 05 Transitions | Complete | Complete | The ink fold replaced the full blue tunnel. Print, merge, portrait and footer transitions work in both directions. The return uses the visible contact lettering even when the last few pixels remain. |
 | 06 Work | Complete | Complete | Four covers share map and index routes. The archive has filters, keyboard access and 11 records. |
-| 07 Project experiences | Partial | Complete | All four flagship projects have working demos, model views, three selectable stages and line evidence. All 11 compact records have a tailored experiment and three anchors. Depth differs deliberately. |
+| 07 Project experiences | Partial | Complete | All four flagship projects have working demos, saved comparisons, PNG export, model views, three selectable stages and line evidence. All 11 compact records have a tailored experiment and three anchors. Depth differs deliberately. |
 | 08 Engineering Lab | Complete | Complete | Both recorded runs, fault injection, synchronized scrubber, split comparison, evidence and explicit local review. |
 | 09 About | Partial | Complete | Five dated public changes substitute for unsupported personal milestones. Includes six desk exits, three portrait treatments, 15 skill links and a CV reader. |
 | 10 Contact | Complete | Complete | Verified supplied strings, copy flow, robot, loose Esc key and a return animated from the actual letters. |
@@ -58,7 +58,7 @@ A completed cell groups shipped behaviors. Partial and refinement cells record a
 | Animation systems | Nine connected sequences | Renderer detail varies | — | Heavy hold and travel | Recovery, motion, film |
 | Responsive development | 57 engine/size pairs | Emulation | — | Physical hardware coverage | Responsive, zoom |
 | Performance | Adaptive graphics and transfer budget | No field data | — | Mobile main-thread time | Lighthouse, performance, travel |
-| Accessibility | Keyboard, focus, pause, fallback, selection | No full assistive technology audit | — | Independent testing | 44 axe scans and interaction tests |
+| Accessibility | Keyboard, focus, pause, fallback, selection | No full assistive technology audit | — | Independent testing | 59 axe scans, keyboard tests and an Orca speech log |
 | Production readiness | Install, build, server, project archives | Public hosting intentionally off | — | Configure final host when chosen | Delivery, npm and fresh clone |
 
 **Feature accounting** · 68 direct, five combined, two replacements. Both formerly omitted storyboard options are included. The [feature register](FEATURE_REGISTER.md) and [QA report](FINAL_QA.md) specify the differences, verification levels and remaining limitations.

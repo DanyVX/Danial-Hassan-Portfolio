@@ -1,6 +1,13 @@
 # Run and deploy
 
-The [GitHub release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0) provides the editable source, static deployment, evidence and SHA-256 checksums. Run `sha256sum -c SHA256SUMS.txt` from the download directory to verify all three ZIPs.
+The [GitHub release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) includes five files plus `SHA256SUMS.txt`. To verify the three ZIPs and both MP4s, save them together and run `sha256sum -c SHA256SUMS.txt` or `shasum -a 256 -c SHA256SUMS.txt` on macOS.
+
+| Download | Use |
+|---|---|
+| `Danial-Hassan-Portfolio.zip` | Edit the project, run the tests or serve its included build locally. |
+| `Danial-Hassan-Deploy.zip` | Extract the 30 production files to a static server. `index.html` is at the archive root. |
+| `Portfolio-Screenshots.zip` | Extract and open the offline gallery. The folder contains the verification report and test results. |
+| `Portfolio-Desktop.mp4` and `Portfolio-Mobile.mp4` | Play the chaptered walkthroughs in an H.264 video player. |
 
 ## Local project
 

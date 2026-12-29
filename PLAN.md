@@ -17,7 +17,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 | Design | Original fonts and DH scroll retained. Paper, ink and selective blue replace the metallic artwork and full-blue tunnel. |
 | Build | Editable source and static output tracked together. Fresh clone verified. The current test set includes 34 automated code checks. |
 | Review | 19 viewport sizes on three browser engines. Physical devices and a full manual accessibility audit are still open. |
-| Publication | Source and [v1.2.0 release downloads](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.0) public. Live preview access-controlled. GitHub Pages disabled. |
+| Publication | Public [source](https://github.com/DanyVX/Danial-Hassan-Portfolio) and [releases](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases). Live preview access-controlled. GitHub Pages disabled. |
 
 At commit [`31347cc`](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/31347ccda4a3bea3be42563784641f17972f8a25), 29 of 36 checklist items were marked complete. A fresh checkout rebuilt the tracked `dist/` byte for byte, passed all 32 code tests and passed the local HTTP delivery checks. Chromium passed search, saving, restoring, clearing, blocked storage and PNG export checks across desktop and narrow touch viewports. The four repository screenshots at that commit predated those features. GitHub Pages was disabled, there were no GitHub releases, and the linked `FINAL_QA.md` was missing from `main`.
 
@@ -102,18 +102,20 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 ## Patch verification
 
 - [x] Reproduce the WebKit failure on a rapid second tap in the 1.2.0 gallery. Keep cover rotation and replace its animated brightness filter with a separate shadow. Cover repeated selection and X-ray with [the regression test](tests/gallery.py).
-- [x] Share 13 SVG pieces across cases and the gallery, preserve activation on entry and replay the artwork after it reaches a case. The page HTML shrank from 225,200 to 179,519 bytes. See the [motion tests](tests/covers.py).
+- [x] Share 13 SVG pieces across cases and the gallery, preserve activation on entry and replay the artwork after it reaches a case. The page HTML shrank from 225,200 bytes to 179,519 in the shared artwork change and 179,346 in the release. See the [motion tests](tests/covers.py).
 - [x] Use sustained frame timing to adjust the hold, fold and skill labels. Defer character artwork to first inspection. Repeat the [4× CPU stress check](tests/stress.py) with the same Chromium instance settings for each version.
 - [x] Give all 43 search results their own artwork. Include 15 distinct skill keys, show thumbnails on compact screens and open the selected destination from its desktop preview. See [the print sheet](src/find-prints.mjs) and [browser checks](tests/finder.py).
 - [x] Start the return animation from the visible contact lettering even when the page stops 87 pixels short of the end. Test both landing positions on desktop and touch.
 - [x] Listen for stale results after modal close using Orca’s speech output log. Label every experiment slider explicitly, announce only deliberate changes and check the return to Search, About and Contact.
 - [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
 
+The [release report](FINAL_QA.md) covers [a43f715](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/a43f7155637acb30f67b3d4cbb93c4fe583af71e). The clean clone passed all 34 code tests and all 52 browser and delivery checks. Both Node 22.12 and 24.22 rebuilt the same 30 production files.
+
 The expanded [accessibility checks](tests/a11y.py) covered 59 states across three viewport sizes with no failing WCAG rules at this stage. They include empty search, X-ray, the inspection panel, desk close-up and skill selection.
 
-Three separate runs of each build at 412 × 839 with touch, 2× pixels, Canvas and 4× CPU slowdown gave these median animation callback rates. A higher rate indicates more opportunities to draw. This measures the headless browser on one machine, with variation between runs. The scroll difference is small.
+The following comparison measures [a799ab4](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/a799ab4), the step that introduced adaptive rendering. The release report gives separate results for the final version. Three separate runs of each build at 412 × 839 with touch, 2× pixels, Canvas and 4× CPU slowdown gave these median animation callback rates. A higher rate indicates more opportunities to draw. This measures the headless browser on one machine, with variation between runs. The scroll difference is small.
 
-| Scene | v1.2.0 | Current |
+| Scene | v1.2.0 | After adaptive rendering |
 |---|---:|---:|
 | Hold | 17.3 Hz | 20.6 Hz |
 | DH to terrain | 12.6 Hz | 18.9 Hz |

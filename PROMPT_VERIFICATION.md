@@ -20,7 +20,7 @@ The original archive, available project files and seven texts informed this chec
 
 ## 35 section checks
 
-V is verified behavior, layout or a content check. R is a reviewed visual or refinement judgment. **25 V and 10 R**. The earlier evidence register had 14 V, 11 partial and 10 review items. The styling judgments do not count as automated passes. Each destination has exactly seven rows. All filenames below are relative to `src/`. Test names refer to `tests/`. Numbered images refer to the earlier visual review. See the [QA report](FINAL_QA.md) for the screenshots and walkthroughs captured for this release.
+V is verified behavior, layout or a content check. R is a reviewed visual or refinement judgment. **25 V and 10 R**. The earlier evidence register had 14 V, 11 partial and 10 review items. The styling judgments do not count as automated passes. Each destination has exactly seven rows. All filenames below are relative to `src/`. Test names refer to `tests/`. Image numbers refer to the filename prefixes in the release gallery. See the [QA report](FINAL_QA.md) for the screenshots and walkthroughs captured for this release.
 
 | ID | Destination | Level | Result | What was checked | Source | Evidence |
 |---|---|---|---|---|---|---|
@@ -29,12 +29,12 @@ V is verified behavior, layout or a content check. R is a reviewed visual or ref
 | H3 | Home | Features | V | Skippable name composition, projected switch, pressure breakup and ink fold into four summits. | `compose.js`, `world.js` | entry, recovery |
 | H4 | Home | Interaction | V | Pointer and keyboard release recover the key. Drag, zoom, reverse and direct navigation remain usable. | `pressure.js`, `map-controls.js` | journey, browser |
 | H5 | Home | Theme | R | Ink and blue key on warm paper. Whole words become contour lines. No saturated tunnel. | `atlas.css`, `impression.js` | desktop 01–05, tablet 01–05 |
-| H6 | Home | Content | V | The profile supplies Danial Hassan, role, public addresses and CV, with no added credentials. | `profile.mjs`, `page.mjs` | evidence, browser |
+| H6 | Home | Content | V | The profile supplies Danial Hassan, role, public addresses and the unchanged CV. | `profile.mjs`, `page.mjs` | evidence, browser |
 | H7 | Home | Refinement | R | Reviewed the first paint, skipped introduction, release, 815×786 transition and the short zoom layout. | `compact.css`, `world.js` | entry, zoom, walkthroughs |
 | W1 | Selected Work | Reading order | V | The map is optional. The gallery shows name, purpose, stack and actions before the archive. | `work.mjs`, `library.mjs` | responsive, journey |
 | W2 | Selected Work | Elements | V | Four distinct prints, X-ray, case controls, eleven archive entries and filters. | `editions.mjs`, `xray.mjs`, `library.mjs` | browser, details |
-| W3 | Selected Work | Features | V | Four local models and twelve selectable source stages. Each smaller entry has a scoped experiment and three anchors. | `bench.mjs`, `cutaway.mjs`, `archive-proof.mjs` | core, details, evidence |
-| W4 | Selected Work | Interaction | V | Keyboard wrap, hover, swipe, case change, close, deep links and Back. Hover leaves an active example alone. | `work.js`, `library.js` | expanded, continuity |
+| W3 | Selected Work | Features | V | Four local models and twelve selectable source stages. Each smaller entry has a scoped experiment and three anchors. | `bench.mjs`, `cutaway.mjs`, `archive-proof.mjs`, `feedback.js` | core, details, evidence, runs |
+| W4 | Selected Work | Interaction | V | Keyboard wrap, hover, swipe, case change, close, deep links and Back. Check the 43 illustrated destinations, saved inputs and four PNG exports. | `work.js`, `library.js`, `find.js`, `run-store.js`, `card.js` | expanded, continuity, finder, runs, cards |
 | W5 | Selected Work | Theme | R | A receipt, film strip, layer stack and claim slip distinguish the work in color and silhouette. | `editions.mjs`, `gallery.css` | desktop 06–11 and 29–31 |
 | W6 | Selected Work | Content | V | Examples distinguish sample fees, synthetic ranks, a toy head and unfinished provider parsers from full products. | `projects.mjs`, `models.mjs` | core, evidence, source review |
 | W7 | Selected Work | Refinement | R | Reviewed the small deck, stacked case, dark example inputs, source legibility and project switching. | `work.css`, `bench.css` | mobile 06–11 and 29–31 |
@@ -67,7 +67,7 @@ V is verified behavior, layout or a content check. R is a reviewed visual or ref
 | Recovery and scope | All eight original phase labels, 17 later stages, 35 section checks, 75 opportunities and 35 storyboard entries are accounted for. The five destinations and direct links are available. | Two research stages have external access limits. |
 | Creative quality | Screens at desktop, phone and tablet widths, both walkthroughs, the preserved font files and the correction of the rejected transition. | Independent aesthetic acceptance and measured visitor retention are unavailable. |
 | Function | Four cases, 11 archive controls, two recorded runs, six desk exits, CV, skill connections, copy, menu, focus and Back were exercised. | No real listings, payments, approval branches or outgoing messages are produced. |
-| Technical | Clean installations, production rebuild, script-free view, media outage, GPU loss, three browsers, high zoom, reduced motion, 44 axe scans and all 29 served files checked. | No exhaustive assistive technology coverage or physical-device certification. |
+| Technical | Clean installations, production rebuild, script-free view, media outage, GPU loss, three browsers, high zoom, reduced motion, 59 axe scans, Orca output and all 30 served files checked. | The Orca check reads its output log. Manual listening and physical-device certification remain open. |
 | Professional content | Work records and supported calculations are explicit. Project limitations, supplied contact destinations and local CV links were checked. | Signed-in profile content, employer outcomes and external service availability are outside these tests. |
 | Delivery | The repository contains source, production files, tests and documentation. Separate archives, screenshots and walkthroughs accompany the release. | An authenticated preview is distinct from public hosting. No public site deployment was authorized. |
 
