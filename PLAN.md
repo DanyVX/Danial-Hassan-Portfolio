@@ -8,7 +8,7 @@ The goal is to make my engineering decisions easy to inspect. A visitor can read
 
 ## Current delivery
 
-**38 of 43 checklist items complete.** The 1.2.1 patch adds seven tasks to the original 36.
+**39 of 43 checklist items complete.** [Portfolio 1.2.1](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) is the current release. The four remaining items cover physical phones, manual accessibility and user sessions, signed-in profiles and a public launch only if requested.
 
 | Area | State |
 |---|---|
@@ -107,7 +107,13 @@ Make the extra project depth useful to a visitor who has only a minute. The addi
 - [x] Give all 43 search results their own artwork. Include 15 distinct skill keys, show thumbnails on compact screens and open the selected destination from its desktop preview. See [the print sheet](src/find-prints.mjs) and [browser checks](tests/finder.py).
 - [x] Start the return animation from the visible contact lettering even when the page stops 87 pixels short of the end. Test both landing positions on desktop and touch.
 - [x] Listen for stale results after modal close using Orca’s speech output log. Label every experiment slider explicitly, announce only deliberate changes and check the return to Search, About and Contact.
-- [ ] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
+- [x] Rerun browser, build and accessibility checks on the updated release, refresh the walkthroughs and verify all final archives against the tag.
+
+### Published 29 December 2026
+
+The [release](https://github.com/DanyVX/Danial-Hassan-Portfolio/releases/tag/v1.2.1) links to three ZIPs, two MP4s and the SHA-256 manifest in [v1.2.1-downloads](https://github.com/DanyVX/Danial-Hassan-Portfolio/tree/v1.2.1-downloads/release-downloads). All six files were downloaded from those links. The five checksums matched. The source matched all 215 files in [v1.2.1](https://github.com/DanyVX/Danial-Hassan-Portfolio/tree/v1.2.1). That download started without an install, passed 34 tests and rebuilt the exact 30-file deployment. The offline gallery opened all 85 images in Chromium, Firefox and WebKit at 320 and 1440 pixels. The two video files have 21 and 16 chapters.
+
+This entry closes the release check after publication. It changes the plan only. Source and production files on `main` still match the release.
 
 The [release report](FINAL_QA.md) covers [a43f715](https://github.com/DanyVX/Danial-Hassan-Portfolio/commit/a43f7155637acb30f67b3d4cbb93c4fe583af71e). The clean clone passed all 34 code tests and all 52 browser and delivery checks. Both Node 22.12 and 24.22 rebuilt the same 30 production files.
 
