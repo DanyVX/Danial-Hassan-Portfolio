@@ -1,0 +1,18 @@
+{
+  "candidate_commit": "66230440d1c7d7610dede8dec4111aa5952103c1",
+  "fixture_base": "7187a8631486de6c04d9bc4023b2e79cd461730e",
+  "fixture_main_unchanged": true,
+  "human_acceptance": false,
+  "integration_state": "published_for_review",
+  "outcome": "review branch created",
+  "plan_fingerprint": "93bc9ff937dff878f29ea8cdaac90cee0465a620890cb4911174e5103782caf4",
+  "provenance": "scripted_disposable_demo",
+  "provider_calls": 0,
+  "real_agent_validation": false,
+  "review_published_locally": true,
+  "scenario": "compatible",
+  "worker_states": {
+    "backend": "scope_checked",
+    "frontend": "scope_checked"
+  }
+}
